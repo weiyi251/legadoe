@@ -208,6 +208,22 @@ android {
     }
 }
 
+/**
+ * 产物文件名：gradle 默认按模块名起叫 app-app-release.apk，
+ * 让人看不出这是哪个应用。改成 legadoe-<版本>-<变体>.apk，
+ * 和发布页、collect-apks.sh 的命名保持一致。
+ */
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.outputs.forEach { output ->
+            def suffix = output.versionName.get().toString()
+            output.outputFileName.set(
+                "legadoe-${suffix}-${variant.buildType}.apk"
+            )
+        }
+    }
+}
+
 def mockitoAgent = configurations.create('mockitoAgent') {
     canBeConsumed = false
     transitive = false
