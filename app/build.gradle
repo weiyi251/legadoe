@@ -18,17 +18,16 @@ plugins {
 apply from: 'download.gradle'
 apply from: 'cronet-loader.gradle'
 
-static def releaseTime() {
-    return new Date().format("yyMMddHH", TimeZone.getTimeZone("GMT+8"))
-}
-
+// 语义化版本：0.1.0 是这个改版的第一个正式版。
+// 发新版时改这里，同时把 versionCode 往上加一。
 def name = "legadoe"
-def version = "3." + releaseTime()
-def versionCodeValue = 30000
-// 本仓库自成一条历史，没有上游的提交计数可用，
-// 所以版本号沿用「基数 + 提交数」：每多一个提交 versionCode 加一，
-// 用户才能覆盖安装新版本。源码包没有 Git 时退回基数。
-def versionCodeBase = 30000
+def version = "0.1.0"
+// versionCode 必须单调递增，否则安装器会拒绝覆盖安装。
+// 用「基数 + 提交数」自动递增：每多一个提交就加一，源码包没有 Git 时退回基数。
+// 注意：基数必须高于已经装出去的旧版本（上游那套是 30006），
+// 否则安装器会把它当成降级而拒绝覆盖安装。这里用 30100 起。
+def versionCodeBase = 30100
+def versionCodeValue = versionCodeBase
 try {
     def gitCount = providers.exec {
         commandLine 'git', 'rev-list', 'HEAD', '--count', '--no-merges'
@@ -219,9 +218,11 @@ androidComponents {
     onVariants(selector().all()) { variant ->
         variant.outputs.forEach { output ->
             def suffix = output.versionName.get().toString()
-            output.outputFileName.set(
-                "legadoe-${suffix}-${variant.buildType}.apk"
-            )
+            // 正式包不带多余后缀，避免文件名里出现 release 被误判成测试版；
+            // debug 包保留后缀以免和正式包混淆。
+            def fileName = variant.buildType == "release" ?
+                    "legadoe-${suffix}.apk" : "legadoe-${suffix}-${variant.buildType}.apk"
+            output.outputFileName.set(fileName)
         }
     }
 }

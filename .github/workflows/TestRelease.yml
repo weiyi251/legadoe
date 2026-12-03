@@ -45,8 +45,12 @@ jobs:
             echo "Commit must belong to master: $COMMIT_SHA"
             exit 1
           fi
-          commit_epoch=$(git show -s --format=%ct "$COMMIT_SHA")
-          version="3.$(TZ=Asia/Shanghai date -d "@$commit_epoch" +%y%m%d%H)"
+          # 版本号由仓库里的 app/build.gradle 决定（语义化版本，如 0.1.0）
+          version=$(sed -n 's/^def version = "\([^"]*\)".*/\1/p' app/build.gradle | head -n 1)
+          if [[ -z "$version" ]]; then
+            echo "Unable to read version from app/build.gradle"
+            exit 1
+          fi
           base_code=$(awk '/^def versionCodeBase = / { print $4 }' app/build.gradle)
           if [[ ! "$base_code" =~ ^[0-9]+$ ]]; then
             echo "Unable to read version-code base from app/build.gradle"

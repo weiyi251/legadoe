@@ -34,7 +34,8 @@ jobs:
     steps:
       - id: set-ver
         run: |
-          version="3.$(TZ=Asia/Shanghai date +%y%m%d%H)"
+          # 版本号取自 app/build.gradle（语义化版本，如 0.1.0）
+          version=$(sed -n 's/^def version = "\([^"]*\)".*/\1/p' app/build.gradle | head -n 1)
           echo "version=$version" >> $GITHUB_OUTPUT
           echo "versionL=$version" >> $GITHUB_OUTPUT
 

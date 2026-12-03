@@ -19,7 +19,9 @@ jobs:
     steps:
       - id: set-ver
         run: |
-          echo "version=$(date -d "8 hour" -u +3.%y.%m%d%H)" >> $GITHUB_OUTPUT
+          # 版本号取自 app/build.gradle（语义化版本，如 0.1.0）
+          version=$(sed -n 's/^def version = "\([^"]*\)".*/\1/p' app/build.gradle | head -n 1)
+          echo "version=$version" >> $GITHUB_OUTPUT
       - id: check
         run: |
           if [ ! -z "${{ secrets.RELEASE_KEY_STORE }}" ]; then
