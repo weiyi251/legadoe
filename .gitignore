@@ -1,0 +1,32 @@
+*.iml
+.gradle
+local.properties
+.DS_Store
+/build
+build/
+/captures
+.externalNativeBuild
+/release
+/tmp
+node_modules/
+/app/app
+/app/google
+/app/gradle.properties
+package-lock.json
+.idea/
+# Kotlin 2.0
+.kotlin/
+.cxx
+.vscode
+
+# 签名文件与本地凭据：绝不入仓
+*.jks
+*.keystore
+keystore.properties
+
+# 本地构建产物
+/app/build
+*.apk
+*.aab
+/app/release
+captures/

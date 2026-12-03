@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- ① 总开关 -->
+    <io.legado.app.lib.prefs.SwitchPreference
+        android:defaultValue="false"
+        android:key="studyEnabled"
+        android:summary="@string/study_enabled_summary"
+        android:title="@string/study_enabled"
+        app:iconSpaceReserved="false" />
+
+    <!-- ② 替换规则 -->
+    <io.legado.app.lib.prefs.PreferenceCategory
+        android:title="@string/study_group_replace"
+        app:allowDividerAbove="true"
+        app:iconSpaceReserved="false"
+        app:layout="@layout/view_preference_category">
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="cet4,cet6"
+            android:dependency="studyEnabled"
+            android:key="studyDictTags"
+            android:summary="@string/study_dict_tags_summary"
+            android:title="@string/study_dict_tags"
+            app:entries="@array/study_dict_tags"
+            app:entryValues="@array/study_dict_tags_value"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.SwitchPreference
+            android:defaultValue="true"
+            android:dependency="studyEnabled"
+            android:key="studyWordBookFirst"
+            android:summary="@string/study_word_book_first_summary"
+            android:title="@string/study_word_book_first"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.SeekBarPreference
+            android:defaultValue="30"
+            android:dependency="studyEnabled"
+            android:key="studyHighFreqRatio"
+            android:summary="@string/study_high_freq_ratio_summary"
+            android:title="@string/study_high_freq_ratio"
+            app:MaxValue="100"
+            app:MinValue="0"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.SeekBarPreference
+            android:defaultValue="3"
+            android:dependency="studyEnabled"
+            android:key="studyMaxPerSentence"
+            android:summary="@string/study_max_per_sentence_summary"
+            android:title="@string/study_max_per_sentence"
+            app:MaxValue="10"
+            app:MinValue="0"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.SeekBarPreference
+            android:defaultValue="2"
+            android:dependency="studyEnabled"
+            android:key="studyRepeatGap"
+            android:summary="@string/study_repeat_gap_summary"
+            android:title="@string/study_repeat_gap"
+            app:MaxValue="10"
+            app:MinValue="0"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="0"
+            android:dependency="studyEnabled"
+            android:key="studyMode"
+            android:summary="@string/study_mode_summary"
+            android:title="@string/study_scene_reading"
+            app:entries="@array/study_mode"
+            app:entryValues="@array/study_mode_value"
+            app:iconSpaceReserved="false" />
+
+    </io.legado.app.lib.prefs.PreferenceCategory>
+
+    <!-- ③ 词卡与生词 -->
+    <io.legado.app.lib.prefs.PreferenceCategory
+        android:title="@string/study_group_card"
+        app:allowDividerAbove="true"
+        app:iconSpaceReserved="false"
+        app:layout="@layout/view_preference_category">
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="top"
+            android:dependency="studyEnabled"
+            android:key="studyCardPosition"
+            android:summary="@string/study_card_position_summary"
+            android:title="@string/study_card_position"
+            app:entries="@array/study_card_position"
+            app:entryValues="@array/study_card_position_value"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.SwitchPreference
+            android:defaultValue="false"
+            android:dependency="studyEnabled"
+            android:key="studyAutoAddWord"
+            android:summary="@string/study_auto_add_summary"
+            android:title="@string/study_auto_add"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.SeekBarPreference
+            android:defaultValue="30"
+            android:dependency="studyEnabled"
+            android:key="studyMasteredFrequency"
+            android:summary="@string/study_mastered_frequency_short"
+            android:title="@string/study_mastered_frequency"
+            app:MaxValue="100"
+            app:MinValue="0"
+            app:iconSpaceReserved="false" />
+
+    </io.legado.app.lib.prefs.PreferenceCategory>
+
+    <!-- ④ 生词本 -->
+    <io.legado.app.lib.prefs.PreferenceCategory
+        android:title="@string/study_word_book"
+        app:allowDividerAbove="true"
+        app:iconSpaceReserved="false"
+        app:layout="@layout/view_preference_category">
+
+        <io.legado.app.lib.prefs.Preference
+            android:key="studyWordBook"
+            android:summary="@string/study_word_book_summary_short"
+            android:title="@string/study_word_book"
+            app:iconSpaceReserved="false" />
+
+    </io.legado.app.lib.prefs.PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>
