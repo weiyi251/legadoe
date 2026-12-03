@@ -30,3 +30,5 @@ keystore.properties
 *.aab
 /app/release
 captures/
+# 上游 Firebase 项目配置：属于别人的项目，且本项目用不到（插件未启用）
+/app/google-services.json
