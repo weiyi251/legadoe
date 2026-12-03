@@ -189,10 +189,10 @@
     <string name="offline_cache_s">缓存选择的章节到本地</string>
     <string name="change_origin">换源</string>
     <string name="about_description">
-        \u3000\u3000这是一款使用 Kotlin 全新开发的开源的阅读软件，欢迎您的加入。
+        \u3000\u3000阅读 e 是基于开源阅读（Legado）的英语学习改版：正文里的中文词会换成英文，点一下看词义和例句，合上卡片中文立刻回来。
     </string>
     <string name="app_share_description">
-        阅读 3.0 下载地址：\nhttps://github.com/LegadoTeam/legado/releases
+        阅读 e 下载地址：\nhttps://github.com/weiyi251/legadoe/releases
     </string>
     <string name="version_name">版本 %s</string>
     <string name="pt_background_verification">后台校验书源</string>

@@ -418,18 +418,14 @@ class AppUpdateSelectorTest {
                 "https://cdn.gigu.edu.kg/app/legado_app_release.apk"
             )
         )
+        // 本项目的更新直接取自己 release 里的附件：上游那几个 CDN 镜像里
+        // 只有上游的 APK，走镜像会 404，所以不再提供备用地址。
         val update = release("legado_app_release.apk").copy(downloadUrl = githubUrl)
             .toUpdateInfo()
-        assertEquals(cdnUrl, update.downloadUrl)
-        assertEquals(
-            "https://cdn.gigu.edu.kg/app/legado_app_release.apk",
-            update.mirrorDownloadUrl
-        )
-        assertEquals(
-            "https://cdn.mgz.edu.kg/app/legado_app_release.apk",
-            update.alternateMirrorDownloadUrl
-        )
-        assertEquals(githubUrl, update.backupDownloadUrl)
+        assertEquals(githubUrl, update.downloadUrl)
+        assertNull(update.mirrorDownloadUrl)
+        assertNull(update.alternateMirrorDownloadUrl)
+        assertNull(update.backupDownloadUrl)
         assertNull(resolveAppUpdateBackupUrl(githubUrl, githubUrl))
         assertTrue(isIgnoredAppUpdate("3.26080220", "3.26080220"))
         assertFalse(isIgnoredAppUpdate("3.26080221", "3.26080220"))

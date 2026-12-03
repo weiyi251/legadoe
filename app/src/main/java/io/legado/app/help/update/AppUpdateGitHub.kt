@@ -14,6 +14,9 @@ import io.legado.app.utils.fromJsonArray
 import kotlinx.coroutines.CoroutineScope
 import splitties.init.appCtx
 
+/** 检查更新的仓库。改成自己的仓库，才不会把上游的新版本当成「有更新」 */
+private const val UPDATE_REPO = "weiyi251/legadoe"
+
 @Keep
 @Suppress("unused")
 object AppUpdateGitHub : AppUpdate.AppUpdateInterface {
@@ -24,7 +27,7 @@ object AppUpdateGitHub : AppUpdate.AppUpdateInterface {
 
     private suspend fun getLatestRelease(): List<AppReleaseInfo> {
         val lastReleaseUrl =
-            "https://api.github.com/repos/LegadoTeam/legado/releases?per_page=30"
+            "https://api.github.com/repos/$UPDATE_REPO/releases?per_page=30"
         val res = okHttpClient.newCallResponse {
             url(lastReleaseUrl)
         }
@@ -46,7 +49,7 @@ object AppUpdateGitHub : AppUpdate.AppUpdateInterface {
 
     private suspend fun getBetaRelease(): List<AppReleaseInfo> {
         val res = okHttpClient.newCallResponse {
-            url("https://api.github.com/repos/LegadoTeam/legado/releases/tags/beta")
+            url("https://api.github.com/repos/$UPDATE_REPO/releases/tags/beta")
         }
         if (!res.isSuccessful) {
             throw NoStackTraceException(
@@ -108,19 +111,17 @@ object AppUpdateGitHub : AppUpdate.AppUpdateInterface {
 }
 
 internal fun AppReleaseInfo.toUpdateInfo(isBeta: Boolean = false): AppUpdate.UpdateInfo {
-    val primaryUrl = if (isBeta) downloadUrl else resolveAppUpdateDownloadUrl(name, downloadUrl)
-    val mirrorUrl = if (isBeta) null else resolveAppUpdateMirrorUrl(name, primaryUrl)
-    val alternateMirrorUrl = if (isBeta) {
-        null
-    } else {
-        resolveAppUpdateAlternateMirrorUrl(name, primaryUrl, mirrorUrl)
-    }
+    // 直接从自己的 release 附件下载。上游那几个 cdn.mgz.la / cdn.gigu.edu.kg
+    // 镜像里只有上游的 APK，本项目的文件名在那边不存在，走镜像只会下到 404。
+    val primaryUrl = downloadUrl
+    val mirrorUrl: String? = null
+    val alternateMirrorUrl: String? = null
     return AppUpdate.UpdateInfo(
         tagName = versionName,
         updateLog = note,
         downloadUrl = primaryUrl,
         fileName = name,
-        backupDownloadUrl = if (isBeta) null else resolveAppUpdateBackupUrl(primaryUrl, downloadUrl),
+        backupDownloadUrl = null,
         mirrorDownloadUrl = mirrorUrl,
         alternateMirrorDownloadUrl = alternateMirrorUrl,
         size = size,
