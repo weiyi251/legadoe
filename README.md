@@ -1,4 +1,4 @@
-# Legado Study
+# 阅读 e（legadoe）
 
 基于 [Legado（阅读）](https://github.com/LegadoTeam/legado) 的英语学习改版：把中文小说正文里的词换成英文，点一下就能看词义、例句和词形，合上卡片中文立刻回来。包名 `com.legado.app.study`，可以和原版阅读同时安装。
 

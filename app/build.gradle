@@ -20,7 +20,7 @@ static def releaseTime() {
     return new Date().format("yyMMddHH", TimeZone.getTimeZone("GMT+8"))
 }
 
-def name = "legado"
+def name = "legadoe"
 def version = "3." + releaseTime()
 def versionCodeValue = 30000
 // 本仓库自成一条历史，没有上游的提交计数可用，
