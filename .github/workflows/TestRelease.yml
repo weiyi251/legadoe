@@ -182,7 +182,7 @@ jobs:
         run: |
           expected_packages=(arm universal)
           mapfile -d '' apks < <(find "$GITHUB_WORKSPACE/apk" -maxdepth 1 \
-            -type f -name 'legado_*.apk' -print0)
+            -type f -name 'legadoe_*.apk' -print0)
           if [[ ${#apks[@]} -ne ${#expected_packages[@]} ]]; then
             echo "Expected ${#expected_packages[@]} APKs, found ${#apks[@]}"
             exit 1
@@ -284,7 +284,7 @@ jobs:
       - name: Publish Beta Release
         uses: ncipollo/release-action@v1
         with:
-          name: legado_app_${{ env.VERSION }}
+          name: legadoe_app_${{ env.VERSION }}
           tag: beta
           bodyFile: ${{ github.workspace }}/release-notes.md
           prerelease: true

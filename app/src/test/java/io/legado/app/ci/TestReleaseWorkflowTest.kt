@@ -53,7 +53,7 @@ class TestReleaseWorkflowTest {
         assertTrue(workflowText.contains("tag: beta"))
         assertTrue(workflowText.contains("prerelease: true"))
         assertTrue(workflowText.contains("removeArtifacts: true"))
-        assertTrue(workflowText.contains("name: legado_app_${'$'}{{ env.VERSION }}"))
+        assertTrue(workflowText.contains("name: legadoe_app_${'$'}{{ env.VERSION }}"))
         assertTrue(workflowText.contains("versionCode: ${'$'}{{ steps.set-ver.outputs.versionCode }}"))
         assertTrue(workflowText.contains("git rev-list HEAD --count --no-merges"))
         assertTrue(workflowText.contains("git show -s --format=%ct \"${'$'}COMMIT_SHA\""))

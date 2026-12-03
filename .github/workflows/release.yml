@@ -108,19 +108,19 @@ jobs:
       - name: Upload App To Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: legado_${{ env.product }}
+          name: legadoe_${{ env.product }}
           path: ${{ github.workspace }}/apk/*.apk
 
       - name: Release
         if: ${{ env.product == 'app' }}
         uses: softprops/action-gh-release@v3
         with:
-          name: legado_app_${{ env.VERSION }}
+          name: legadoe_app_${{ env.VERSION }}
           tag_name: ${{ env.VERSION }}
           body_path: ${{ github.workspace }}/CHANGELOG.md
           draft: false
           prerelease: false
-          files: ${{ github.workspace }}/apk/legado_app_*.apk
+          files: ${{ github.workspace }}/apk/legadoe_app_*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       
@@ -137,7 +137,7 @@ jobs:
         with:
           serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
           packageName: io.legado.play
-          releaseFiles: ${{ github.workspace }}/apk/legado_google_*.apk
+          releaseFiles: ${{ github.workspace }}/apk/legadoe_google_*.apk
           track: production
           whatsNewDirectory: ${{ github.workspace }}/ReleaseNotes
 
