@@ -27,7 +27,8 @@ plugins {
     alias libs.plugins.kotlin.android apply false
     alias libs.plugins.kotlin.parcelize apply false
     alias libs.plugins.ksp apply false
-    alias libs.plugins.google.services apply false
+    // 与 app/build.gradle 保持一致：不使用 Firebase，固不声明 google-services 插件
+    // alias libs.plugins.google.services apply false
     alias libs.plugins.room apply false
 
     alias libs.plugins.download apply false

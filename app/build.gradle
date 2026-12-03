@@ -11,7 +11,9 @@ plugins {
     alias libs.plugins.kotlin.parcelize
     alias libs.plugins.room
     alias libs.plugins.ksp
-    alias libs.plugins.google.services
+    // 本项目不使用 Firebase 统计（配置属于上游的 Firebase 项目），
+    // 所以不启用 google-services；需要时把下面这行恢复，并放回 app/google-services.json
+    // alias libs.plugins.google.services
 }
 apply from: 'download.gradle'
 apply from: 'cronet-loader.gradle'
