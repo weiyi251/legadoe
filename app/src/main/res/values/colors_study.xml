@@ -41,4 +41,7 @@
     <color name="button_primary_bg">#FF3B30</color>
     <color name="button_secondary_bg">#33767680</color>
 
+
+    <!-- 控件色：开关、复选、滑杆、文本光标。iOS 用系统色而非品牌红，红只留给被强调的内容 -->
+    <color name="control_tint">#007AFF</color>
 </resources>

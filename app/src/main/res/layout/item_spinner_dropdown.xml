@@ -9,6 +9,6 @@
     android:paddingTop="15dp"
     android:paddingBottom="15dp"
     android:singleLine="true"
-    android:textColor="@color/primaryText"
+    android:textColor="@color/text_primary"
     android:textSize="14sp"
     android:gravity="center" />

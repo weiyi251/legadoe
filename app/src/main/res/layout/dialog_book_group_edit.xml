@@ -10,7 +10,7 @@
         android:id="@+id/tool_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_menu"
+        android:background="@color/surface_grouped"
         android:elevation="5dp"
         android:theme="?attr/actionBarStyle"
         app:displayHomeAsUp="false"
@@ -22,7 +22,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_menu">
+        android:background="@color/surface_grouped">
 
         <io.legado.app.ui.widget.image.CoverImageView
             android:id="@+id/iv_cover"
@@ -63,7 +63,7 @@
             android:layout_height="wrap_content"
             android:padding="3dp"
             android:text="@string/sort"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             app:layout_constraintLeft_toLeftOf="@id/til_group_name"
             app:layout_constraintTop_toBottomOf="@id/til_group_name" />
 

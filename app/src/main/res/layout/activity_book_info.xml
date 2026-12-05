@@ -124,7 +124,7 @@
                                     android:includeFontPadding="false"
                                     android:singleLine="true"
                                     android:text="@string/book_name"
-                                    android:textColor="@color/primaryText"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="18sp"
                                     tools:ignore="RtlHardcoded" />
                             </HorizontalScrollView>
@@ -165,7 +165,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/author"
                                     android:src="@drawable/ic_author"
-                                    app:tint="@color/tv_text_summary" />
+                                    app:tint="@color/text_secondary" />
 
                                 <TextView
                                     android:id="@+id/tv_author"
@@ -177,7 +177,7 @@
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
                                     android:text="@string/author"
-                                    android:textColor="@color/tv_text_summary"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry" />
 
@@ -198,7 +198,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/origin_format"
                                     android:src="@drawable/ic_web_outline"
-                                    app:tint="@color/tv_text_summary" />
+                                    app:tint="@color/text_secondary" />
 
                                 <TextView
                                     android:id="@+id/tv_origin"
@@ -209,7 +209,7 @@
                                     android:includeFontPadding="false"
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
-                                    android:textColor="@color/tv_text_summary"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry"
                                     tools:text="@string/origin_format" />
@@ -243,7 +243,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/read_dur_progress"
                                     android:src="@drawable/ic_book_last"
-                                    app:tint="@color/tv_text_summary" />
+                                    app:tint="@color/text_secondary" />
 
                                 <TextView
                                     android:id="@+id/tv_lasted"
@@ -254,7 +254,7 @@
                                     android:includeFontPadding="false"
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
-                                    android:textColor="@color/tv_text_summary"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry"
                                     tools:text="@string/read_dur_progress" />
@@ -275,7 +275,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/read_dur_progress"
                                     android:src="@drawable/ic_groups"
-                                    app:tint="@color/tv_text_summary" />
+                                    app:tint="@color/text_secondary" />
 
                                 <TextView
                                     android:id="@+id/tv_group"
@@ -286,7 +286,7 @@
                                     android:includeFontPadding="false"
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
-                                    android:textColor="@color/tv_text_summary"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry"
                                     tools:text="@string/group_s" />
@@ -319,7 +319,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/read_dur_progress"
                                     android:src="@drawable/ic_folder_open"
-                                    app:tint="@color/tv_text_summary" />
+                                    app:tint="@color/text_secondary" />
 
                                 <TextView
                                     android:id="@+id/tv_toc"
@@ -330,7 +330,7 @@
                                     android:includeFontPadding="false"
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
-                                    android:textColor="@color/tv_text_summary"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry"
                                     tools:text="@string/toc_s" />

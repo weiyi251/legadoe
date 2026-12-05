@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/book_memo"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -35,7 +35,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="8dp"
-        android:textColor="@color/secondaryText"
+        android:textColor="@color/text_secondary"
         android:textSize="12sp" />
 
     <ScrollView
@@ -50,7 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingVertical="8dp"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textIsSelectable="true"
             android:textSize="16sp" />
     </ScrollView>
@@ -67,7 +67,7 @@
         android:padding="8dp"
         android:saveEnabled="false"
         android:scrollbars="vertical"
-        android:textColor="@color/primaryText"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
         android:visibility="gone" />
 

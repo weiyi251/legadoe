@@ -15,7 +15,6 @@ import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.LocalConfig
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.help.config.ReplacePreviewConfig
-import io.legado.app.help.config.ThemeConfig
 import io.legado.app.help.coroutine.Coroutine
 import io.legado.app.model.BookCover
 import io.legado.app.utils.FileUtils
@@ -88,7 +87,6 @@ internal fun selectedBackupFileNames(isEnabled: (String) -> Boolean): List<Strin
                 listOf(
                     ReadBookConfig.configFileName,
                     ReadBookConfig.shareConfigFileName,
-                    ThemeConfig.configFileName,
                     "config.xml",
                     "videoConfig.xml",
                 )
@@ -332,10 +330,6 @@ object Backup {
         }
         GSON.toJson(shareReadConfigSnapshot).let {
             FileUtils.createFileIfNotExist(backupPath + File.separator + ReadBookConfig.shareConfigFileName)
-                .writeText(it)
-        }
-        GSON.toJson(ThemeConfig.configList).let {
-            FileUtils.createFileIfNotExist(backupPath + File.separator + ThemeConfig.configFileName)
                 .writeText(it)
         }
         DirectLinkUpload.getConfig()?.takeUnless { lanTransfer }?.let {

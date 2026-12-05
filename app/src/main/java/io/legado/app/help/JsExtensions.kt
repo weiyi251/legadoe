@@ -93,7 +93,8 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 import androidx.core.net.toUri
 import io.legado.app.help.config.ReadBookConfig
-import io.legado.app.help.config.ThemeConfig
+import io.legado.app.lib.theme.ThemeStore
+import io.legado.app.utils.hexString
 
 internal fun parseJsRequestHeaders(headers: Any?): Map<String, String> {
     val rawHeaders = when (headers) {
@@ -1377,13 +1378,18 @@ interface JsExtensions : JsEncodeUtils {
      * 获取主题配置
      */
     @JavascriptInterface
-    fun getThemeConfig(): String {
-        val themeConfig = ThemeConfig.getDurConfig(appCtx)
-        return GSON.toJson(themeConfig)
-    }
+    fun getThemeConfig(): String = GSON.toJson(getThemeConfigMap())
 
-    fun getThemeConfigMap(): Map<String, Any?> {
-        return ThemeConfig.getDurConfig(appCtx).toMap()
-    }
+    fun getThemeConfigMap(): Map<String, Any?> = mapOf(
+        "themeName" to if (AppConfig.isNightTheme) "dark" else "light",
+        "isNightTheme" to AppConfig.isNightTheme,
+        "primaryColor" to "#" + ThemeStore.primaryColor(appCtx).hexString,
+        "accentColor" to "#" + ThemeStore.accentColor(appCtx).hexString,
+        "backgroundColor" to "#" + ThemeStore.backgroundColor(appCtx).hexString,
+        "bottomBackground" to "#" + ThemeStore.bottomBackground(appCtx).hexString,
+        "transparentNavBar" to false,
+        "backgroundImgPath" to null,
+        "backgroundImgBlur" to 0
+    )
 
 }

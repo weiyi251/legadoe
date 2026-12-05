@@ -5,7 +5,7 @@
     android:id="@+id/root_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@color/surface_page"
     android:orientation="vertical"
     android:padding="10dp">
 
@@ -20,7 +20,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/style_name"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="16sp" />
 
         <TextView
@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="6dp"
             android:paddingRight="6dp"
-            android:textColor="@color/secondaryText"
+            android:textColor="@color/text_secondary"
             tools:text="文字" />
 
         <ImageView
@@ -38,7 +38,7 @@
             android:layout_height="20dp"
             android:contentDescription="@string/edit"
             android:src="@drawable/ic_edit"
-            app:tint="@color/secondaryText" />
+            app:tint="@color/text_secondary" />
 
         <Space
             android:layout_width="0dp"
@@ -50,7 +50,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/restore"
-            android:textColor="@color/primaryText" />
+            android:textColor="@color/text_primary" />
 
     </LinearLayout>
 
@@ -75,7 +75,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/text_underline"
-            android:textColor="@color/primaryText" />
+            android:textColor="@color/text_primary" />
 
         <androidx.appcompat.widget.AppCompatSpinner
             android:id="@+id/sp_underline"

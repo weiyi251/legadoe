@@ -29,8 +29,10 @@
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primaryDark</item>
         <!-- 强调色统一成系统红：主界面的可点元素与词卡强调色是同一个色 -->
-        <item name="colorAccent">@color/app_accent</item>
-        <item name="colorControlActivated">@color/app_accent</item>
+        <!-- 强调色只用于「被强调的内容」（词条高亮、选中分段）。
+             开关、复选、滑杆这些控件用系统蓝，否则整页到处是红点。 -->
+        <item name="colorAccent">@color/control_tint</item>
+        <item name="colorControlActivated">@color/control_tint</item>
         <item name="actionOverflowMenuStyle">@style/Style.PopupMenu</item>
         <item name="android:itemTextAppearance">@style/Style.MenuItemText</item>
         <item name="android:popupMenuStyle">@style/Style.PopupMenu</item>
@@ -49,17 +51,23 @@
         <item name="paddingTopSystemWindowInsets">true</item>
     </style>
 
+    <!-- 工具栏 / 菜单的文字与图标色，全部走语义令牌，深浅两套自动切换 -->
     <style name="AppTheme.AppBarOverlay.Light" parent="ThemeOverlay.AppCompat.Light">
-        <item name="colorAccent">@color/md_grey_900</item>
+        <item name="colorAccent">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
     <style name="AppTheme.AppBarOverlay.Dark" parent="ThemeOverlay.AppCompat.Dark">
-        <item name="colorAccent">@color/md_grey_50</item>
+        <item name="colorAccent">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light">
         <item name="overlapAnchor">false</item>
-        <item name="colorAccent">@color/md_grey_900</item>
+        <item name="colorAccent">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
     </style>
 
     <style name="Spinner" parent="android:Theme.Holo.Light" />

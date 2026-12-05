@@ -34,4 +34,6 @@
     <color name="button_primary_bg">#FF453A</color>
     <color name="button_secondary_bg">#3D767680</color>
 
+
+    <color name="control_tint">#0A84FF</color>
 </resources>

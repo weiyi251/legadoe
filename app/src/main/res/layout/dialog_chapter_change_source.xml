@@ -4,13 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="@color/surface_page">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/tool_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_menu"
+        android:background="@color/surface_grouped"
         android:elevation="5dp"
         android:theme="?attr/actionBarStyle"
         app:contentInsetEndWithActions="16dp"
@@ -38,7 +38,7 @@
         android:id="@+id/ll_bottom_bar"
         android:layout_width="match_parent"
         android:layout_height="36dp"
-        android:background="@color/background"
+        android:background="@color/surface_page"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="10dp"
@@ -56,7 +56,7 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:singleLine="true"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="12sp" />
 
         <androidx.appcompat.widget.AppCompatImageView
@@ -67,7 +67,7 @@
             android:contentDescription="@string/go_to_top"
             android:src="@drawable/ic_arrow_drop_up"
             android:tooltipText="@string/go_to_top"
-            app:tint="@color/primaryText"
+            app:tint="@color/text_primary"
             tools:ignore="UnusedAttribute" />
 
         <androidx.appcompat.widget.AppCompatImageView
@@ -78,7 +78,7 @@
             android:contentDescription="@string/go_to_bottom"
             android:src="@drawable/ic_arrow_drop_down"
             android:tooltipText="@string/go_to_bottom"
-            app:tint="@color/primaryText"
+            app:tint="@color/text_primary"
             tools:ignore="UnusedAttribute" />
     </LinearLayout>
 
@@ -86,7 +86,7 @@
         android:id="@+id/cl_toc"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="@color/background"
+        android:background="@color/surface_page"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tool_bar">
@@ -95,7 +95,7 @@
             android:id="@+id/fl_hide_toc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/background"
+            android:background="@color/surface_page"
             android:elevation="4dp"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -106,7 +106,7 @@
                 android:background="?android:attr/selectableItemBackground"
                 android:contentDescription="@string/close"
                 android:src="@drawable/ic_arrow_down"
-                app:tint="@color/primaryText" />
+                app:tint="@color/text_primary" />
 
         </FrameLayout>
 
@@ -122,7 +122,7 @@
             android:id="@+id/ll_batch_actions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/background"
+            android:background="@color/surface_page"
             android:orientation="horizontal"
             android:paddingHorizontal="4dp"
             android:visibility="gone"

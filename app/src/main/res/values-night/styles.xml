@@ -1,10 +1,23 @@
 <resources>
 
+    <!--
+      夜间：导航栏底色是 #1C1C1E，工具栏文字必须是浅色。
+      之前没有这一条，?attr/actionBarStyle 还指向 Light 覆盖，
+      于是深色模式下工具栏是「黑字黑底」—— 整个标题栏、标题、返回箭头都看不见。
+    -->
+    <style name="AppTheme.Light" parent="Base.AppTheme">
+        <item name="actionBarStyle">@style/AppTheme.AppBarOverlay.Dark</item>
+    </style>
+
+    <style name="AppTheme.Dark" parent="Base.AppTheme">
+        <item name="actionBarStyle">@style/AppTheme.AppBarOverlay.Dark</item>
+    </style>
+
     <style name="Spinner" parent="android:Theme.Holo" />
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Dark">
         <item name="overlapAnchor">false</item>
-        <item name="colorAccent">@color/md_grey_100</item>
+        <item name="colorAccent">@color/text_primary</item>
     </style>
 
     <style name="Style.Shadow.Top" parent="android:Widget">

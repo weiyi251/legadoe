@@ -18,7 +18,7 @@
         android:id="@+id/field_nav"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:background="@color/background"
+        android:background="@color/surface_page"
         app:tabIndicatorFullWidth="false"
         app:tabMode="scrollable"
         tools:ignore="SpeakableTextPresentCheck" />

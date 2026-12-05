@@ -72,7 +72,7 @@ import io.legado.app.ui.book.audio.config.AudioSkipCredits
 import io.legado.app.ui.widget.dialog.SleepTimerDialog
 import com.dirror.lyricviewx.OnPlayClickListener
 import com.dirror.lyricviewx.LyricUtil
-import io.legado.app.lib.theme.ThemeStore.Companion.accentColor
+import io.legado.app.lib.theme.accentColor
 import io.legado.app.ui.book.audio.SliderPopup.Companion.SPEED
 import io.legado.app.model.SourceCallBack
 import io.legado.app.utils.gone

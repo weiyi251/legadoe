@@ -57,7 +57,7 @@
                     android:includeFontPadding="false"
                     android:singleLine="true"
                     android:text="@string/book_name"
-                    android:textColor="@color/primaryText"
+                    android:textColor="@color/text_primary"
                     android:textSize="20sp" />
             </HorizontalScrollView>
 
@@ -70,7 +70,7 @@
                 android:paddingStart="8dp"
                 android:singleLine="true"
                 android:text="@string/author"
-                android:textColor="@color/tv_text_summary"
+                android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 tools:ignore="RtlSymmetry" />
 
@@ -127,7 +127,7 @@
                 android:contentDescription="@string/chapter_list"
                 android:padding="5dp"
                 android:src="@drawable/ic_chapter_list"
-                app:tint="@color/primaryText" />
+                app:tint="@color/text_primary" />
 
         </LinearLayout>
 

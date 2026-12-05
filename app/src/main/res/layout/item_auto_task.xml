@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textColor="@color/primaryText"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
         app:layout_constraintEnd_toStartOf="@id/swt_enabled"
         app:layout_constraintStart_toStartOf="parent"
@@ -37,7 +37,7 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="2"
-        android:textColor="@color/secondaryText"
+        android:textColor="@color/text_secondary"
         android:textSize="13sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/action_group"
@@ -62,7 +62,7 @@
             android:contentDescription="@string/auto_task_debug"
             android:padding="12dp"
             android:src="@drawable/ic_bug_report"
-            app:tint="@color/primaryText" />
+            app:tint="@color/text_primary" />
 
         <ImageButton
             android:id="@+id/iv_edit"
@@ -72,7 +72,7 @@
             android:contentDescription="@string/edit"
             android:padding="12dp"
             android:src="@drawable/ic_edit"
-            app:tint="@color/primaryText" />
+            app:tint="@color/text_primary" />
 
         <ImageButton
             android:id="@+id/iv_menu_more"
@@ -82,7 +82,7 @@
             android:contentDescription="@string/more_menu"
             android:padding="12dp"
             android:src="@drawable/ic_more_vert"
-            app:tint="@color/primaryText" />
+            app:tint="@color/text_primary" />
 
     </LinearLayout>
 

@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
-            android:textColor="@color/primaryText" />
+            android:textColor="@color/text_primary" />
 
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"

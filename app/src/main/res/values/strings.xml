@@ -746,7 +746,6 @@
     <string name="click_on_selected_show_menu">Tap to display Menu when selected </string>
     <string name="theme">Theme</string>
     <string name="theme_mode">Theme mode</string>
-    <string name="theme_mode_desc">Select a theme you want</string>
     <string name="join_qq_group">Join QQ group</string>
     <string name="bg_image_per">Set the background image requires storage permission</string>
     <string name="input_book_source_url">Input book source address</string>
@@ -1959,4 +1958,8 @@
     <string name="content_search_result_unavailable">This result could not be located reliably in the displayed text. Check text replacement and title settings, then search again.</string>
     <string name="study_word_card">Show word card</string>
     <string name="study_word_card_summary">When off, tapping a word no longer opens the card; replacement, notebook and speech keep working</string>
+    <string name="appearance">Appearance</string>
+    <string name="light_mode">Light mode</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="theme_mode_desc">Light, dark, or follow system</string>
 </resources>

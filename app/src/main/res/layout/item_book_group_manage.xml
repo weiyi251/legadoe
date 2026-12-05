@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/background"
+    android:background="@color/surface_page"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="8dp">
@@ -13,7 +13,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textColor="@color/secondaryText"
+        android:textColor="@color/text_secondary"
         tools:text="group" />
 
     <TextView
@@ -23,7 +23,7 @@
         android:background="?attr/selectableItemBackground"
         android:padding="8dp"
         android:text="@string/edit"
-        android:textColor="@color/secondaryText" />
+        android:textColor="@color/text_secondary" />
 
     <io.legado.app.lib.theme.view.ThemeSwitch
         android:id="@+id/sw_show"

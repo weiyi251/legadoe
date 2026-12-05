@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="@string/sleep_timer_title"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -37,7 +37,7 @@
                 android:gravity="center_vertical"
                 android:minHeight="48dp"
                 android:paddingHorizontal="12dp"
-                android:textColor="@color/primaryText"
+                android:textColor="@color/text_primary"
                 tools:text="30 分钟后停止" />
 
             <io.legado.app.ui.widget.image.ImageButton
@@ -58,7 +58,7 @@
             android:layout_marginTop="12dp"
             android:paddingVertical="4dp"
             android:text="@string/sleep_timer_by_time"
-            android:textColor="@color/secondaryText"
+            android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -100,7 +100,7 @@
             android:layout_marginTop="12dp"
             android:paddingVertical="4dp"
             android:text="@string/sleep_timer_by_chapter"
-            android:textColor="@color/secondaryText"
+            android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
         <LinearLayout

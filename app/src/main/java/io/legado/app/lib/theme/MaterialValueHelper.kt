@@ -14,49 +14,27 @@ import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.dpToPx
 
 /**
- * @author Karim Abou Zeid (kabouzeid)
+ * 文本色与控件色。
+ *
+ * 全部走语义令牌，深浅两套由 values / values-night 提供，
+ * 不再用「主色是不是浅色」反推当前是日间还是夜间 ——
+ * 那个判断在 primary 变成白色之后会把日间算成夜间，于是黑字配黑底。
  */
 @ColorInt
-fun Context.getPrimaryTextColor(dark: Boolean): Int {
-    return if (dark) {
-        ContextCompat.getColor(this, R.color.md_light_primary_text)
-    } else {
-        ContextCompat.getColor(this, R.color.md_dark_primary_text)
-    }
-}
+fun Context.getPrimaryTextColor(@Suppress("UNUSED_PARAMETER") dark: Boolean): Int =
+    ContextCompat.getColor(this, R.color.text_primary)
 
 @ColorInt
-fun Context.getSecondaryTextColor(dark: Boolean): Int {
-    return if (dark) {
-        ContextCompat.getColor(this, R.color.md_light_secondary)
-    } else {
-        ContextCompat.getColor(this, R.color.md_dark_primary_text)
-    }
-}
+fun Context.getSecondaryTextColor(@Suppress("UNUSED_PARAMETER") dark: Boolean): Int =
+    ContextCompat.getColor(this, R.color.text_secondary)
 
 @ColorInt
-fun Context.getPrimaryDisabledTextColor(dark: Boolean): Int {
-    return if (dark) {
-        ContextCompat.getColor(this, R.color.md_light_disabled)
-    } else {
-        ContextCompat.getColor(this, R.color.md_dark_disabled)
-    }
-}
+fun Context.getPrimaryDisabledTextColor(@Suppress("UNUSED_PARAMETER") dark: Boolean): Int =
+    ContextCompat.getColor(this, R.color.text_tertiary)
 
 @ColorInt
-fun Context.getSecondaryDisabledTextColor(dark: Boolean): Int {
-    return if (dark) {
-        ContextCompat.getColor(
-            this,
-            androidx.appcompat.R.color.secondary_text_disabled_material_light
-        )
-    } else {
-        ContextCompat.getColor(
-            this,
-            androidx.appcompat.R.color.secondary_text_disabled_material_dark
-        )
-    }
-}
+fun Context.getSecondaryDisabledTextColor(@Suppress("UNUSED_PARAMETER") dark: Boolean): Int =
+    ContextCompat.getColor(this, R.color.text_tertiary)
 
 val Context.primaryColor: Int
     get() = ThemeStore.primaryColor(this)
@@ -65,7 +43,7 @@ val Context.primaryColorDark: Int
     get() = ThemeStore.primaryColorDark(this)
 
 val Context.accentColor: Int
-    get() = ThemeStore.accentColor(this)
+    get() = ContextCompat.getColor(this, R.color.accent_system)
 
 val Context.backgroundColor: Int
     get() = ThemeStore.backgroundColor(this)
@@ -108,7 +86,7 @@ val Fragment.primaryColorDark: Int
     get() = ThemeStore.primaryColorDark(requireContext())
 
 val Fragment.accentColor: Int
-    get() = ThemeStore.accentColor(requireContext())
+    get() = ContextCompat.getColor(requireContext(), R.color.accent_system)
 
 val Fragment.backgroundColor: Int
     get() = ThemeStore.backgroundColor(requireContext())
@@ -129,14 +107,19 @@ val Fragment.secondaryDisabledTextColor: Int
     get() = requireContext().getSecondaryDisabledTextColor(isDarkTheme)
 
 val Context.buttonDisabledColor: Int
-    get() = if (isDarkTheme) {
-        ContextCompat.getColor(this, R.color.md_dark_disabled)
-    } else {
-        ContextCompat.getColor(this, R.color.md_light_disabled)
-    }
+    get() = ContextCompat.getColor(this, R.color.text_tertiary)
 
+/**
+ * 当前是否暗色。
+ *
+ * 以配置里的 uiMode 为准：资源系统就是按它挑选 values-night 的，
+ * 颜色和这个布尔值因此永远一致。以前用「主色亮度」反推，主色一改就全反了。
+ */
 val Context.isDarkTheme: Boolean
-    get() = ColorUtils.isColorLight(ThemeStore.primaryColor(this))
+    @SuppressLint("DiscouragedApi")
+    get() = (resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
 
 val Fragment.isDarkTheme: Boolean
     get() = requireContext().isDarkTheme

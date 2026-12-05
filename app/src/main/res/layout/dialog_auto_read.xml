@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/background_menu"
+    android:background="@color/surface_grouped"
     android:paddingLeft="16dp"
     android:paddingRight="16dp"
     android:paddingTop="6dp"
@@ -31,7 +31,7 @@
                 android:layout_gravity="center"
                 android:layout_weight="1"
                 android:text="@string/auto_page_speed"
-                android:textColor="@color/primaryText"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp" />
 
             <TextView
@@ -79,7 +79,7 @@
                 android:layout_weight="1"
                 android:contentDescription="@string/chapter_list"
                 android:src="@drawable/ic_toc"
-                app:tint="@color/primaryText"
+                app:tint="@color/text_primary"
                 tools:ignore="NestedWeights" />
 
             <TextView
@@ -90,7 +90,7 @@
                 android:layout_marginTop="3dp"
                 android:text="@string/chapter_list"
                 android:maxLines="1"
-                android:textColor="@color/primaryText"
+                android:textColor="@color/text_primary"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -117,7 +117,7 @@
                 android:layout_weight="1"
                 android:contentDescription="@string/main_menu"
                 android:src="@drawable/ic_menu"
-                app:tint="@color/primaryText"
+                app:tint="@color/text_primary"
                 tools:ignore="NestedWeights" />
 
             <TextView
@@ -128,7 +128,7 @@
                 android:layout_marginTop="3dp"
                 android:text="@string/main_menu"
                 android:maxLines="1"
-                android:textColor="@color/primaryText"
+                android:textColor="@color/text_primary"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -155,7 +155,7 @@
                 android:layout_weight="1"
                 android:contentDescription="@string/stop"
                 android:src="@drawable/ic_auto_page_stop"
-                app:tint="@color/primaryText"
+                app:tint="@color/text_primary"
                 tools:ignore="NestedWeights" />
 
             <TextView
@@ -166,7 +166,7 @@
                 android:layout_marginTop="3dp"
                 android:text="@string/stop"
                 android:maxLines="1"
-                android:textColor="@color/primaryText"
+                android:textColor="@color/text_primary"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -193,7 +193,7 @@
                 android:layout_weight="1"
                 android:contentDescription="@string/setting"
                 android:src="@drawable/ic_settings"
-                app:tint="@color/primaryText"
+                app:tint="@color/text_primary"
                 tools:ignore="NestedWeights" />
 
             <TextView
@@ -204,7 +204,7 @@
                 android:layout_marginTop="3dp"
                 android:text="@string/setting"
                 android:maxLines="1"
-                android:textColor="@color/primaryText"
+                android:textColor="@color/text_primary"
                 android:textSize="12sp" />
         </LinearLayout>
 

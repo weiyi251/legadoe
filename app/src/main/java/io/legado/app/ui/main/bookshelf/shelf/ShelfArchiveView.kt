@@ -24,8 +24,8 @@ import android.view.animation.DecelerateInterpolator
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import io.legado.app.help.glide.ImageLoader
-import io.legado.app.lib.theme.accentColor
-import io.legado.app.lib.theme.backgroundColor
+import androidx.core.content.ContextCompat
+import io.legado.app.R
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.cos
@@ -177,22 +177,34 @@ class ShelfArchiveView @JvmOverloads constructor(
     private val failed = HashSet<String>()
 
     // ---------- 主题 ----------
+    /**
+     * 日夜一律以资源为准。
+     * 以前用「背景色亮度」反推，而背景色是从 SharedPreferences 里读的，
+     * 一旦那个值偏暗，浅色主题下整套书架就会画成黑书脊 + 白字。
+     */
     private val isDark: Boolean by lazy {
-        Color.luminance(context.backgroundColor) < 0.4f
+        (context.resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
     }
 
-    /**
-     * 正文色自己算，不用 primaryTextColor —— legado 那个在浅色主题下返回的是白色，
-     * 画在纸白书脊上就是白字白底。
-     */
     private val inkColor: Int by lazy {
-        if (isDark) 0xFFF2F2F2.toInt() else 0xFF1F1F1Cu.toInt()
+        ContextCompat.getColor(context, R.color.text_primary)
     }
     private val subColor: Int by lazy {
-        if (isDark) 0xFF9E9E9Eu.toInt() else 0xFF6E6E68u.toInt()
+        ContextCompat.getColor(context, R.color.text_secondary)
     }
     private val accent: Int by lazy {
-        runCatching { context.accentColor }.getOrDefault(0xFFB03A3Au.toInt())
+        ContextCompat.getColor(context, R.color.accent_system)
+    }
+    private val pageColor: Int by lazy {
+        ContextCompat.getColor(context, R.color.surface_page)
+    }
+    private val cardColor: Int by lazy {
+        ContextCompat.getColor(context, R.color.surface_grouped)
+    }
+    private val lineColor: Int by lazy {
+        ContextCompat.getColor(context, R.color.separator)
     }
 
     init {
@@ -215,7 +227,7 @@ class ShelfArchiveView @JvmOverloads constructor(
         footprint = spineW + coverW * depthX
         // 两侧的书沿弧线朝下排开，最低的那本比中间低这么多，说明区必须让开
         arcDrop = arcLimit * rowStepDp * density + arcLimit * arcLimit * 0.55f * density
-        captionH = 186f * density
+        captionH = 150f * density
         captionGap = 14f * density
         rowH = authorRail.height + railGap + baseY + coverH + arcDrop + captionGap + captionH
     }
@@ -237,13 +249,14 @@ class ShelfArchiveView @JvmOverloads constructor(
     }
 
     /**
-     * 整排书往上靠：作者轨道只留一点点呼吸空间，
-     * 多出来的空白全部沉到底部说明之后，中段不再出现大片空档。
+     * 竖直居中：整块（作者轨道 + 书 + 说明）在可视区里居中，
+     * 多出来的高度上下平分。之前只往上推 24dp，几百 px 的空白全堆在下面，
+     * 看着像页面没画完。
      */
     private fun shelfTop(height: Float): Float {
         val spare = height - rowH
         if (spare <= 0f) return 4f * density
-        return min(spare * 0.26f, 24f * density)
+        return min(spare * 0.5f, 96f * density)
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -301,7 +314,6 @@ class ShelfArchiveView @JvmOverloads constructor(
         for (slot in first..last) drawFloor(canvas, slot)
         for (slot in first..last) drawBook(canvas, slot)
         if (drawAuthorRail(canvas)) postInvalidateOnAnimation()
-        drawEdgeFades(canvas)
         drawCaptionScrim(canvas)
         drawCaptionDivider(canvas)
         drawCaption(canvas)
@@ -337,31 +349,9 @@ class ShelfArchiveView @JvmOverloads constructor(
     private val booksTop: Float
         get() = topOffset + authorRail.height + railGap
 
-    /**
-     * 左右边缘淡出：最外侧的书用背景色渐隐，不再硬生生被裁断。
-     * 用一个很窄的横向渐变盖住边缘即可，比 canvas.saveLayer 便宜。
-     */
-    private fun drawEdgeFades(canvas: Canvas) {
-        val fadeRatio = 0.12f
-        val w = width * fadeRatio
-        if (w <= 0f) return
-        val bg = context.backgroundColor
-        val top = topOffset + authorRail.height * 0.5f
-        val bottom = captionTop
-
-        fillPaint.shader = LinearGradient(
-            0f, 0f, w, 0f,
-            bg, withAlpha(bg, 0f), Shader.TileMode.CLAMP
-        )
-        canvas.drawRect(0f, top, w, bottom, fillPaint)
-
-        fillPaint.shader = LinearGradient(
-            width.toFloat(), 0f, width - w, 0f,
-            bg, withAlpha(bg, 0f), Shader.TileMode.CLAMP
-        )
-        canvas.drawRect(width - w, top, width.toFloat(), bottom, fillPaint)
-        fillPaint.shader = null
-    }
+    // 边缘淡出已移除。
+    // 之前左右两侧各盖一条 12% 宽的背景色渐变，浅色主题下就是两根粗灰柱，
+    // 看起来像渲染出错。书被视口裁断本来就是书架的正常样子，不需要遮。
 
     /**
      * 说明区的起始 y：中间那本书的底边 → 弧线最低点 → 留一点缝。
@@ -375,9 +365,9 @@ class ShelfArchiveView @JvmOverloads constructor(
      * 两侧弧线最低那本会垂到说明区上方，有了这层渐变，书名永远压在最上层、看得清。
      */
     private fun drawCaptionScrim(canvas: Canvas) {
-        val top = captionTop - 26f * density
+        val top = captionTop - 12f * density
         if (top >= height) return
-        val bg = context.backgroundColor
+        val bg = pageColor
         fillPaint.shader = LinearGradient(
             0f, top, 0f, captionTop + 4f * density,
             withAlpha(bg, 0f), bg, Shader.TileMode.CLAMP,
@@ -386,17 +376,12 @@ class ShelfArchiveView @JvmOverloads constructor(
         fillPaint.shader = null
     }
 
-    /** 书架与说明区之间一条极淡的分隔线，带中间深、两端消失的渐变 */
-    private fun drawCaptionDivider(canvas: Canvas) {
-        val y = captionTop - 9f * density
-        val pad = width * 0.20f
-        fillPaint.shader = LinearGradient(
-            pad, y, width - pad, y,
-            withAlpha(inkColor, 0f), withAlpha(inkColor, 0.09f), Shader.TileMode.CLAMP
-        )
-        canvas.drawRect(pad, y, width - pad, y + density, fillPaint)
-        fillPaint.shader = null
-    }
+    /**
+     * 书架与说明区之间不再画分隔线。
+     * 两端渐隐的一条灰线在浅底上看起来像渲染没擦干净的污迹，
+     * 说明区本身靠字号层级已经足够分开。
+     */
+    private fun drawCaptionDivider(canvas: Canvas) = Unit
 
     private fun drawCaption(canvas: Canvas) {
         if (captionTitle.isEmpty()) return
@@ -457,7 +442,7 @@ class ShelfArchiveView @JvmOverloads constructor(
             if (captionProgressValue >= 0f) {
                 val barW = min(maxW, 190f * density)
                 val left = cx - barW / 2f
-                val barH = 2.5f * density
+                val barH = 2f * density
                 rectF.set(left, y, left + barW, y + barH)
                 fillPaint.color = withAlpha(inkColor, 0.08f)
                 canvas.drawRoundRect(rectF, barH / 2f, barH / 2f, fillPaint)
@@ -529,12 +514,9 @@ class ShelfArchiveView @JvmOverloads constructor(
         for (i in 0 until count) {
             val w = widths[i]
             rectF.set(x, top, x + w, top + chipH)
-            fillPaint.color = withAlpha(accent, if (isDark) 0.20f else 0.10f)
+            fillPaint.color = withAlpha(inkColor, if (isDark) 0.10f else 0.06f)
             canvas.drawRoundRect(rectF, chipH / 2f, chipH / 2f, fillPaint)
-            strokePaint.color = withAlpha(accent, if (isDark) 0.34f else 0.20f)
-            strokePaint.strokeWidth = density
-            canvas.drawRoundRect(rectF, chipH / 2f, chipH / 2f, strokePaint)
-            textPaint.color = accent
+            textPaint.color = subColor
             canvas.drawText(
                 captionTags[i], x + padH,
                 centerBaseline(top + chipH / 2f), textPaint
@@ -546,8 +528,7 @@ class ShelfArchiveView @JvmOverloads constructor(
     }
 
     /** 连载状态用强调色强调一下，其它情况用次要色 */
-    private fun finiteSubColor(finished: Boolean?): Int =
-        if (finished == true) accent else subColor
+    private fun finiteSubColor(finished: Boolean?): Int = subColor
 
     /** Canvas.drawText 不会自动省略，这里按宽度截断加省略号 */
     private fun ellipsize(text: String, maxWidth: Float): String {
@@ -607,8 +588,8 @@ class ShelfArchiveView @JvmOverloads constructor(
         val rx = footprint * 0.60f
         val ry = coverW * 0.10f
         if (rx <= 0f) return
-        val floorColor = if (isDark) 0xFFF6F6F6.toInt() else 0xFF8A806B.toInt()
-        val strength = if (isDark) 0.07f else 0.16f
+        val floorColor = inkColor
+        val strength = if (isDark) 0.22f else 0.13f
         canvas.save()
         canvas.translate(cx, cy)
         canvas.scale(1f, ry / rx)
@@ -669,18 +650,18 @@ class ShelfArchiveView @JvmOverloads constructor(
         path.close()
         fillPaint.shader = LinearGradient(
             ox, oy, ox + dX, oy + dY,
-            if (isDark) 0xFF454545.toInt() else 0xFFDED9CB.toInt(),
-            if (isDark) 0xFF383838.toInt() else 0xFFFBF9F3.toInt(),
+            blend(cardColor, inkColor, 0.10f),
+            blend(cardColor, inkColor, 0.02f),
             Shader.TileMode.CLAMP,
         )
         canvas.drawPath(path, fillPaint)
         fillPaint.shader = null
-        strokePaint.color = if (isDark) 0xFF6E6E6E.toInt() else 0xFFA39D8C.toInt()
+        strokePaint.color = withAlpha(inkColor, 0.28f)
         strokePaint.strokeWidth = 0.7f * density
         canvas.drawPath(path, strokePaint)
 
         // 书页叠层
-        strokePaint.color = if (isDark) 0xFF4C4C4C.toInt() else 0xFFCFCABC.toInt()
+        strokePaint.color = withAlpha(inkColor, 0.14f)
         strokePaint.strokeWidth = 0.9f * density
         for (i in 1..3) {
             val f = i / 4f
@@ -690,7 +671,7 @@ class ShelfArchiveView @JvmOverloads constructor(
                 strokePaint,
             )
         }
-        strokePaint.color = if (isDark) 0xFF6E6E6E.toInt() else 0xFFA39D8C.toInt()
+        strokePaint.color = withAlpha(inkColor, 0.28f)
         strokePaint.strokeWidth = 0.7f * density
         canvas.drawLine(ox, oy, ox + fX, oy + fY, strokePaint)
 
@@ -701,9 +682,9 @@ class ShelfArchiveView @JvmOverloads constructor(
         path.lineTo(ox + fX, oy + fY + coverH)
         path.lineTo(ox, oy + coverH)
         path.close()
-        fillPaint.color = if (isDark) 0xFF343434.toInt() else 0xFFF1EFE8.toInt()
+        fillPaint.color = cardColor
         canvas.drawPath(path, fillPaint)
-        strokePaint.color = if (isDark) 0xFF6E6E6E.toInt() else 0xFFA39D8C.toInt()
+        strokePaint.color = withAlpha(inkColor, 0.30f)
         strokePaint.strokeWidth = 0.9f * density
         canvas.drawLine(ox, oy, ox, oy + coverH, strokePaint)
 
@@ -713,7 +694,7 @@ class ShelfArchiveView @JvmOverloads constructor(
         drawCoverEdgeShade(canvas, ox, oy, fX, fY, dX, dY, coverH)
 
         // 脊 / 面压痕
-        strokePaint.color = if (isDark) 0xFF525252.toInt() else 0xFFC9C3B3.toInt()
+        strokePaint.color = withAlpha(inkColor, 0.18f)
         strokePaint.strokeWidth = density
         canvas.drawLine(ox + fX, oy + fY, ox + fX, oy + fY + coverH, strokePaint)
     }
@@ -839,7 +820,7 @@ class ShelfArchiveView @JvmOverloads constructor(
             return
         }
 
-        fillPaint.color = if (isDark) 0xFF2B2B2B.toInt() else 0xFFFFFFFF.toInt()
+        fillPaint.color = cardColor
         canvas.drawRect(0f, 0f, coverW, coverH, fillPaint)
 
         val pl = coverW * 0.135f
@@ -1207,6 +1188,17 @@ class ShelfArchiveView @JvmOverloads constructor(
     private fun topBaseline(y: Float): Float = y - textPaint.fontMetrics.ascent
 
     private fun bottomBaseline(y: Float): Float = y - textPaint.fontMetrics.descent
+
+    /** 把 fg 按比例叠到 bg 上，得到不透明混色 */
+    private fun blend(bg: Int, fg: Int, f: Float): Int {
+        val k = f.coerceIn(0f, 1f)
+        return Color.argb(
+            255,
+            (Color.red(bg) + (Color.red(fg) - Color.red(bg)) * k).toInt(),
+            (Color.green(bg) + (Color.green(fg) - Color.green(bg)) * k).toInt(),
+            (Color.blue(bg) + (Color.blue(fg) - Color.blue(bg)) * k).toInt(),
+        )
+    }
 
     private fun withAlpha(color: Int, alpha: Float): Int = Color.argb(
         (255 * alpha.coerceIn(0f, 1f)).toInt(),

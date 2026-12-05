@@ -55,7 +55,7 @@
                 android:lines="2"
                 android:scrollbars="none"
                 android:text="@string/book_name"
-                android:textColor="@color/md_dark_primary_text"
+                android:textColor="@color/text_on_accent"
                 android:paddingStart="4dp"
                 android:paddingEnd="4dp"
                 android:paddingBottom="4dp"

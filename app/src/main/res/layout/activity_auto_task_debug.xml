@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="monospace"
             android:padding="12dp"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textIsSelectable="true"
             android:textSize="13sp"
             tools:text="Running task..." />

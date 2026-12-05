@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:padding="18dp"
         android:text="@string/add_to_bookshelf"
-        android:textColor="@color/primaryText"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent" />
@@ -41,7 +41,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/tv_author"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_author"
-            app:tint="@color/tv_text_summary"
+            app:tint="@color/text_secondary"
             tools:ignore="RtlHardcoded,RtlSymmetry" />
 
         <TextView
@@ -64,7 +64,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/tv_origin"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_origin"
-            app:tint="@color/tv_text_summary"
+            app:tint="@color/text_secondary"
             tools:ignore="RtlHardcoded,RtlSymmetry" />
 
         <TextView
@@ -106,7 +106,7 @@
         android:layout_height="wrap_content"
         android:padding="16dp"
         android:text="@string/cancel"
-        android:textColor="@color/secondaryText"
+        android:textColor="@color/text_secondary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintRight_toLeftOf="@+id/tv_ok"
         app:layout_constraintTop_toBottomOf="@+id/book_info" />

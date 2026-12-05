@@ -87,7 +87,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_author"
         app:layout_constraintLeft_toLeftOf="@+id/tv_name"
         app:layout_constraintTop_toTopOf="@+id/tv_author"
-        app:tint="@color/tv_text_summary"
+        app:tint="@color/text_secondary"
         tools:ignore="RtlHardcoded,RtlSymmetry" />
 
     <TextView
@@ -176,7 +176,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_last"
         app:layout_constraintLeft_toLeftOf="@+id/tv_name"
         app:layout_constraintTop_toTopOf="@+id/tv_last"
-        app:tint="@color/tv_text_summary"
+        app:tint="@color/text_secondary"
         tools:ignore="RtlHardcoded,RtlSymmetry" />
 
     <TextView

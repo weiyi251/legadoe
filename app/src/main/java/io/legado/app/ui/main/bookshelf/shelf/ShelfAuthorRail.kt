@@ -51,7 +51,7 @@ class ShelfAuthorRail(
         textPaint: Paint,
         inkColor: Int,
         subColor: Int,
-        accent: Int,
+        @Suppress("UNUSED_PARAMETER") accent: Int,
         top: Float,
     ): Boolean {
         hitRects.clear()
@@ -115,7 +115,8 @@ class ShelfAuthorRail(
             val near = (1f - dist / 1.8f).coerceIn(0f, 1f)
             val lift = focus * 1.5f * density
 
-            // 当前项：一块胶囊底，和白纸书脊拉开层次
+            // 当前项：一块中性的灰胶囊。
+            // 以前用强调色（红）做底，白底上一排粉色药丸，比书还抢眼。
             if (focus > 0.02f) {
                 val padX = 10f * density
                 pill.set(
@@ -124,7 +125,7 @@ class ShelfAuthorRail(
                 )
                 pillPath.reset()
                 pillPath.addRoundRect(pill, pillH / 2f, pillH / 2f, Path.Direction.CW)
-                paint.color = blend(accent, (if (dark) 0.26f else 0.12f) * focus)
+                paint.color = blend(inkColor, (if (dark) 0.16f else 0.07f) * focus)
                 canvas.drawPath(pillPath, paint)
             }
 
@@ -137,7 +138,7 @@ class ShelfAuthorRail(
             }
             textPaint.textSize = if (bold) nameSize else smallSize
             textPaint.color = if (bold) {
-                accent
+                inkColor
             } else {
                 blend(subColor, 0.22f + 0.46f * near)
             }
@@ -148,7 +149,7 @@ class ShelfAuthorRail(
             textPaint.typeface = Typeface.DEFAULT
             textPaint.textSize = countSize
             textPaint.color = if (bold) {
-                blend(accent, 0.78f)
+                blend(subColor, 1f)
             } else {
                 blend(subColor, 0.18f + 0.30f * near)
             }

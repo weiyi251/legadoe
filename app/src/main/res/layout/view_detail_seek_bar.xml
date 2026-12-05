@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:singleLine="true"
         android:text="seek"
-        android:textColor="@color/primaryText"
+        android:textColor="@color/text_primary"
         tools:ignore="HardcodedText" />
 
     <androidx.appcompat.widget.AppCompatImageView
@@ -22,7 +22,7 @@
         android:contentDescription="@string/reduce"
         android:src="@drawable/ic_reduce"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:tint="@color/primaryText" />
+        android:tint="@color/text_primary" />
 
     <io.legado.app.lib.theme.view.ThemeSeekBar
         android:id="@+id/seek_bar"
@@ -39,7 +39,7 @@
         android:contentDescription="@string/plus"
         android:src="@drawable/ic_add"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:tint="@color/primaryText" />
+        android:tint="@color/text_primary" />
 
     <TextView
         android:id="@+id/tv_seek_value"
@@ -48,7 +48,7 @@
         android:gravity="right"
         android:singleLine="true"
         android:text="0"
-        android:textColor="@color/primaryText"
+        android:textColor="@color/text_primary"
         tools:ignore="HardcodedText,RtlHardcoded" />
 
 </LinearLayout>

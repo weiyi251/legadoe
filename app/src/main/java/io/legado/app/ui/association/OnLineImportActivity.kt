@@ -42,9 +42,6 @@ class OnLineImportActivity :
                 "httpTts" -> showDialogFragment(
                     ImportHttpTtsDialog(it.second, true)
                 )
-                "theme" -> showDialogFragment(
-                    ImportThemeDialog(it.second, true)
-                )
                 "txtRule" -> showDialogFragment(
                     ImportTxtTocRuleDialog(it.second, true)
                 )
@@ -98,9 +95,6 @@ class OnLineImportActivity :
                 )
                 "/dictRule" -> showDialogFragment(
                     ImportDictRuleDialog(url, true)
-                )
-                "/theme" -> showDialogFragment(
-                    ImportThemeDialog(url, true)
                 )
                 "/autoTask" -> showDialogFragment(
                     ImportAutoTaskDialog(url, true)

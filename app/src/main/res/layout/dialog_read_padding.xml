@@ -52,7 +52,7 @@
                     android:paddingVertical="0dp"
                     android:text="@string/header"
                     android:textAllCaps="false"
-                    android:textColor="@color/primaryText"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp" />
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -73,7 +73,7 @@
                     android:paddingVertical="0dp"
                     android:text="@string/main_body"
                     android:textAllCaps="false"
-                    android:textColor="@color/primaryText"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     tools:selected="true" />
 
@@ -95,7 +95,7 @@
                     android:paddingVertical="0dp"
                     android:text="@string/footer"
                     android:textAllCaps="false"
-                    android:textColor="@color/primaryText"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp" />
 
             </LinearLayout>

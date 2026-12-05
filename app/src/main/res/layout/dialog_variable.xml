@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="3dp"
-            android:background="@color/background_menu"
+            android:background="@color/surface_grouped"
             android:elevation="5dp"
             android:theme="?attr/actionBarStyle"
             app:displayHomeAsUp="false"
@@ -68,7 +68,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="3dp"
-                    android:textColor="@color/secondaryText"
+                    android:textColor="@color/text_secondary"
                     android:textIsSelectable="true" />
 
             </LinearLayout>

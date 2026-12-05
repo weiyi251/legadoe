@@ -8,7 +8,7 @@
     android:layout_marginEnd="10dp"
     android:layout_marginBottom="3dp"
     android:foreground="?android:attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/background_card"
+    app:cardBackgroundColor="@color/surface_grouped"
     app:cardCornerRadius="8dp"
     app:cardElevation="0dp"
     app:cardUseCompatPadding="false">
@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="14sp" />
 
         <TextView
@@ -35,7 +35,7 @@
             android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/secondaryText"
+            android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
         <TextView
@@ -45,7 +45,7 @@
             android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/secondaryText"
+            android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
     </LinearLayout>

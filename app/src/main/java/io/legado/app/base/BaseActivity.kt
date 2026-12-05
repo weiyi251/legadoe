@@ -19,14 +19,11 @@ import android.window.OnBackInvokedDispatcher
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-import androidx.lifecycle.lifecycleScope
 import androidx.viewbinding.ViewBinding
 import io.legado.app.R
 import io.legado.app.constant.AppConst
-import io.legado.app.constant.AppLog
 import io.legado.app.constant.Theme
 import io.legado.app.help.config.AppConfig
-import io.legado.app.help.config.ThemeConfig
 import io.legado.app.lib.theme.ThemeStore
 import io.legado.app.lib.theme.backgroundColor
 import io.legado.app.lib.theme.primaryColor
@@ -42,11 +39,7 @@ import io.legado.app.utils.installMd3OverflowMenu
 import io.legado.app.utils.setLightStatusBar
 import io.legado.app.utils.setNavigationBarColorAuto
 import io.legado.app.utils.setStatusBarColorAuto
-import io.legado.app.utils.toastOnUi
-import io.legado.app.utils.windowSize
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 abstract class BaseActivity<VB : ViewBinding>(
     val fullScreen: Boolean = true,
@@ -224,25 +217,13 @@ abstract class BaseActivity<VB : ViewBinding>(
         }
     }
 
+    /**
+     * 窗口背景现在是纯色令牌（见 colors_study.xml 的 surface_page），不再支持自定义图片。
+     * 保留这个钩子，欢迎页仍然会覆写它来放自定义启动图。
+     */
     open fun upBackgroundImage() {
         if (!imageBg) return
-        val metrics = windowManager.windowSize
-        lifecycleScope.launch(Dispatchers.IO) {
-            val drawable = try {
-                ThemeConfig.getBgImage(this@BaseActivity, metrics)
-            } catch (_: OutOfMemoryError) {
-                toastOnUi("背景图片太大,内存溢出")
-                null
-            } catch (e: Exception) {
-                AppLog.put("加载背景出错\n${e.localizedMessage}", e)
-                null
-            } ?: return@launch
-            withContext(Dispatchers.Main) {
-                if (!isFinishing && !isDestroyed) {
-                    window.decorView.background = drawable
-                }
-            }
-        }
+        window.decorView.setBackgroundColor(backgroundColor)
     }
 
     open fun setupSystemBar() {

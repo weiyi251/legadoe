@@ -28,7 +28,7 @@
             android:scaleType="center"
             android:visibility="invisible"
             android:src="@drawable/ic_folder"
-            app:tint="@color/primaryText" />
+            app:tint="@color/text_primary" />
     </FrameLayout>
 
     <LinearLayout

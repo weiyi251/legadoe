@@ -96,7 +96,7 @@
             android:lines="2"
             android:scrollbars="none"
             android:text="@string/book_name"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="12sp"
             tools:ignore="RtlHardcoded,RtlSymmetry" />
 

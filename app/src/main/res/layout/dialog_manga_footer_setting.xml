@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/manga_header_chapter"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/manga_header_page"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -88,7 +88,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/manga_header_progress"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -118,7 +118,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/manga_header_footer"
-            android:textColor="@color/primaryText"
+            android:textColor="@color/text_primary"
             android:textSize="14sp" />
 
         <RadioGroup

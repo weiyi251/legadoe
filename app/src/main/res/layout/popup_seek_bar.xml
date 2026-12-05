@@ -11,7 +11,7 @@
         android:id="@+id/tv_seek_value"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/secondaryText" />
+        android:textColor="@color/text_secondary" />
 
     <io.legado.app.lib.theme.view.ThemeSeekBar
         android:id="@+id/seek_bar"

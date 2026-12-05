@@ -37,7 +37,7 @@
                 android:paddingTop="10dp"
                 android:paddingBottom="10dp"
                 android:text="@string/group_style"
-                android:textColor="@color/primaryText" />
+                android:textColor="@color/text_primary" />
 
             <androidx.appcompat.widget.AppCompatSpinner
                 android:id="@+id/sp_group_style"
@@ -62,7 +62,7 @@
                 android:paddingTop="10dp"
                 android:paddingBottom="10dp"
                 android:text="@string/read_progress"
-                android:textColor="@color/primaryText" />
+                android:textColor="@color/text_primary" />
 
             <androidx.appcompat.widget.AppCompatSpinner
                 android:id="@+id/sp_read_progress"
@@ -153,7 +153,7 @@
             android:paddingBottom="8dp"
             android:lineSpacingExtra="3dp"
             android:text="@string/shelf_3d_note"
-            android:textColor="@color/secondaryText"
+            android:textColor="@color/text_secondary"
             android:textSize="12sp"
             android:visibility="gone"
             tools:visibility="visible" />

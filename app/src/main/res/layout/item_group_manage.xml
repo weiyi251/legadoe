@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/background"
+    android:background="@color/surface_page"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="8dp">
@@ -12,7 +12,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textColor="@color/primaryText" />
+        android:textColor="@color/text_primary" />
 
     <TextView
         android:id="@+id/tv_edit"
@@ -21,7 +21,7 @@
         android:background="?attr/selectableItemBackground"
         android:padding="8dp"
         android:text="@string/edit"
-        android:textColor="@color/primaryText" />
+        android:textColor="@color/text_primary" />
 
     <TextView
         android:id="@+id/tv_del"
@@ -31,6 +31,6 @@
         android:background="?attr/selectableItemBackground"
         android:padding="8dp"
         android:text="@string/delete"
-        android:textColor="@color/primaryText" />
+        android:textColor="@color/text_primary" />
 
 </LinearLayout>

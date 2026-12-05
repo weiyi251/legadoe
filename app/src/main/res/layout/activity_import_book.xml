@@ -18,7 +18,7 @@
         android:id="@+id/lay_top"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background"
+        android:background="@color/surface_page"
         android:elevation="1dp"
         android:gravity="center_vertical"
         android:minHeight="36dp"
@@ -34,7 +34,7 @@
             android:focusable="true"
             android:gravity="center_vertical"
             android:singleLine="true"
-            android:textColor="@color/secondaryText"
+            android:textColor="@color/text_secondary"
             android:textSize="13sp"
             tools:text="/" />
 

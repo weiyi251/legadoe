@@ -6,8 +6,8 @@
       HIG toolbars：「减少工具栏背景与着色控件」—— 导航栏与内容同域，用一条发丝线分隔，
       而不是一整块高饱和色压住内容。
     -->
-    <color name="primary">#FFFFFF</color>
-    <color name="primaryDark">#F2F2F7</color>
+    <color name="primary">@color/surface_page</color>
+    <color name="primaryDark">@color/surface_grouped</color>
     <color name="accent">@color/accent_system</color>
 
     <color name="disabled">@color/md_light_disabled</color>
