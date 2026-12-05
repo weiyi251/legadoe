@@ -71,6 +71,8 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
 
     override fun onStart() {
         super.onStart()
+        // 高度仍然 wrap_content：卡片的唯一无界部分是释义区，它自己在 92dp 处
+        // 内部滚动，所以整卡高度天然有上界，不会因为写着「最多 42%」就占满 42%。
         setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         val bottom = AppConfig.studyCardPosition == "bottom"
         // 先锁住阅读页顶部那条状态栏留白（遮罩），再隐藏状态栏图标：
@@ -121,7 +123,7 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             val extra = if (!bottom) {
                 val band = if (bandHeight > 0) bandHeight else statusBarHeight()
                 // 只留一小段呼吸空间，余下的留白一并让给正文
-                (band / 3).coerceIn(6.dpToPx(), 16.dpToPx())
+                (band / 4).coerceIn(4.dpToPx(), 10.dpToPx())
             } else {
                 0
             }
@@ -147,7 +149,7 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             return
         }
         // 标签间距统一 8dp，与详情页一致
-        val gap = resources.getDimensionPixelSize(R.dimen.space_8)
+        val gap = resources.getDimensionPixelSize(R.dimen.space_6)
         binding.flexAlts.horizontalGap = gap
         binding.flexAlts.verticalGap = gap
         binding.tvSpeak.setOnClickListener { speak(currentWord) }
@@ -155,6 +157,9 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
         binding.tvWord.setOnClickListener { openDetail() }
         binding.tvDetail.setOnClickListener { openDetail() }
         binding.tvClose.setOnClickListener { dismiss() }
+        // 词卡样式只定尺寸与字色，底色在这里给：主按钮实心、次按钮浅填充
+        binding.btnPrimary.setBackgroundResource(R.drawable.bg_study_button_primary)
+        binding.btnSecondary.setBackgroundResource(R.drawable.bg_study_button_secondary)
         if (reviewing) {
             // 复习模式只有两个动作：记住了 / 还没记住
             binding.btnPrimary.setOnClickListener { reviewKnown() }
@@ -285,7 +290,7 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             val tv = TextView(requireContext()).apply {
                 text = candidate
                 textSize = 13f
-                setPadding(14.dpToPx(), 5.dpToPx(), 14.dpToPx(), 5.dpToPx())
+                setPadding(11.dpToPx(), 4.dpToPx(), 11.dpToPx(), 4.dpToPx())
                 val selected = candidate == info?.current
                 setTextColor(
                     ContextCompat.getColor(

@@ -1957,4 +1957,6 @@
     <string name="content_search_scope_up">From here up</string>
     <string name="content_search_anchor_unavailable">The reading position could not be located after text processing. Return to the reader and try again, or choose Whole book.</string>
     <string name="content_search_result_unavailable">This result could not be located reliably in the displayed text. Check text replacement and title settings, then search again.</string>
+    <string name="study_word_card">Show word card</string>
+    <string name="study_word_card_summary">When off, tapping a word no longer opens the card; replacement, notebook and speech keep working</string>
 </resources>

@@ -17,21 +17,21 @@
     <color name="surface_page">#000000</color>
     <color name="surface_grouped">#1C1C1E</color>
     <color name="surface_card">#1C1C1E</color>
-    <color name="surface_fill">#7676803D</color>
-    <color name="surface_fill_strong">#7676805C</color>
+    <color name="surface_fill">#3D767680</color>
+    <color name="surface_fill_strong">#5C767680</color>
 
-    <color name="separator">#54545899</color>
+    <color name="separator">#99545458</color>
 
     <color name="state_mastered">#30D158</color>
     <color name="state_learning">#0A84FF</color>
     <color name="state_due">#FF9F0A</color>
 
-    <color name="chip_bg">#7676803D</color>
+    <color name="chip_bg">#3D767680</color>
     <color name="chip_bg_high">#4DFF453A</color>
     <color name="chip_bg_mastered">#3330D158</color>
     <color name="chip_text_mastered">#30D158</color>
 
     <color name="button_primary_bg">#FF453A</color>
-    <color name="button_secondary_bg">#7676803D</color>
+    <color name="button_secondary_bg">#3D767680</color>
 
 </resources>

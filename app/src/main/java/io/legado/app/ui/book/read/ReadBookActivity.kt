@@ -1587,6 +1587,10 @@ class ReadBookActivity : BaseReadBookActivity(),
                 book?.durChapterTitle.orEmpty()
             )
         }
+        // 词卡开关关掉时在这里收尾：
+        // 替换、生词本、朗读、阅读统计都已经在上面的分支里做完，
+        // 不弹浮层只是不挡住正文，正文里那个词照旧显示成中文。
+        if (!AppConfig.studyWordCard) return
         studyWordDialog?.let { oldDialog ->
             // 换词时旧卡片关闭不应还原刚点开的新词；
             // 先占住状态栏留白，避免旧卡关闭瞬间状态栏闪回来

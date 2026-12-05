@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设置行背景。
+  HIG lists-and-tables：行本身不要卡片阴影，靠一条 0.5dp 分隔线表达「这是同一组里的不同项」。
+  分隔线从 16dp 处起头，和图标左边缘对齐，右侧通到底 —— 与 iOS 的分隔线一致。
+  按下态用极淡的填充，而不是深色压暗，避免整行跳变。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector>
+            <item android:state_focused="true">
+                <color android:color="@color/btn_bg_press" />
+            </item>
+            <item android:state_pressed="true">
+                <color android:color="@color/btn_bg_press" />
+            </item>
+            <item>
+                <color android:color="@android:color/transparent" />
+            </item>
+        </selector>
+    </item>
+    <item android:gravity="bottom">
+        <inset android:insetLeft="@dimen/margin_screen">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/separator" />
+                <size android:height="@dimen/hairline" />
+            </shape>
+        </inset>
+    </item>
+</layer-list>

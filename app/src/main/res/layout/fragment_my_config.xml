@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  我的 / 设置。
+  HIG settings：设置页本身没有内容层，整页是一张分组列表，
+  所以页面底用分组底色，行分隔线由每一行自己画（见 bg_pref_row）。
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/surface_page"
     android:orientation="vertical">
 
     <io.legado.app.ui.widget.TitleBar

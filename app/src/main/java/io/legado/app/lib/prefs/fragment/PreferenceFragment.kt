@@ -22,6 +22,13 @@ abstract class PreferenceFragment : PreferenceFragmentCompat() {
         super.onViewCreated(view, savedInstanceState)
         listView.clipToPadding = false
         listView.applyNavigationBarPadding()
+        // 设置页整页是分组列表：列表本身透明，底色由页面给出，
+        // 分组之间靠小节标题的留白与行分隔线区分（HIG lists-and-tables）
+        listView.setBackgroundColor(
+            androidx.core.content.ContextCompat.getColor(
+                requireContext(), io.legado.app.R.color.surface_page
+            )
+        )
     }
 
     @SuppressLint("RestrictedApi")

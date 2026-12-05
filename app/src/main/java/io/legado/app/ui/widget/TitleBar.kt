@@ -7,7 +7,9 @@ import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.LayerDrawable
 import android.util.AttributeSet
+import android.view.Gravity
 import android.view.Menu
 import android.view.View
 import android.widget.ImageView
@@ -15,6 +17,7 @@ import androidx.annotation.ColorInt
 import androidx.annotation.StyleRes
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.alpha
 import androidx.core.view.forEach
 import androidx.core.view.WindowInsetsCompat
@@ -29,6 +32,7 @@ import io.legado.app.lib.theme.getToolbarTextColor
 import io.legado.app.lib.theme.primaryColor
 import io.legado.app.lib.theme.transparentNavBar
 import io.legado.app.utils.ColorUtils
+import io.legado.app.utils.dpToPx
 import io.legado.app.utils.activity
 import io.legado.app.utils.applyTint
 import io.legado.app.utils.getCompatColor
@@ -203,8 +207,10 @@ class TitleBar @JvmOverloads constructor(
             } else if (!opaque && context.transparentNavBar) {
                 setBackgroundColor(Color.TRANSPARENT)
             } else {
-                setBackgroundColor(context.primaryColor)
-                elevation = context.elevation
+                // HIG toolbars：「减少工具栏背景与着色控件」。
+                // 导航栏与内容同色，用一条 0.5dp 发丝线分出边界，不再压一层高饱和色 + 投影。
+                setBackground(hairlineBackground(context.primaryColor))
+                elevation = 0f
             }
 
             stateListAnimator = null
@@ -261,6 +267,20 @@ class TitleBar @JvmOverloads constructor(
 
     fun setSubTitle(subtitleId: Int) {
         toolbar.setSubtitle(subtitleId)
+    }
+
+    /**
+     * 导航栏底色 + 底部发丝线。
+     * LayerDrawable 让分隔线随标题栏高度自适应，不会在滚动时被 content 盖住。
+     */
+    private fun hairlineBackground(@ColorInt color: Int): Drawable {
+        val separatorColor = ContextCompat.getColor(context, R.color.separator)
+        val layers = LayerDrawable(
+            arrayOf(ColorDrawable(color), ColorDrawable(separatorColor))
+        )
+        layers.setLayerGravity(1, Gravity.BOTTOM)
+        layers.setLayerHeight(1, (0.5f.dpToPx()).toInt().coerceAtLeast(1))
+        return layers
     }
 
     fun setTitleTextColor(@ColorInt color: Int) {

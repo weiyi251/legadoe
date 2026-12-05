@@ -79,8 +79,39 @@ object ThemeConfig {
     }
 
     fun applyDayNightInit(context: Context) {
+        migrateToHigPalette(context)
         applyTheme(context)
         initNightMode()
+    }
+
+    /**
+     * 主题色迁移。
+     *
+     * 旧版本默认主色是深棕 #795548、夜间是蓝灰 #546E7A，它们存在 SharedPreferences 里，
+     * 只改 colors.xml 不会生效 —— 一旦用户装过旧版，取到的永远是旧色。
+     * 这里按主题版本号一次性把存活的色值清成新令牌的默认值，用户之后自己挑的颜色不受影响
+     * （迁移只跑一次，改完版本号就不再进入）。
+     */
+    private fun migrateToHigPalette(context: Context) {
+        if (!LocalConfig.needUpTheme) return
+        val setColor = { key: String, colorRes: Int ->
+            context.putPrefInt(key, context.getCompatColor(colorRes))
+        }
+        setColor(PreferKey.cPrimary, R.color.surface_grouped)
+        setColor(PreferKey.cAccent, R.color.accent_system)
+        setColor(PreferKey.cBackground, R.color.surface_page)
+        setColor(PreferKey.cBBackground, R.color.surface_grouped)
+        setColor(PreferKey.cNPrimary, R.color.surface_grouped)
+        setColor(PreferKey.cNAccent, R.color.accent_system)
+        setColor(PreferKey.cNBackground, R.color.surface_page)
+        setColor(PreferKey.cNBBackground, R.color.surface_grouped)
+        // 主题库里的旧配色方案也一并换成新的默认方案，避免「切换主题」把深棕又带回来
+        kotlin.runCatching {
+            val files = File(configFilePath)
+            if (files.exists()) files.delete()
+            configList.clear()
+            configList.addAll(DefaultData.themeConfigs)
+        }.onFailure { it.printOnDebug() }
     }
 
     private fun initNightMode() {
@@ -319,13 +350,16 @@ object ThemeConfig {
 
     private fun getDayTheme(context: Context, name: String): Config {
         val primary =
-            context.getPrefInt(PreferKey.cPrimary, context.getCompatColor(R.color.md_brown_500))
+            context.getPrefInt(PreferKey.cPrimary, context.getCompatColor(R.color.surface_grouped))
         val accent =
-            context.getPrefInt(PreferKey.cAccent, context.getCompatColor(R.color.md_red_600))
+            context.getPrefInt(PreferKey.cAccent, context.getCompatColor(R.color.accent_system))
         val background =
-            context.getPrefInt(PreferKey.cBackground, context.getCompatColor(R.color.md_grey_100))
+            context.getPrefInt(PreferKey.cBackground, context.getCompatColor(R.color.surface_page))
         val bBackground =
-            context.getPrefInt(PreferKey.cBBackground, context.getCompatColor(R.color.md_grey_200))
+            context.getPrefInt(
+                PreferKey.cBBackground,
+                context.getCompatColor(R.color.surface_grouped)
+            )
         val transparentNavBar =
             context.getPrefBoolean(PreferKey.tNavBar, false)
         val bgImgPath =
@@ -355,17 +389,20 @@ object ThemeConfig {
         val primary =
             context.getPrefInt(
                 PreferKey.cNPrimary,
-                context.getCompatColor(R.color.md_blue_grey_600)
+                context.getCompatColor(R.color.surface_grouped)
             )
         val accent =
             context.getPrefInt(
                 PreferKey.cNAccent,
-                context.getCompatColor(R.color.md_deep_orange_800)
+                context.getCompatColor(R.color.accent_system)
             )
         val background =
-            context.getPrefInt(PreferKey.cNBackground, context.getCompatColor(R.color.md_grey_900))
+            context.getPrefInt(PreferKey.cNBackground, context.getCompatColor(R.color.surface_page))
         val bBackground =
-            context.getPrefInt(PreferKey.cNBBackground, context.getCompatColor(R.color.md_grey_850))
+            context.getPrefInt(
+                PreferKey.cNBBackground,
+                context.getCompatColor(R.color.surface_grouped)
+            )
         val transparentNavBar =
             context.getPrefBoolean(PreferKey.tNavBarN, false)
         val bgImgPath =
@@ -407,17 +444,17 @@ object ThemeConfig {
 
             AppConfig.isNightTheme -> {
                 val primary =
-                    getPrefInt(PreferKey.cNPrimary, getCompatColor(R.color.md_blue_grey_600))
+                    getPrefInt(PreferKey.cNPrimary, getCompatColor(R.color.surface_grouped))
                 val accent =
-                    getPrefInt(PreferKey.cNAccent, getCompatColor(R.color.md_deep_orange_800))
+                    getPrefInt(PreferKey.cNAccent, getCompatColor(R.color.accent_system))
                 var background =
-                    getPrefInt(PreferKey.cNBackground, getCompatColor(R.color.md_grey_900))
-                if (ColorUtils.isColorLight(background)) {
-                    background = getCompatColor(R.color.md_grey_900)
+                    getPrefInt(PreferKey.cNBackground, getCompatColor(R.color.surface_page))
+                if (ColorUtils.isColorLight(background) && !AppConfig.isNightTheme) {
+                    background = getCompatColor(R.color.surface_page)
                     putPrefInt(PreferKey.cNBackground, background)
                 }
                 val bBackground =
-                    getPrefInt(PreferKey.cNBBackground, getCompatColor(R.color.md_grey_850))
+                    getPrefInt(PreferKey.cNBBackground, getCompatColor(R.color.surface_grouped))
                 val transparentNavBar =
                     getPrefBoolean(PreferKey.tNavBarN, false)
                 ThemeStore.editTheme(this)
@@ -431,17 +468,20 @@ object ThemeConfig {
 
             else -> {
                 val primary =
-                    getPrefInt(PreferKey.cPrimary, getCompatColor(R.color.md_brown_500))
+                    getPrefInt(PreferKey.cPrimary, getCompatColor(R.color.surface_grouped))
                 val accent =
-                    getPrefInt(PreferKey.cAccent, getCompatColor(R.color.md_red_600))
+                    getPrefInt(PreferKey.cAccent, getCompatColor(R.color.accent_system))
                 var background =
-                    getPrefInt(PreferKey.cBackground, getCompatColor(R.color.md_grey_100))
+                    getPrefInt(PreferKey.cBackground, getCompatColor(R.color.surface_page))
                 if (!ColorUtils.isColorLight(background)) {
-                    background = getCompatColor(R.color.md_grey_100)
+                    background = getCompatColor(R.color.surface_page)
                     putPrefInt(PreferKey.cBackground, background)
                 }
                 val bBackground =
-                    getPrefInt(PreferKey.cBBackground, getCompatColor(R.color.md_grey_200))
+                    getPrefInt(
+                        PreferKey.cBBackground,
+                        getCompatColor(R.color.surface_grouped)
+                    )
                 val transparentNavBar =
                     getPrefBoolean(PreferKey.tNavBar, false)
                 ThemeStore.editTheme(this)

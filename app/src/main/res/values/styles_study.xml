@@ -53,6 +53,37 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
+    <!-- 词卡词头：20sp。原来用 LargeTitle 的 26sp，
+         卡片一弹出来就压掉正文一大块，而词头本身只需要「一眼认出是哪个词」 -->
+    <style name="Text.Study.WordTitle" parent="">
+        <item name="android:textSize">@dimen/study_word_title_size</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- 释义：15sp 比正文 16sp 略小，行距紧凑，一屏能看完 4-5 条词性 -->
+    <style name="Text.Study.Definition" parent="">
+        <item name="android:textSize">@dimen/study_definition_size</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingExtra">@dimen/space_2</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- 词卡内的按钮：40dp 视觉高，配 4dp 外扩触控区凑满 44dp，省下 8dp 高度 -->
+    <style name="Button.Study.Card" parent="">
+        <item name="android:layout_height">@dimen/study_card_button_height</item>
+        <item name="android:textSize">@dimen/text_subhead</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">@dimen/space_12</item>
+        <item name="android:paddingEnd">@dimen/space_12</item>
+    </style>
+
     <!-- ===== 按钮 ===== -->
 
     <!-- 主按钮：整个视图只允许一个，强调色实心 -->
@@ -114,6 +145,49 @@
         <item name="android:textSize">@dimen/text_min</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:includeFontPadding">false</item>
+    </style>
+
+
+    <!-- ===== 阅读菜单底栏 ===== -->
+
+    <!--
+      HIG tab-bars：底栏一项由图标 + 文字组成，触控区至少 48dp 高。
+      原来每项固定 60dp 宽、图标 maxHeight 20dp、文字 12sp，
+      六项之间还插了 weight 空格，导致项与项间距随屏幕宽度乱跳。
+      现在改成等分权重：每项 0 宽 + weight 1，间距由项自身 padding 决定。
+    -->
+    <style name="ReadMenu.Item" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">@dimen/space_6</item>
+        <item name="android:paddingBottom">@dimen/space_4</item>
+    </style>
+
+    <style name="ReadMenu.Item.Icon" parent="">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="ReadMenu.Item.Label" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:layout_marginTop">@dimen/space_2</item>
+        <item name="android:ellipsize">middle</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_min</item>
     </style>
 
 </resources>

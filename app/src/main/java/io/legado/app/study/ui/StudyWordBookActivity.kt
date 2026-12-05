@@ -49,14 +49,11 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
         binding.recyclerView.adapter = adapter
         binding.tvEmpty.setText(R.string.study_empty)
 
-        binding.segmented.setOnClickListener { view ->
-            val index = if (view.id == R.id.segment_mastered) 1 else 0
-            if (index != tabIndex) {
-                tabIndex = index
-                syncSegments()
-                render()
-            }
-        }
+        // 两个段各自绑监听。
+        // 原来监听挂在容器上再用 view.id 判断：回调收到的是容器本身（id=segmented），
+        // 永远不等于 segment_mastered，所以点「已掌握」没有任何反应。
+        binding.segmentLearning.setOnClickListener { selectTab(0) }
+        binding.segmentMastered.setOnClickListener { selectTab(1) }
         binding.etSearch.doOnTextChanged { text, _, _, _ ->
             keyword = text?.toString()?.trim().orEmpty()
             render()
@@ -71,6 +68,12 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
                 render()
             }
         }
+    }
+
+    private fun selectTab(index: Int) {
+        if (index == tabIndex) return
+        tabIndex = index
+        render()
     }
 
     /** 分段控件只有两个段：选中段盖一层白底，文字用主色，另一段用次级色 */

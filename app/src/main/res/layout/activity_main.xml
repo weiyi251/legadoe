@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  主界面外壳。
+  HIG tab-bars：「Include tab labels to help with navigation」—— 原来是无标签模式，
+  四个图标没有任何文字提示，新用户只能靠猜。现在带标签，并使用系统红作为选中色。
+  底栏背景用页面底色而不是卡片色，与内容同域。
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/surface_page"
     android:orientation="vertical">
 
     <androidx.viewpager.widget.ViewPager
@@ -17,10 +24,11 @@
         android:id="@+id/bottom_navigation_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:minHeight="50dp"
+        android:background="@color/surface_page"
+        android:minHeight="@dimen/touch_min"
         app:itemActiveIndicatorStyle="@color/transparent"
-        app:labelVisibilityMode="unlabeled"
+        app:itemIconSize="24dp"
+        app:labelVisibilityMode="labeled"
         app:menu="@menu/main_bnv" />
 
 </LinearLayout>

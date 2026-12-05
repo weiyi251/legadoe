@@ -71,6 +71,10 @@ by appCtx.getSharedPreferences("local", Context.MODE_PRIVATE) {
     val needUpDictRule: Boolean
         get() = !isLastVersion(2, "needUpDictRule")
 
+    /** 主题色迁移到 HIG 令牌体系，只跑一次 */
+    val needUpTheme: Boolean
+        get() = !isLastVersion(1, "themePaletteVersion")
+
     var versionCode
         get() = getLong(versionCodeKey, 0)
         set(value) {

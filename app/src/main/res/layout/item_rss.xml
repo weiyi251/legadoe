@@ -1,41 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  订阅源 · 图标格。
+  HIG collections：图块（icon + 名称）适合数量不多、需要一眼扫过去的入口。
+  图标 56dp 圆角 14dp，名称两行居中、13sp 次级色。原来 padding 16dp 加 50dp 图标，
+  在 4 列网格里每格左右只剩不到 60dp，名称被压成两行贴边。
+-->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_item_focused_on_tv"
+    android:background="?android:attr/selectableItemBackground"
     android:focusable="true"
-    android:foreground="?android:attr/selectableItemBackground"
-    android:padding="16dp"
+    android:paddingStart="@dimen/space_4"
+    android:paddingTop="@dimen/space_12"
+    android:paddingEnd="@dimen/space_4"
+    android:paddingBottom="@dimen/space_12"
     android:scrollbars="none">
 
     <io.legado.app.ui.widget.image.FilletImageView
         android:id="@+id/iv_icon"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:scaleType="centerCrop"
         android:scrollbars="none"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:radius="12dp" />
+        app:radius="14dp" />
 
     <TextView
         android:id="@+id/tv_name"
-        android:layout_width="wrap_content"
+        style="@style/Text.Study.Caption"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_8"
         android:ellipsize="end"
-        android:gravity="top|center_horizontal"
+        android:gravity="center_horizontal"
         android:lines="2"
-        android:scrollbars="none"
-        android:textColor="@color/secondaryText"
-        android:textSize="13sp"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
+        android:lineSpacingExtra="@dimen/space_2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/iv_icon"
         tools:text="RSS" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

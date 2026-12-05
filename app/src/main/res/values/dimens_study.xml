@@ -47,4 +47,11 @@
     <!-- 分段控件高度 -->
     <dimen name="study_segment_height">32dp</dimen>
 
+
+    <!-- 词卡专用：这是覆盖在正文上的浮层，宁可局部滚动，也不要占掉半屏 -->
+    <dimen name="study_word_max_definition">92dp</dimen>
+    <dimen name="study_card_padding_v">12dp</dimen>
+    <dimen name="study_word_title_size">20sp</dimen>
+    <dimen name="study_definition_size">15sp</dimen>
+    <dimen name="study_card_button_height">40dp</dimen>
 </resources>

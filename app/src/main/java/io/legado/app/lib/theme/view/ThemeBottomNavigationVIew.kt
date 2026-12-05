@@ -48,11 +48,13 @@ class ThemeBottomNavigationVIew(context: Context, attrs: AttributeSet) :
             setBackgroundColor(bgColor)
             elevation = context.elevation
         }
-        val textIsDark = ColorUtils.isColorLight(bgColor)
-        val textColor = context.getSecondaryTextColor(textIsDark)
+        // HIG tab-bars：未选中项用次级灰，选中项用 accent。
+        // 之前未选中取 secondaryTextColor，在浅色底上会算成近黑，四个图标全都一样重，
+        // 选中态就只剩一个灰胶囊，看不清当前在哪一页。
+        val textColor = ContextCompat.getColor(context, R.color.text_secondary)
         val colorStateList = Selector.colorBuild()
             .setDefaultColor(textColor)
-            .setSelectedColor(ThemeStore.accentColor(context))
+            .setSelectedColor(ContextCompat.getColor(context, R.color.accent_system))
             .create()
         themeIconTint = colorStateList
         itemIconTintList = colorStateList

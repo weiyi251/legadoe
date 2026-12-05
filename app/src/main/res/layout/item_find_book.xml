@@ -1,60 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  发现页 · 书源分组行。
+  HIG lists-and-tables：这是一条可展开的行，名字主色 16sp，右侧一个指向箭头，
+  行底一条 0.5dp 分隔线。原来整行铺了一层灰色圆角块，截图里十几个块竖着叠成一列色带。
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center"
-    android:orientation="vertical"
+    android:background="@drawable/bg_list_row"
     android:focusable="true"
-    android:background="@drawable/bg_item_focused_on_tv">
+    android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/ll_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp"
-        android:background="@drawable/bg_find_book_group"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
         android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingEnd="@dimen/margin_screen">
 
         <TextView
             android:id="@+id/tv_name"
+            style="@style/Text.Study.Body"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textColor="@color/primaryText"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:textColor="@color/text_primary"
             tools:text="起点中文" />
 
         <io.legado.app.ui.widget.anima.RotateLoading
             android:id="@+id/rotate_loading"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:visibility="gone"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:layout_gravity="center"
-            android:layout_marginRight="4dp"
-            app:loading_width="1dp"
-            tools:ignore="RtlHardcoded" />
+            android:layout_marginEnd="@dimen/space_6"
+            android:visibility="gone"
+            app:loading_width="1.5dp" />
 
         <ImageView
             android:id="@+id/iv_status"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:contentDescription="@null"
             android:src="@drawable/ic_arrow_right"
-            app:tint="@color/secondaryText"
-            tools:ignore="ContentDescription" />
+            app:tint="@color/text_tertiary" />
 
     </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp"
-        android:layout_gravity="center">
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingEnd="@dimen/margin_screen"
+        android:paddingBottom="@dimen/space_8">
 
         <com.google.android.flexbox.FlexboxLayout
             android:id="@+id/flexbox"
@@ -62,8 +66,6 @@
             android:layout_height="wrap_content"
             android:clipToPadding="false"
             android:overScrollMode="never"
-            android:padding="3dp"
-            android:layout_marginTop="8dp"
             android:visibility="gone"
             app:dividerDrawable="@drawable/shape_space_divider"
             app:flexDirection="row"

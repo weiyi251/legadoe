@@ -20,11 +20,11 @@
     <color name="surface_page">#F2F2F7</color>
     <color name="surface_grouped">#FFFFFF</color>
     <color name="surface_card">#FFFFFF</color>
-    <color name="surface_fill">#7676801F</color>
-    <color name="surface_fill_strong">#7676802E</color>
+    <color name="surface_fill">#33767680</color>
+    <color name="surface_fill_strong">#4D767680</color>
 
     <!-- 分隔线 -->
-    <color name="separator">#3C3C4336</color>
+    <color name="separator">#5C3C3C43</color>
 
     <!-- 状态：已掌握用系统绿，学习中用系统蓝 -->
     <color name="state_mastered">#34C759</color>
@@ -32,13 +32,13 @@
     <color name="state_due">#FF9500</color>
 
     <!-- 词卡专用：胶囊底、选中态 -->
-    <color name="chip_bg">#7676801F</color>
+    <color name="chip_bg">#33767680</color>
     <color name="chip_bg_high">#33FF3B30</color>
     <color name="chip_bg_mastered">#1F34C759</color>
     <color name="chip_text_mastered">#248A2E</color>
 
     <!-- 主按钮 / 次按钮 -->
     <color name="button_primary_bg">#FF3B30</color>
-    <color name="button_secondary_bg">#7676801F</color>
+    <color name="button_secondary_bg">#33767680</color>
 
 </resources>

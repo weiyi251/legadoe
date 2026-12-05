@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   设置行 · HIG list row
-  行高至少 60dp，标题 16sp 主色、说明 14sp 次级色，间距用 4pt 网格。
-  说明文字与标题之间只留 2dp：它们属于同一条信息，不需要段落间距。
+  行高 60dp，标题 16sp 主色、说明 13sp 次级色。说明与标题之间只留 2dp ——
+  它们属于同一条信息，不需要段落间距。
+  分组靠一条 0.5dp 分隔线表达（HIG lists-and-tables），不再用卡片阴影。
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_prefs_color"
+    android:background="@drawable/bg_pref_row"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
@@ -24,10 +25,9 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:layout_marginEnd="@dimen/space_16"
-        android:paddingTop="1dp"
+        android:contentDescription="@null"
         android:scaleType="fitCenter"
-        android:visibility="visible"
-        tools:ignore="ContentDescription,RtlHardcoded" />
+        android:visibility="visible" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -42,16 +42,17 @@
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:text="@string/title"
-            android:textColor="@color/primaryText" />
+            android:textColor="@color/text_primary" />
 
         <TextView
             android:id="@+id/preference_desc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_2"
+            android:lineSpacingExtra="@dimen/space_2"
             android:text="@string/default1"
-            android:textColor="@color/secondaryText"
-            android:textSize="@dimen/text_subhead" />
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption" />
 
     </LinearLayout>
 
@@ -61,8 +62,6 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginStart="@dimen/space_8"
-        android:layout_marginTop="@dimen/space_8"
-        android:layout_marginBottom="@dimen/space_8"
         android:gravity="end|center_vertical"
         android:orientation="vertical"
         android:visibility="gone"

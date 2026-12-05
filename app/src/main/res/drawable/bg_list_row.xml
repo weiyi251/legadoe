@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  通用列表行背景：按下态极淡填充 + 底部 0.5dp 分隔线（左侧留 16dp 对齐文字）。
+  HIG lists-and-tables：分组靠分隔线，不靠每行一块彩色 / 灰色底。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector>
+            <item android:state_pressed="true">
+                <color android:color="@color/btn_bg_press" />
+            </item>
+            <item>
+                <color android:color="@android:color/transparent" />
+            </item>
+        </selector>
+    </item>
+    <item android:gravity="bottom">
+        <inset android:insetLeft="@dimen/margin_screen">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/separator" />
+                <size android:height="@dimen/hairline" />
+            </shape>
+        </inset>
+    </item>
+</layer-list>

@@ -12,6 +12,8 @@ object PreferKey {
     const val studyWordBookFirst = "studyWordBookFirst"
     const val studyRepeatGap = "studyRepeatGap"
     const val studyCardPosition = "studyCardPosition"
+    /** 点单词时是否弹出词卡；关掉后点词只做读音/记词，不弹浮层 */
+    const val studyWordCard = "studyWordCard"
     const val studyHighFreqRatio = "studyHighFreqRatio"
     const val studyReviewReminder = "studyReviewReminder"
     const val studyTodayWords = "studyTodayWords"

@@ -1,57 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">@color/md_blue_grey_600</color>
-    <color name="primaryDark">@color/md_blue_grey_700</color>
-    <color name="accent">@color/md_deep_orange_800</color>
+    <color name="primary">#1C1C1E</color>
+    <color name="primaryDark">#000000</color>
+    <color name="accent">@color/accent_system</color>
 
     <color name="disabled">@color/md_dark_disabled</color>
 
-    <color name="background">@color/md_grey_900</color>
-    <color name="background_card">@color/md_grey_850</color>
-    <color name="background_menu">@color/md_grey_800</color>
-    <color name="background_prefs">#10303030</color>
+    <color name="background">@color/surface_page</color>
+    <color name="background_card">@color/surface_grouped</color>
+    <color name="background_menu">@color/surface_grouped</color>
+    <color name="background_prefs">@color/surface_grouped</color>
 
     <color name="night_mask">#69000000</color>
 
-    <color name="transparent10">#10ffffff</color>
-    <color name="transparent20">#20ffffff</color>
-    <color name="transparent30">#30ffffff</color>
-    <color name="transparent50">#50ffffff</color>
+    <color name="transparent10">#1AFFFFFF</color>
+    <color name="transparent20">#33FFFFFF</color>
+    <color name="transparent30">#4DFFFFFF</color>
+    <color name="transparent50">#80FFFFFF</color>
 
-    <color name="bg_divider_line">#363636</color>
+    <color name="bg_divider_line">@color/separator</color>
 
-    <color name="btn_bg_press">#634D4D4D</color>
-    <color name="btn_bg_press_2">#63686868</color>
-    <color name="btn_bg_press_tp">#63C7C7C7</color>
+    <color name="btn_bg_press">#1FFFFFFF</color>
+    <color name="btn_bg_press_2">#2EFFFFFF</color>
+    <color name="btn_bg_press_tp">#14FFFFFF</color>
 
     <color name="card_bg_water">#69121212</color>
     <color name="card_border_water">#39bdbdbd</color>
 
-    <color name="darker_gray">#66666666</color>
+    <color name="darker_gray">@color/text_tertiary</color>
 
-    <color name="tv_btn_normal_black">#737373</color>
-    <color name="tv_btn_press_black">#565656</color>
+    <color name="tv_btn_normal_black">@color/text_secondary</color>
+    <color name="tv_btn_press_black">@color/text_tertiary</color>
 
     <color name="primaryText">@color/text_primary</color>
     <color name="secondaryText">@color/text_secondary</color>
-    <color name="tv_text_summary">#B3B3B3</color>
-    <color name="menu_color_default">#b7b7b7</color>
-
+    <color name="tv_text_summary">@color/text_secondary</color>
+    <color name="tv_text_book_detail">@color/text_secondary</color>
+    <color name="menu_color_default">@color/text_primary</color>
 
     <color name="tv_text_button_nor">#303030</color>
 
-    <!--statusBarBackground-->
-    <color name="navigation_bar_bag">#222222</color>
-    <color name="reviewContentText">#E6FFFFFF</color>
-    <color name="reviewCardStroke">#33FFFFFF</color>
-    <color name="reviewBadgeBg">#26FFFFFF</color>
+    <color name="navigation_bar_bag">@color/surface_grouped</color>
+    <color name="status_bar_bag">@color/surface_page</color>
+    <color name="reviewContentText">@color/text_primary</color>
+    <color name="reviewCardStroke">@color/separator</color>
+    <color name="reviewBadgeBg">@color/surface_fill</color>
 
     <!-- 英语词卡：夜间 -->
-    <color name="study_card_bg">#2B2B2B</color>
-    <color name="study_card_divider">#3C3C3C</color>
-    <color name="study_card_fill">#1FFFFFFF</color>
-    <color name="study_alt_bg">#333333</color>
-    <color name="study_alt_stroke">#4A4A4A</color>
-    <color name="study_alt_bg_selected">#33EB4333</color>
-    <color name="study_chip_high_bg">#2EEB4333</color>
+    <color name="study_card_bg">@color/surface_grouped</color>
+    <color name="study_card_divider">@color/separator</color>
+    <color name="study_card_fill">@color/surface_fill</color>
+    <color name="study_alt_bg">#2C2C2E</color>
+    <color name="study_alt_stroke">@color/separator</color>
+    <color name="study_alt_bg_selected">@color/accent_system_soft</color>
+    <color name="study_chip_high_bg">@color/chip_bg_high</color>
 </resources>

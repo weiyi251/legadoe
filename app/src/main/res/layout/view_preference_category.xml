@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   设置页小节标题。
-  原来是 accent 色（粉/橙），在设置这种长列表里会变成一片彩色噪音；
-  改成三级的次级色，靠位置和留白分组，符合 HIG「分组用留白，不用彩色标题」。
+  HIG settings / lists-and-tables：分组靠留白与小号三级色标题表达，
+  标题不用 accent 色（在长列表里会变成一片彩色噪音），也不全大写。
 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -14,18 +14,17 @@
     <View
         android:id="@+id/preference_divider_above"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/space_16" />
+        android:layout_height="@dimen/space_20" />
 
     <TextView
         android:id="@+id/preference_title"
         style="@style/Text.Study.SectionHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_prefs_color"
         android:paddingStart="@dimen/margin_screen"
-        android:paddingTop="@dimen/space_8"
+        android:paddingTop="@dimen/space_6"
         android:paddingEnd="@dimen/margin_screen"
-        android:paddingBottom="@dimen/space_6"
+        android:paddingBottom="@dimen/space_4"
         tools:ignore="RtlHardcoded,RtlSymmetry" />
 
     <View

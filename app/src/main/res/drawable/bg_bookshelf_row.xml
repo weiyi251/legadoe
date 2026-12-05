@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  书架列表行背景。
+  HIG lists-and-tables：分组列表里每行用一条 0.5dp 分隔线区分，不叠卡片阴影。
+  分隔线从封面右侧 16dp 起头（即文字左边缘），右侧通到底 —— 与 iOS 的 inset 分隔线一致。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector>
+            <item android:state_pressed="true">
+                <color android:color="@color/btn_bg_press" />
+            </item>
+            <item>
+                <color android:color="@android:color/transparent" />
+            </item>
+        </selector>
+    </item>
+    <item android:gravity="bottom">
+        <inset android:insetLeft="@dimen/margin_screen">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/separator" />
+                <size android:height="@dimen/hairline" />
+            </shape>
+        </inset>
+    </item>
+</layer-list>

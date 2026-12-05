@@ -84,6 +84,14 @@
         app:iconSpaceReserved="false"
         app:layout="@layout/view_preference_category">
 
+        <io.legado.app.lib.prefs.SwitchPreference
+            android:defaultValue="true"
+            android:dependency="studyEnabled"
+            android:key="studyWordCard"
+            android:summary="@string/study_word_card_summary"
+            android:title="@string/study_word_card"
+            app:iconSpaceReserved="false" />
+
         <io.legado.app.lib.prefs.NameListPreference
             android:defaultValue="top"
             android:dependency="studyEnabled"

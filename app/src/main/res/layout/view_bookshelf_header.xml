@@ -1,90 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  书架顶部：统计 + 「继续阅读」。
+  HIG lists-and-tables：这属于一组信息的两个层级，用字号与颜色区分，不用两条分割线。
+  「继续阅读」做成一行可点的 cell：书名主色、章节与进度次级色，行高 44dp。
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingLeft="16dp"
-    android:paddingTop="8dp"
-    android:paddingRight="16dp"
-    android:paddingBottom="12dp"
+    android:paddingStart="@dimen/margin_screen"
+    android:paddingTop="@dimen/space_8"
+    android:paddingEnd="@dimen/margin_screen"
+    android:paddingBottom="@dimen/space_4"
     android:visibility="gone">
 
     <TextView
         android:id="@+id/tv_shelf_stats"
+        style="@style/Text.Study.Caption"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/tv_text_summary"
-        android:textSize="@dimen/font_size_normal"
-        tools:text="128 books · 23 reading" />
+        tools:text="128 本 · 在读 23" />
 
     <LinearLayout
         android:id="@+id/continue_reading"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="@dimen/space_4"
         android:background="?attr/selectableItemBackground"
         android:focusable="true"
         android:gravity="center_vertical"
-        android:minHeight="48dp"
+        android:minHeight="@dimen/touch_min"
         android:orientation="horizontal"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingTop="@dimen/space_8"
+        android:paddingBottom="@dimen/space_8"
         android:visibility="gone"
         tools:visibility="visible">
 
         <TextView
             android:id="@+id/tv_continue_label"
+            style="@style/Text.Study.Caption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/continue_read"
-            android:textColor="@color/tv_text_summary"
-            android:textSize="@dimen/font_size_normal"
-            android:singleLine="true" />
+            android:singleLine="true"
+            android:text="@string/continue_read" />
 
         <TextView
             android:id="@+id/tv_continue_name"
+            style="@style/Text.Study.Subhead"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/space_8"
             android:layout_weight="1"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/primaryText"
-            android:textSize="@dimen/font_size_normal"
+            android:textColor="@color/text_primary"
             tools:text="A book" />
 
         <TextView
             android:id="@+id/tv_continue_chapter"
+            style="@style/Text.Study.Caption"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="@dimen/space_4"
             android:layout_weight="1"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/tv_text_summary"
-            android:textSize="@dimen/font_size_normal"
-            tools:text="Chapter 60" />
+            tools:text="第 60 章" />
 
         <TextView
             android:id="@+id/tv_continue_percent"
+            style="@style/Text.Study.Caption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="@dimen/space_4"
             android:singleLine="true"
-            android:textColor="@color/tv_text_summary"
-            android:textSize="@dimen/font_size_normal"
             tools:text="59%" />
 
         <ImageView
             android:id="@+id/iv_continue_arrow"
             android:layout_width="16dp"
             android:layout_height="16dp"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="@dimen/space_4"
             android:contentDescription="@null"
             android:src="@drawable/ic_arrow_right"
-            app:tint="@color/tv_text_summary" />
+            app:tint="@color/text_tertiary" />
 
     </LinearLayout>
 

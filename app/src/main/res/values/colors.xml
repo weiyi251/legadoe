@@ -1,139 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">@color/md_light_blue_600</color>
-    <color name="primaryDark">@color/md_light_blue_700</color>
-    <color name="accent">@color/md_pink_800</color>
+    <!--
+      主色板接入 HIG 的层级语义：
+      primary 现在是导航栏底色（白），不再是深棕。
+      HIG toolbars：「减少工具栏背景与着色控件」—— 导航栏与内容同域，用一条发丝线分隔，
+      而不是一整块高饱和色压住内容。
+    -->
+    <color name="primary">#FFFFFF</color>
+    <color name="primaryDark">#F2F2F7</color>
+    <color name="accent">@color/accent_system</color>
 
     <color name="disabled">@color/md_light_disabled</color>
 
-    <color name="divider">#66666666</color>
+    <color name="divider">@color/separator</color>
 
     <color name="lightBlue_color">#FF578FCC</color>
 
-    <color name="error">#eb4333</color>
-    <color name="success">#439b53</color>
+    <color name="error">@color/accent_system</color>
+    <color name="success">@color/state_mastered</color>
 
     <color name="night_mask">#00000000</color>
 
-    <color name="background">@color/md_grey_50</color>
-    <color name="background_card">@color/md_grey_100</color>
-    <color name="background_menu">@color/md_grey_200</color>
-    <color name="background_prefs">#7fffffff</color>
+    <!-- 三层表面：页面 / 卡片 / 栏 -->
+    <color name="background">@color/surface_page</color>
+    <color name="background_card">@color/surface_grouped</color>
+    <color name="background_menu">@color/surface_grouped</color>
+    <color name="background_prefs">@color/surface_grouped</color>
 
     <color name="transparent">#00000000</color>
 
-    <color name="transparent10">#10000000</color>
-    <color name="transparent20">#20000000</color>
-    <color name="transparent30">#30000000</color>
-    <color name="transparent50">#50000000</color>
+    <color name="transparent10">#1A767680</color>
+    <color name="transparent20">#33767680</color>
+    <color name="transparent30">#4D767680</color>
+    <color name="transparent50">#80767680</color>
     <color name="photo_viewer_scrim">#E6000000</color>
 
-    <color name="highlight">#d3321b</color>
+    <color name="highlight">@color/accent_system</color>
 
-    <!--
-      主界面配色接入学习模块的同一套语义令牌：
-      accent 用系统红，与词卡强调色一致；primaryText / secondaryText 收敛到
-      HIG 的正交灰阶，正文对比度更高，次级文字仍然可读。
-    -->
     <color name="app_accent">@color/accent_system</color>
 
-    <color name="btn_bg_press">#63ACACAC</color>
-    <color name="btn_bg_press_2">#63858585</color>
-    <color name="btn_bg_press_tp">#632C2C2C</color>
+    <color name="btn_bg_press">#14000000</color>
+    <color name="btn_bg_press_2">#1F000000</color>
+    <color name="btn_bg_press_tp">#14FFFFFF</color>
 
     <color name="card_bg_water">#69fdfdfd</color>
     <color name="card_border_water">#39424242</color>
 
-    <color name="tv_btn_normal_black">#737373</color>
-    <color name="tv_btn_press_black">#adadad</color>
+    <color name="tv_btn_normal_black">@color/text_secondary</color>
+    <color name="tv_btn_press_black">@color/text_tertiary</color>
 
     <color name="primaryText">@color/text_primary</color>
     <color name="secondaryText">@color/text_secondary</color>
-    <color name="tv_text_summary">#8A2C2C2C</color>
-    <color name="tv_text_book_detail">#dfdfdf</color>
-    <color name="menu_color_default">#383838</color>
+    <color name="tv_text_summary">@color/text_secondary</color>
+    <color name="tv_text_book_detail">@color/text_secondary</color>
+    <color name="menu_color_default">@color/text_primary</color>
 
-
-    <color name="tv_text_button_nor">#efefef</color>
+    <color name="tv_text_button_nor">#EFEFEF</color>
 
     <color name="light_translucent">#23000000</color>
-    <color name="common_gray">#EEEEEE</color>
-    <color name="darker_gray">#aaaaaaaa</color>
+    <color name="common_gray">@color/surface_fill</color>
+    <color name="darker_gray">@color/text_tertiary</color>
 
-    <!-- 分格线背景色 -->
-    <color name="bg_divider_line">#8fe0e0e0</color>
-    <!--statusBarBackground-->
-    <color name="status_bar_bag">#19000000</color>
-    <color name="navigation_bar_bag">#f4f4f4</color>
+    <color name="bg_divider_line">@color/separator</color>
+    <color name="status_bar_bag">@color/surface_page</color>
+    <color name="navigation_bar_bag">@color/surface_grouped</color>
 
-    <!--base-color-->
     <color name="translucent">#99343434</color>
     <color name="black">#000000</color>
     <color name="white">#ffffff</color>
 
-    <!-- btn -->
     <color name="btn_write">#ffffffff</color>
     <color name="btn_write_press">#efe0e0e0</color>
 
-    <!--"control" means checkbox / radio button-->
-
     <!--LIGHT-->
-    <!--12%-->
     <color name="ate_switch_track_disabled_light">#1F000000</color>
     <color name="ate_button_disabled_light">#1F000000</color>
-    <!-- 26% -->
     <color name="ate_control_disabled_light">#43000000</color>
     <color name="ate_switch_track_normal_light">#43000000</color>
     <color name="ate_button_text_disabled_light">#43000000</color>
-    <!-- 38% -->
     <color name="ate_text_disabled_light">#61000000</color>
-    <!-- 54% -->
     <color name="ate_secondary_text_light">#8A000000</color>
     <color name="ate_icon_light">#8A000000</color>
     <color name="ate_control_normal_light">#8A000000</color>
-    <!-- 87% -->
     <color name="ate_primary_text_light">#DE000000</color>
-    <!--Grey 50, #FAFAFA, Opacity  100%-->
     <color name="ate_switch_thumb_normal_light">#FFFAFAFA</color>
-    <!--Grey 400, #BDBDBD, Opacity  100%-->
     <color name="ate_switch_thumb_disabled_light">#FFBDBDBD</color>
-    <!---->
     <color name="ate_navigation_drawer_selected_light">#E8E8E8</color>
 
     <!--DARK-->
-    <!--10%-->
     <color name="ate_switch_track_disabled_dark">#1AFFFFFF</color>
-    <!--12%-->
     <color name="ate_button_disabled_dark">#1F000000</color>
-    <!-- 30% -->
     <color name="ate_control_disabled_dark">#4DFFFFFF</color>
     <color name="ate_switch_track_normal_dark">#4DFFFFFF</color>
     <color name="ate_button_text_disabled_dark">#4DFFFFFF</color>
     <color name="ate_text_disabled_dark">#4DFFFFFF</color>
-    <!-- 70% -->
     <color name="ate_secondary_text_dark">#B3FFFFFF</color>
     <color name="ate_icon_dark">#B3FFFFFF</color>
     <color name="ate_control_normal_dark">#B3FFFFFF</color>
-    <!-- 100% -->
     <color name="ate_primary_text_dark">#FFFFFFFF</color>
-    <!--Grey 400, #BDBDBD, Opacity  100%-->
     <color name="ate_switch_thumb_normal_dark">#FFBDBDBD</color>
-    <!--Grey 800, #424242, Opacity 100%-->
     <color name="ate_switch_thumb_disabled_dark">#FF424242</color>
-    <!---->
     <color name="ate_navigation_drawer_selected_dark">#202020</color>
 
     <color name="book_ant_10">#141414</color>
-    <color name="reviewContentText">#CC000000</color>
-    <color name="reviewCardStroke">#16000000</color>
-    <color name="reviewBadgeBg">#12000000</color>
+    <color name="reviewContentText">@color/text_primary</color>
+    <color name="reviewCardStroke">@color/separator</color>
+    <color name="reviewBadgeBg">@color/surface_fill</color>
 
     <!-- 英语词卡：浅色 -->
-    <color name="study_card_bg">#FAFAFA</color>
-    <color name="study_card_divider">#EEEEEE</color>
-    <color name="study_card_fill">#14000000</color>
+    <color name="study_card_bg">@color/surface_grouped</color>
+    <color name="study_card_divider">@color/separator</color>
+    <color name="study_card_fill">@color/surface_fill</color>
     <color name="study_alt_bg">#FFFFFF</color>
-    <color name="study_alt_stroke">#E0E0E0</color>
-    <color name="study_alt_bg_selected">#22EB4333</color>
-    <color name="study_chip_high_bg">#1FEB4333</color>
+    <color name="study_alt_stroke">@color/separator</color>
+    <color name="study_alt_bg_selected">@color/accent_system_soft</color>
+    <color name="study_chip_high_bg">@color/chip_bg_high</color>
 </resources>

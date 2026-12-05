@@ -69,7 +69,13 @@ open class Preference(context: Context, attrs: AttributeSet) :
             if (iconView is ImageView) {
                 iconView.isVisible = icon != null
                 iconView.setImageDrawable(icon)
-                iconView.setColorFilter(context.accentColor)
+                // 图标是装饰，不是可点元素；用次级色而不是 accent，
+                // 才能让 accent 只出现在真正的操作上（HIG color）。
+                iconView.setColorFilter(
+                    androidx.core.content.ContextCompat.getColor(
+                        context, io.legado.app.R.color.text_secondary
+                    )
+                )
             }
 
             if (weightLayoutRes != null && weightLayoutRes != 0 && viewId != null && viewId != 0) {

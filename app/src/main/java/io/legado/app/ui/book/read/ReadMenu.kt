@@ -215,6 +215,8 @@ class ReadMenu @JvmOverloads constructor(
         tvNext.setTextColor(chapterTextColor)
         ivCatalog.setColorFilter(textColor, PorterDuff.Mode.SRC_IN)
         tvCatalog.setTextColor(textColor)
+        ivStudy.setColorFilter(textColor, PorterDuff.Mode.SRC_IN)
+        tvStudy.setTextColor(textColor)
         ivReadAloud.setColorFilter(textColor, PorterDuff.Mode.SRC_IN)
         tvReadAloud.setTextColor(textColor)
         ivFont.setColorFilter(textColor, PorterDuff.Mode.SRC_IN)
@@ -369,7 +371,6 @@ class ReadMenu @JvmOverloads constructor(
     fun runMenuIn(anim: Boolean = !AppConfig.isEInkMode) {
         val showMemo = context.getPrefBoolean(PreferKey.showBookMemo, false)
         binding.llMemo.isVisible = showMemo
-        binding.memoSpacer.isVisible = showMemo
         callBack.onMenuShow()
         this.visible()
         binding.titleBar.visible()

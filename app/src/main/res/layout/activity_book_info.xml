@@ -68,7 +68,7 @@
                             android:layout_marginTop="90dp"
                             app:arcDirectionTop="true"
                             app:arcHeight="36dp"
-                            app:bgColor="@color/background" />
+                            app:bgColor="@color/surface_page" />
 
                         <androidx.cardview.widget.CardView
                             android:id="@+id/iv_cover_c"
@@ -95,7 +95,7 @@
                         android:id="@+id/ll_info"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@color/background"
+                        android:background="@color/surface_page"
                         android:orientation="vertical"
                         android:paddingLeft="8dp"
                         android:paddingRight="8dp"
@@ -403,7 +403,7 @@
             android:id="@+id/fl_action"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/background_menu"
+            android:background="@color/surface_grouped"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="12dp"

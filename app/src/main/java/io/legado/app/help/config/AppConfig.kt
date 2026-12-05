@@ -101,6 +101,14 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
         get() = appCtx.getPrefString(PreferKey.studyCardPosition, "top") ?: "top"
         set(value) = appCtx.putPrefString(PreferKey.studyCardPosition, value)
 
+    /**
+     * 点单词时是否弹出词卡。
+     * 关掉后点词不弹浮层：不改动替换、生词本、朗读和统计，只是不再挡住正文。
+     */
+    var studyWordCard: Boolean
+        get() = appCtx.getPrefBoolean(PreferKey.studyWordCard, true)
+        set(value) = appCtx.putPrefBoolean(PreferKey.studyWordCard, value)
+
     /** 当前词典内高频词优先比例（0-100），0 表示关闭优先 */
     var studyHighFreqRatio: Int
         get() = kotlin.runCatching {
@@ -1219,4 +1227,3 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
 internal fun normalizeJsSourceApiToken(value: String?): String? {
     return value?.trim()?.takeIf { it.isNotEmpty() }
 }
-
