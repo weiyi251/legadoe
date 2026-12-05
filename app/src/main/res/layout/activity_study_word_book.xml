@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  生词本 · HIG inset grouped list
+  标题栏 → 搜索框 → 分段控件 → 列表。
+  分组列表用系统页面底色，行本身是白卡片，中间用 0.5dp 分隔线，
+  这样一屏里的层级只有「页底 / 卡片 / 文字」三层。
+-->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/surface_page">
 
     <io.legado.app.ui.widget.TitleBar
         android:id="@+id/title_bar"
@@ -11,45 +18,151 @@
         app:layout_constraintTop_toTopOf="parent"
         app:title="@string/study_word_book" />
 
+    <!-- ===== 搜索 ===== -->
+    <LinearLayout
+        android:id="@+id/ll_search"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_min"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/space_4"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:background="@drawable/bg_study_search"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_12"
+        android:paddingEnd="@dimen/space_4"
+        app:layout_constraintTop_toBottomOf="@id/title_bar">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔍"
+            android:textSize="@dimen/text_subhead" />
+
+        <EditText
+            android:id="@+id/et_search"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/space_6"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/study_search_hint"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1"
+            android:padding="0dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_tertiary"
+            android:textSize="@dimen/text_body" />
+
+        <TextView
+            android:id="@+id/btn_clear_search"
+            style="@style/Button.Study.Icon"
+            android:layout_width="@dimen/touch_min"
+            android:layout_height="@dimen/touch_min"
+            android:contentDescription="@string/study_close"
+            android:text="✕" />
+    </LinearLayout>
+
+    <!-- ===== 分段控件 ===== -->
+    <LinearLayout
+        android:id="@+id/segmented"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/study_segment_height"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/space_12"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:background="@drawable/bg_study_segment"
+        android:orientation="horizontal"
+        android:padding="2dp"
+        app:layout_constraintTop_toBottomOf="@id/ll_search">
+
+        <TextView
+            android:id="@+id/segment_learning"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_study_segment_thumb"
+            android:gravity="center"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/segment_mastered"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textSize="@dimen/text_caption" />
+    </LinearLayout>
+
+    <!-- ===== 摘要 + 复习入口 ===== -->
     <TextView
         android:id="@+id/tv_summary"
-        android:layout_width="match_parent"
+        style="@style/Text.Study.Caption"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingTop="4dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="8dp"
-        android:textColor="@color/secondaryText"
-        android:textSize="12sp"
-        app:layout_constraintTop_toBottomOf="@id/title_bar" />
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/space_12"
+        android:layout_marginEnd="@dimen/space_8"
+        app:layout_constraintBottom_toBottomOf="@id/btn_review"
+        app:layout_constraintEnd_toStartOf="@id/btn_review"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_review" />
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tab_layout"
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/btn_review"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_marginTop="@dimen/space_8"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:background="@drawable/bg_study_button_primary"
+        android:gravity="center"
+        android:minWidth="88dp"
+        android:paddingStart="@dimen/space_12"
+        android:paddingEnd="@dimen/space_12"
+        android:textColor="@color/text_on_accent"
+        android:textSize="@dimen/text_caption"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/segmented" />
+
+    <TextView
+        android:id="@+id/tv_today"
+        style="@style/Text.Study.Caption"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/tv_summary"
-        app:tabMode="fixed" />
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/space_12"
+        android:layout_marginEnd="@dimen/margin_screen"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_review" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingBottom="16dp"
+        android:paddingTop="@dimen/space_8"
+        android:paddingBottom="@dimen/space_16"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tab_layout" />
+        app:layout_constraintTop_toBottomOf="@id/tv_today" />
 
     <TextView
         android:id="@+id/tv_empty"
+        style="@style/Text.Study.Subhead"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/study_empty"
-        android:textColor="@color/secondaryText"
+        android:gravity="center"
+        android:paddingStart="@dimen/space_32"
+        android:paddingEnd="@dimen/space_32"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/recycler_view"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="@id/recycler_view" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

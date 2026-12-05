@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设计令牌 · 尺寸
+  按 Apple HIG 的 4pt 网格取值：所有间距、圆角、触控区都从这里引用，
+  布局文件里不再出现随手写的数字。
+-->
+<resources>
+
+    <!-- 间距：4pt 基准，常用的四档 -->
+    <dimen name="space_2">2dp</dimen>
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_6">6dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_20">20dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+
+    <!-- 页面边距：分组列表用 16dp，卡片用 20dp -->
+    <dimen name="margin_screen">16dp</dimen>
+    <dimen name="margin_card">20dp</dimen>
+
+    <!-- 触控区：HIG 要求按钮至少 44×44pt -->
+    <dimen name="touch_min">44dp</dimen>
+    <dimen name="touch_icon">44dp</dimen>
+
+    <!-- 圆角：连续圆角近似值，卡片 16、控件 12、胶囊取半高 -->
+    <dimen name="radius_small">8dp</dimen>
+    <dimen name="radius_control">12dp</dimen>
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="radius_sheet">22dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- 线宽：分隔线用 0.5dp，贴近 1 物理像素 -->
+    <dimen name="hairline">0.5dp</dimen>
+
+    <!-- 词卡高度上限：内容超过就内部滚动，卡片不铺满整屏 -->
+    <dimen name="study_card_max_definition">150dp</dimen>
+
+    <!-- 生词本行高 -->
+    <dimen name="study_row_min_height">64dp</dimen>
+
+    <!-- 复习进度条高度 -->
+    <dimen name="study_progress_height">4dp</dimen>
+
+    <!-- 分段控件高度 -->
+    <dimen name="study_segment_height">32dp</dimen>
+
+</resources>

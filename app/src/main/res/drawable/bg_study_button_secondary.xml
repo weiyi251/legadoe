@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 次按钮：同为胶囊形状，填充色是低对比灰，与主按钮只差样式不差尺寸 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface_fill" />
+            <corners android:radius="@dimen/radius_control" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/button_secondary_bg" />
+            <corners android:radius="@dimen/radius_control" />
+        </shape>
+    </item>
+</selector>

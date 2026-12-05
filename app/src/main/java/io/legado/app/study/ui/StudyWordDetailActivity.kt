@@ -56,12 +56,14 @@ class StudyWordDetailActivity :
             return
         }
         binding.titleBar.title = getString(R.string.study_word_detail)
-        binding.flexTags.horizontalGap = 8.dpToPx()
-        binding.flexTags.verticalGap = 6.dpToPx()
-        binding.flexForms.horizontalGap = 8.dpToPx()
-        binding.flexForms.verticalGap = 6.dpToPx()
-        binding.flexAlts.horizontalGap = 8.dpToPx()
-        binding.flexAlts.verticalGap = 6.dpToPx()
+        // 标签间距统一 8dp：同一个 4pt 网格，跨页面看起来是同一套排版
+        val gap = resources.getDimensionPixelSize(R.dimen.space_8)
+        binding.flexTags.horizontalGap = gap
+        binding.flexTags.verticalGap = gap
+        binding.flexForms.horizontalGap = gap
+        binding.flexForms.verticalGap = gap
+        binding.flexAlts.horizontalGap = gap
+        binding.flexAlts.verticalGap = gap
         binding.tvSpeak.setOnClickListener { speak() }
         // 卡片里点单词进这里，这里点单词也能再朗读一遍
         binding.tvWord.setOnClickListener { speak() }
@@ -91,8 +93,8 @@ class StudyWordDetailActivity :
     /** 每条释义单独一行：斜体灰色词性 + 完整中文释义 */
     private fun buildSenses(senses: List<StudyDict.Sense>): CharSequence {
         if (senses.isEmpty()) return getString(R.string.study_empty)
-        val secondary = ContextCompat.getColor(this, R.color.secondaryText)
-        val primary = ContextCompat.getColor(this, R.color.primaryText)
+        val secondary = ContextCompat.getColor(this, R.color.text_tertiary)
+        val primary = ContextCompat.getColor(this, R.color.text_primary)
         val sb = SpannableStringBuilder()
         senses.forEachIndexed { index, sense ->
             if (index > 0) sb.append('\n')
@@ -130,25 +132,26 @@ class StudyWordDetailActivity :
                     if (high) R.string.study_freq_high else R.string.study_freq,
                     formatFrq(frq)
                 ),
-                if (high) R.drawable.bg_study_chip_high else R.drawable.bg_study_chip,
-                if (high) R.color.highlight else R.color.secondaryText
+                R.drawable.bg_study_chip_high,
+                R.color.accent_system
             )
         }
         entry?.tag?.forEach { tag ->
             addChip(
                 flex,
                 StudyDict.tagLabel(tag),
-                R.drawable.bg_study_chip,
-                R.color.secondaryText
+                R.drawable.bg_study_chip_new,
+                R.color.text_secondary
             )
         }
     }
 
+    /** 统一胶囊：字号、内边距、圆角都取自设计令牌，各处以一样的大小出现 */
     private fun addChip(flex: StudyTagLayout, text: String, background: Int, colorRes: Int) {
         val tv = TextView(this).apply {
             this.text = text
             textSize = 12f
-            setPadding(10.dpToPx(), 4.dpToPx(), 10.dpToPx(), 4.dpToPx())
+            setPadding(10.dpToPx(), 5.dpToPx(), 10.dpToPx(), 5.dpToPx())
             setTextColor(ContextCompat.getColor(context, colorRes))
             setBackgroundResource(background)
             layoutParams = ViewGroup.LayoutParams(
@@ -171,10 +174,11 @@ class StudyWordDetailActivity :
         info = current
         val words = current?.candidates?.map { it.word }.orEmpty()
         if (words.size <= 1) {
-            binding.tvAltLabel.visibility = View.GONE
-            binding.flexAlts.visibility = View.GONE
+            // 整张卡片一起收掉，否则会留下一块空白分组
+            binding.llAlts.visibility = View.GONE
             return
         }
+        binding.llAlts.visibility = View.VISIBLE
         binding.tvAltLabel.visibility = View.VISIBLE
         binding.flexAlts.visibility = View.VISIBLE
         binding.flexAlts.removeAllViews()
@@ -187,10 +191,10 @@ class StudyWordDetailActivity :
                 setTextColor(
                     ContextCompat.getColor(
                         this@StudyWordDetailActivity,
-                        if (selected) R.color.primaryText else R.color.secondaryText
+                        if (selected) R.color.accent_system else R.color.text_secondary
                     )
                 )
-                setBackgroundResource(R.drawable.shape_study_alt)
+                setBackgroundResource(R.drawable.bg_study_alt_new)
                 isSelected = selected
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -216,20 +220,19 @@ class StudyWordDetailActivity :
         val forms = entry?.forms.orEmpty()
         binding.llContexts.removeAllViews()
         binding.tvContextEmpty.visibility = if (examples.isEmpty()) View.VISIBLE else View.GONE
-        val highlight = ContextCompat.getColor(this, R.color.highlight)
-        val secondary = ContextCompat.getColor(this, R.color.secondaryText)
-        val primary = ContextCompat.getColor(this, R.color.primaryText)
+        val highlight = ContextCompat.getColor(this, R.color.accent_system)
+        val secondary = ContextCompat.getColor(this, R.color.text_secondary)
+        val primary = ContextCompat.getColor(this, R.color.text_primary)
 
-        // 词形变化放在例句上方，一眼看到变形
-        binding.tvFormsLabel.visibility = if (forms.isEmpty()) View.GONE else View.VISIBLE
-        binding.flexForms.visibility = if (forms.isEmpty()) View.GONE else View.VISIBLE
+        // 词形变化放在例句上方，一眼看到变形；没有词形时整张卡片不显示
+        binding.llForms.visibility = if (forms.isEmpty()) View.GONE else View.VISIBLE
         binding.flexForms.removeAllViews()
         forms.forEach { form ->
             addChip(
                 binding.flexForms,
                 form,
-                R.drawable.bg_study_chip,
-                R.color.secondaryText
+                R.drawable.bg_study_chip_new,
+                R.color.text_secondary
             )
         }
 
@@ -287,11 +290,17 @@ class StudyWordDetailActivity :
                 mastered -> getString(R.string.study_mastered)
                 else -> StudyScheduler.stageLabel(saved.reviewStage)
             }
-            val now = System.currentTimeMillis()
             val nextText = when {
                 saved == null || saved.nextReviewTime <= 0L -> getString(R.string.study_stat_never)
-                saved.nextReviewTime <= now -> "现在该复习了"
-                else -> AppConst.dateFormat.format(Date(saved.nextReviewTime))
+                else -> {
+                    // 相对时间更符合「我什么时候还要看它」这个问题
+                    val relative = StudyScheduler.nextReviewLabel(saved.nextReviewTime)
+                    if (relative.isEmpty()) {
+                        AppConst.dateFormat.format(Date(saved.nextReviewTime))
+                    } else {
+                        relative
+                    }
+                }
             }
             val sb = SpannableStringBuilder()
             sb.append(getString(R.string.study_stat_state, stateText)).append('\n')
@@ -311,11 +320,23 @@ class StudyWordDetailActivity :
             } else {
                 getString(R.string.study_remove_word)
             }
+            // 次按钮写「点下去会变成什么」：未掌握时提示可以标记为已掌握，
+            // 已掌握时提供撤销，不再用「✓ 已掌握」这种状态文案当按钮
             binding.btnSecondary.text = if (mastered) {
-                "✓ " + getString(R.string.study_mastered)
+                getString(R.string.study_unmastered)
             } else {
-                getString(R.string.study_mastered)
+                getString(R.string.study_mark_mastered)
             }
+            binding.btnSecondary.setBackgroundResource(
+                if (mastered) R.drawable.bg_study_button_mastered
+                else R.drawable.bg_study_button_secondary
+            )
+            binding.btnSecondary.setTextColor(
+                ContextCompat.getColor(
+                    this@StudyWordDetailActivity,
+                    if (mastered) R.color.text_on_accent else R.color.text_primary
+                )
+            )
         }
     }
 

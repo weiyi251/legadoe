@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 已掌握态按钮：系统绿实心，表示这个动作已经完成、点一下撤销 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/state_mastered" />
+    <corners android:radius="@dimen/radius_control" />
+</shape>

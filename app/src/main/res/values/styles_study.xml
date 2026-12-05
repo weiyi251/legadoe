@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设计令牌 · 样式
+  控件样式集中在这里，布局只写 style="..."，不再散落字体、颜色、内边距。
+
+  注意：带点号的 style 名在 AAPT 里会被当作隐式继承（Text.Study.Body → Text.Study），
+  所以每个样式都显式写 parent=""，避免去找并不存在的父级样式。
+-->
+<resources>
+
+    <!-- ===== 文本 ===== -->
+
+    <style name="Text.Study.LargeTitle" parent="">
+        <item name="android:textSize">@dimen/text_large_title</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.Study.Title" parent="">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.Study.Body" parent="">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingExtra">@dimen/space_4</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.Study.Subhead" parent="">
+        <item name="android:textSize">@dimen/text_subhead</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.Study.Caption" parent="">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/text_tertiary</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- 小节标题：不用全大写，靠次级色和位置分组 -->
+    <style name="Text.Study.SectionHeader" parent="">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/text_tertiary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- ===== 按钮 ===== -->
+
+    <!-- 主按钮：整个视图只允许一个，强调色实心 -->
+    <style name="Button.Study.Primary" parent="">
+        <item name="android:layout_height">@dimen/touch_min</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_on_accent</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:background">@drawable/bg_study_button_primary</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">@dimen/space_12</item>
+        <item name="android:paddingEnd">@dimen/space_12</item>
+    </style>
+
+    <!-- 次按钮：与主按钮同尺寸、不同样式（HIG：用样式而不是尺寸区分主次） -->
+    <style name="Button.Study.Secondary" parent="">
+        <item name="android:layout_height">@dimen/touch_min</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:background">@drawable/bg_study_button_secondary</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">@dimen/space_12</item>
+        <item name="android:paddingEnd">@dimen/space_12</item>
+    </style>
+
+    <!-- 图标按钮：44×44 触控区 -->
+    <style name="Button.Study.Icon" parent="">
+        <item name="android:layout_width">@dimen/touch_icon</item>
+        <item name="android:layout_height">@dimen/touch_icon</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:textSize">@dimen/text_subhead</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- ===== 容器 ===== -->
+
+    <!-- 分组卡片：iOS inset grouped 列表的一节 -->
+    <style name="Card.Study.Grouped" parent="">
+        <item name="android:background">@drawable/bg_study_grouped</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- 徽标胶囊 -->
+    <style name="Chip.Study" parent="">
+        <item name="android:background">@drawable/bg_study_chip_new</item>
+        <item name="android:paddingStart">@dimen/space_8</item>
+        <item name="android:paddingTop">@dimen/space_2</item>
+        <item name="android:paddingEnd">@dimen/space_8</item>
+        <item name="android:paddingBottom">@dimen/space_2</item>
+        <item name="android:textSize">@dimen/text_min</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+</resources>

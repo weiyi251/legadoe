@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设计令牌 · 颜色（暗色）
+  与 values/colors_study.xml 逐项对应。暗色不是把浅色调暗，
+  而是换一组底、抬高强调色的亮度，保证同样的对比度。
+-->
+<resources>
+
+    <color name="text_primary">#F2F2F7</color>
+    <color name="text_secondary">#AEAEB2</color>
+    <color name="text_tertiary">#8E8E93</color>
+    <color name="text_on_accent">#FFFFFF</color>
+
+    <color name="accent_system">#FF453A</color>
+    <color name="accent_system_soft">#33FF453A</color>
+
+    <color name="surface_page">#000000</color>
+    <color name="surface_grouped">#1C1C1E</color>
+    <color name="surface_card">#1C1C1E</color>
+    <color name="surface_fill">#7676803D</color>
+    <color name="surface_fill_strong">#7676805C</color>
+
+    <color name="separator">#54545899</color>
+
+    <color name="state_mastered">#30D158</color>
+    <color name="state_learning">#0A84FF</color>
+    <color name="state_due">#FF9F0A</color>
+
+    <color name="chip_bg">#7676803D</color>
+    <color name="chip_bg_high">#4DFF453A</color>
+    <color name="chip_bg_mastered">#3330D158</color>
+    <color name="chip_text_mastered">#30D158</color>
+
+    <color name="button_primary_bg">#FF453A</color>
+    <color name="button_secondary_bg">#7676803D</color>
+
+</resources>

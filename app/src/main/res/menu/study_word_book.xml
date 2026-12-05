@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  生词本菜单。
+  「已掌握」这一项原来是名词标签，点下去却会清空全部已掌握记录，
+  这里改成明确的动宾短语 + 代码里加确认弹窗，避免误触删数据。
+-->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
@@ -9,7 +14,7 @@
 
     <item
         android:id="@+id/menu_study_clear_mastered"
-        android:title="@string/study_mastered"
+        android:title="@string/study_clear_mastered"
         app:showAsAction="never" />
 
 </menu>

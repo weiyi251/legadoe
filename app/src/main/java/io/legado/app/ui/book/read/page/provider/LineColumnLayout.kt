@@ -119,6 +119,9 @@ internal object LineColumnLayout {
         if (spaceSize > 1) {
             var d = residualWidth / spaceSize
             if (cap > 0f && d > cap) d = cap
+            // 宽度已经占满（例如情景阅读的占位把它顶满）时不能反向压缩，
+            // 负的间隙会让相邻两字直接叠在一起；溢出的部分由 exceed 整体左移处理
+            if (d < 0f) d = 0f
             onJustify(startX, d, true)
             var x = startX
             for (index in words.indices) {
@@ -139,6 +142,7 @@ internal object LineColumnLayout {
             }
             var d = if (gapCount > 0) residualWidth / gapCount else 0f
             if (cap > 0f && d > cap) d = cap
+            if (d < 0f) d = 0f
             onJustify(startX, d, false)
             var x = startX
             for (index in words.indices) {

@@ -21,12 +21,12 @@ apply from: 'cronet-loader.gradle'
 // 语义化版本：0.1.0 是这个改版的第一个正式版。
 // 发新版时改这里，同时把 versionCode 往上加一。
 def name = "legadoe"
-def version = "0.1.0"
+def version = "0.2.0"
 // versionCode 必须单调递增，否则安装器会拒绝覆盖安装。
 // 用「基数 + 提交数」自动递增：每多一个提交就加一，源码包没有 Git 时退回基数。
 // 注意：基数必须高于已经装出去的旧版本（上游那套是 30006），
 // 否则安装器会把它当成降级而拒绝覆盖安装。这里用 30100 起。
-def versionCodeBase = 30100
+def versionCodeBase = 30110
 def versionCodeValue = versionCodeBase
 try {
     def gitCount = providers.exec {

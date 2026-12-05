@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 顶部弹出的词卡：只有下两角是圆的 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/surface_card" />
+    <corners
+        android:bottomLeftRadius="@dimen/radius_sheet"
+        android:bottomRightRadius="@dimen/radius_sheet"
+        android:topLeftRadius="0dp"
+        android:topRightRadius="0dp" />
+</shape>

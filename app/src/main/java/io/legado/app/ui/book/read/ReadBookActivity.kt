@@ -696,6 +696,8 @@ class ReadBookActivity : BaseReadBookActivity(),
         registerReceiver(timeBatteryReceiver, timeBatteryReceiver.filter)
         binding.readView.upTime()
         updateParagraphMode()
+        // 进去阅读才开始算时长，退出时在 onPause 结算
+        StudyStats.onReaderStart()
         syncStudyStateIfChanged()
         if (paragraphModeActive) {
             paragraphReaderSession = newParagraphReaderSession()
@@ -763,6 +765,8 @@ class ReadBookActivity : BaseReadBookActivity(),
         backupJob?.cancel()
         binding.readView.updateScrollReadPosition()
         ReadBook.saveRead()
+        // 离开阅读页结算本次阅读时长，生词本顶部的「今日 N 分钟」靠它
+        StudyStats.onReaderStop()
         ReadBook.cancelPreDownloadTask()
         unregisterReceiver(timeBatteryReceiver)
         upSystemUiVisibility()

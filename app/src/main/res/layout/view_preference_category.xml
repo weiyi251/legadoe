@@ -1,31 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  设置页小节标题。
+  原来是 accent 色（粉/橙），在设置这种长列表里会变成一片彩色噪音；
+  改成三级的次级色，靠位置和留白分组，符合 HIG「分组用留白，不用彩色标题」。
+-->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical" >
+    android:orientation="vertical">
 
     <View
         android:id="@+id/preference_divider_above"
         android:layout_width="match_parent"
-        android:layout_height="8dp" />
+        android:layout_height="@dimen/space_16" />
 
     <TextView
         android:id="@+id/preference_title"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp"
-        android:background="@drawable/bg_prefs_color"
-        android:paddingLeft="16dp"
+        style="@style/Text.Study.SectionHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/accent"
+        android:background="@drawable/bg_prefs_color"
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingTop="@dimen/space_8"
+        android:paddingEnd="@dimen/margin_screen"
+        android:paddingBottom="@dimen/space_6"
         tools:ignore="RtlHardcoded,RtlSymmetry" />
 
     <View
         android:id="@+id/preference_divider_below"
         android:layout_width="match_parent"
-        android:visibility="gone"
-        android:layout_height="8dp" />
+        android:layout_height="@dimen/space_8"
+        android:visibility="gone" />
 
 </LinearLayout>

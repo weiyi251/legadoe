@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设计令牌 · 字号
+  HIG 正文默认 17pt / 最小 11pt。这里全部用 sp，
+  跟随系统「文字大小」设置，放大后版式不塌。
+  只保留五档，层级靠字号 + 颜色拉开，不靠多加一种字体。
+-->
+<resources>
+
+    <!-- 大标题：词条本身 -->
+    <dimen name="text_large_title">26sp</dimen>
+    <!-- 标题：卡片词头、页面小节 -->
+    <dimen name="text_title">20sp</dimen>
+    <!-- 正文：释义、例句 -->
+    <dimen name="text_body">16sp</dimen>
+    <!-- 副文本：音标、来源、时间 -->
+    <dimen name="text_subhead">14sp</dimen>
+    <!-- 说明：标签、计数 -->
+    <dimen name="text_caption">13sp</dimen>
+    <!-- 最小：徽标、阶段标记，不低于 11sp -->
+    <dimen name="text_min">11sp</dimen>
+
+</resources>

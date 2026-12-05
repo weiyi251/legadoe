@@ -1,66 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  设置行 · HIG list row
+  行高至少 60dp，标题 16sp 主色、说明 14sp 次级色，间距用 4pt 网格。
+  说明文字与标题之间只留 2dp：它们属于同一条信息，不需要段落间距。
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:background="@drawable/bg_prefs_color"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingLeft="16dp"
-    android:paddingTop="10dp"
-    android:paddingRight="16dp"
-    android:paddingBottom="10dp"
-    android:minHeight="60dp"
+    android:background="@drawable/bg_prefs_color"
     android:clickable="true"
-    android:orientation="horizontal"
+    android:focusable="true"
     android:gravity="center_vertical"
-    android:focusable="true">
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/margin_screen"
+    android:paddingTop="@dimen/space_12"
+    android:paddingEnd="@dimen/margin_screen"
+    android:paddingBottom="@dimen/space_12">
 
     <ImageView
         android:id="@+id/preference_icon"
-        android:layout_marginRight="16dp"
-        android:scaleType="fitCenter"
-        android:visibility="visible"
-        android:paddingTop="1dp"
         android:layout_width="24dp"
         android:layout_height="24dp"
+        android:layout_marginEnd="@dimen/space_16"
+        android:paddingTop="1dp"
+        android:scaleType="fitCenter"
+        android:visibility="visible"
         tools:ignore="ContentDescription,RtlHardcoded" />
 
     <LinearLayout
-        android:orientation="vertical"
-        android:layout_weight="1.0"
         android:layout_width="0dp"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_weight="1.0"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/preference_title"
-            android:singleLine="true"
-            android:textSize="16sp"
-            android:text="@string/title"
-            android:textColor="@color/primaryText"
+            style="@style/Text.Study.Body"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:text="@string/title"
+            android:textColor="@color/primaryText" />
 
         <TextView
             android:id="@+id/preference_desc"
-            android:textSize="14sp"
-            android:textColor="@color/tv_text_summary"
-            android:text="@string/default1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="@dimen/space_2"
+            android:text="@string/default1"
+            android:textColor="@color/secondaryText"
+            android:textSize="@dimen/text_subhead" />
 
     </LinearLayout>
 
     <FrameLayout
         android:id="@+id/preference_widget"
-        android:orientation="vertical"
-        android:layout_gravity="center"
-        android:layout_marginLeft="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
-        android:visibility="gone"
-        android:gravity="right|center_vertical"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="@dimen/space_8"
+        android:layout_marginTop="@dimen/space_8"
+        android:layout_marginBottom="@dimen/space_8"
+        android:gravity="end|center_vertical"
+        android:orientation="vertical"
+        android:visibility="gone"
         tools:ignore="RtlHardcoded" />
 
 </LinearLayout>

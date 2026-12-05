@@ -198,9 +198,10 @@ data class TextColumn(
             if (studyRevealOwner && revealWidth > 0f) {
                 canvas.drawRect(start, y, start + revealWidth, y + 1.dpToPx(), underlinePaint)
             } else if (!studyRevealed) {
-                // 词首/词尾的占位空隙不属于单词本身，下划线只贴字母
+                // 占位差额全在词尾那一列，下划线跟着整词右移半个差额，仍然只贴字母
                 canvas.drawRect(
-                    start + studyPad, y, end - studyPadTail, y + 1.dpToPx(), underlinePaint
+                    start + studyPad, y,
+                    end - studyPadTail + studyPad, y + 1.dpToPx(), underlinePaint
                 )
             }
         }

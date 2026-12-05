@@ -28,7 +28,9 @@
     <style name="Base.AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primaryDark</item>
-        <item name="colorAccent">@color/accent</item>
+        <!-- 强调色统一成系统红：主界面的可点元素与词卡强调色是同一个色 -->
+        <item name="colorAccent">@color/app_accent</item>
+        <item name="colorControlActivated">@color/app_accent</item>
         <item name="actionOverflowMenuStyle">@style/Style.PopupMenu</item>
         <item name="android:itemTextAppearance">@style/Style.MenuItemText</item>
         <item name="android:popupMenuStyle">@style/Style.PopupMenu</item>
@@ -100,8 +102,11 @@
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 
+    <!-- 标题字号接到字号令牌，20sp 与词卡词头同级 -->
     <style name="ToolbarTitle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Title">
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     //*******************Widget Style**********************************//

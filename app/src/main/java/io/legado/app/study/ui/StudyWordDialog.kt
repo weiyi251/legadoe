@@ -40,14 +40,21 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
         bookName: String = "",
         bookAuthor: String = "",
         originalZh: String = "",
+        /** 复习模式：主按钮改成「记住了」，点一下推进复习阶段并自动关卡片 */
+        reviewing: Boolean = false,
     ) : this() {
         arguments = Bundle().apply {
             putString("word", word)
             putString("bookName", bookName)
             putString("bookAuthor", bookAuthor)
             putString("originalZh", originalZh)
+            putBoolean("reviewing", reviewing)
         }
     }
+
+    private val reviewing: Boolean get() = arguments?.getBoolean("reviewing") == true
+    /** 复习模式下点完「记住了」要做的事，由生词本传入推进到下一张卡 */
+    var onReviewed: (() -> Unit)? = null
 
     private val binding by viewBinding(DialogStudyWordBinding::bind)
     private var tts: TTS? = null
@@ -75,8 +82,9 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             studyStatusBarLocked = true
             bandHeight = (activity as? ReadBookActivity)?.lockStudyStatusBarBand() ?: 0
         }
+        // 位置决定圆角：从底部起只圆上两角，从顶部起只圆下两角，贴边那侧保持平齐
         view?.setBackgroundResource(
-            if (bottom) R.drawable.bg_study_card_bottom else R.drawable.bg_study_card
+            if (bottom) R.drawable.bg_study_sheet else R.drawable.bg_study_sheet_top
         )
         dialog?.window?.let { window ->
             // 左右满宽，可在设置里选择从顶部或底部弹出；不遮罩正文、不抢焦点
@@ -138,16 +146,23 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             dismiss()
             return
         }
-        // 标签从左往右紧排，排满一行才换行
-        binding.flexAlts.horizontalGap = 8.dpToPx()
-        binding.flexAlts.verticalGap = 6.dpToPx()
+        // 标签间距统一 8dp，与详情页一致
+        val gap = resources.getDimensionPixelSize(R.dimen.space_8)
+        binding.flexAlts.horizontalGap = gap
+        binding.flexAlts.verticalGap = gap
         binding.tvSpeak.setOnClickListener { speak(currentWord) }
         // 点单词本身进详情页：先关卡片恢复正文，再跳过去
         binding.tvWord.setOnClickListener { openDetail() }
         binding.tvDetail.setOnClickListener { openDetail() }
         binding.tvClose.setOnClickListener { dismiss() }
-        binding.btnPrimary.setOnClickListener { toggleNotebook() }
-        binding.btnSecondary.setOnClickListener { markMastered() }
+        if (reviewing) {
+            // 复习模式只有两个动作：记住了 / 还没记住
+            binding.btnPrimary.setOnClickListener { reviewKnown() }
+            binding.btnSecondary.setOnClickListener { reviewUnknown() }
+        } else {
+            binding.btnPrimary.setOnClickListener { toggleNotebook() }
+            binding.btnSecondary.setOnClickListener { markMastered() }
+        }
         bindWord(currentWord)
     }
 
@@ -316,32 +331,79 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             }
             binding.tvState.text = stateText
             binding.tvState.visibility = if (stateText.isEmpty()) View.GONE else View.VISIBLE
+            // 已掌握用绿底绿字，学习中用中性胶囊：颜色只表达状态，不做装饰
             binding.tvState.setBackgroundResource(
                 if (mastered) R.drawable.bg_study_chip_mastered else R.drawable.bg_study_chip
             )
             binding.tvState.setTextColor(
-                if (mastered) android.graphics.Color.WHITE
-                else ContextCompat.getColor(requireContext(), R.color.secondaryText)
+                ContextCompat.getColor(
+                    requireContext(),
+                    if (mastered) R.color.state_mastered else R.color.text_secondary
+                )
             )
+            if (reviewing) {
+                // 复习模式：主按钮「记住了」、次按钮「还没记住」，语义各自明确
+                binding.btnPrimary.text = getString(R.string.study_review_known)
+                binding.btnSecondary.text = getString(R.string.study_review_unknown)
+                binding.btnSecondary.isEnabled = true
+                return@launch
+            }
             binding.btnPrimary.text = if (saved == null || mastered) {
                 getString(R.string.study_add_to_word_book)
             } else {
                 getString(R.string.study_remove_word)
             }
             binding.btnSecondary.isEnabled = true
-            // 未掌握时是灰白次要按钮，点了才变红显示"已掌握"
+            // 次按钮文字描述的是「点下去会变成什么」，不是当前状态，避免读成状态标签
             binding.btnSecondary.text = if (mastered) {
                 getString(R.string.study_mastered)
             } else {
                 getString(R.string.study_unmastered)
             }
+            // 已掌握时次按钮变成实心的绿色，点一下撤销
             binding.btnSecondary.setBackgroundResource(
-                if (mastered) R.drawable.bg_study_btn_primary else R.drawable.bg_study_btn_secondary
+                if (mastered) R.drawable.bg_study_button_mastered
+                else R.drawable.bg_study_button_secondary
             )
             binding.btnSecondary.setTextColor(
-                if (mastered) android.graphics.Color.WHITE
-                else ContextCompat.getColor(requireContext(), R.color.primaryText)
+                ContextCompat.getColor(
+                    requireContext(),
+                    if (mastered) R.color.text_on_accent else R.color.text_primary
+                )
             )
+        }
+    }
+
+    /**
+     * 复习：记住了。推进艾宾浩斯阶段，走完全部阶段自动转成已掌握。
+     * 之前 [StudyScheduler.review] 没有任何调用点，复习阶段永远停在 0，
+     * 生词本的「到期」也永远等于全部在学词。
+     */
+    private fun reviewKnown() {
+        lifecycleScope.launch {
+            StudyScheduler.review(currentWord)
+            StudyEngine.refreshWordBook()
+            readBookRefresh()
+            onReviewed?.invoke()
+            dismiss()
+        }
+    }
+
+    /** 复习：还没记住。阶段回退一级，十分钟后再出现 */
+    private fun reviewUnknown() {
+        lifecycleScope.launch {
+            StudyScheduler.again(currentWord)
+            StudyEngine.refreshWordBook()
+            readBookRefresh()
+            onReviewed?.invoke()
+            dismiss()
+        }
+    }
+
+    private fun readBookRefresh() {
+        ReadBook.book?.let {
+            ReadBook.clearTextChapter()
+            ReadBook.loadContent(resetPageOffset = false)
         }
     }
 

@@ -27,10 +27,12 @@ class StudyWordAdapter(
         binding.tvWord.text = item.word
         binding.tvPhonetic.text = item.phonetic.takeIf { it.isNotEmpty() }?.let { "/${it}/" }.orEmpty()
         binding.tvTranslation.text = item.translationList.joinToString("；")
+        // 右侧显示「3 天后 / 该复习了」这种相对时间，比「第 2 阶段」好懂；
+        // 已掌握的词不需要再提示复习时间
         binding.tvStage.text = if (item.state == StudyWord.STATE_MASTERED) {
             context.getString(io.legado.app.R.string.study_mastered)
         } else {
-            StudyScheduler.stageLabel(item.reviewStage)
+            StudyScheduler.nextReviewLabel(item.nextReviewTime)
         }
     }
 

@@ -144,6 +144,16 @@ class TextChapterLayout(
     /** 与区间一一对应的替换信息，保留被替换掉的原始汉字 */
     private var studyWordSpans: List<StudyEngine.Span> = emptyList()
 
+    /** 一个替换词在断行前预留的占位：词尾下标 + 需要多留的宽度 */
+    private data class StudyReserve(val end: Int, val extra: Float)
+
+    /**
+     * 每个替换词在断行前预留的占位差额：span.start -> StudyReserve。
+     * 必须在 measure 阶段就计入字宽，否则行已经排满，断行后没有余量可让，
+     * 点词显示中文时会直接压到后面的字上。
+     */
+    private val studyReserve = HashMap<Int, StudyReserve>()
+
     /** 把段落级区间裁剪到本行，并转换成行内下标 */
     private fun clipStudyRanges(
         ranges: List<IntRange>,
@@ -160,6 +170,75 @@ class TextChapterLayout(
         }
         return result ?: emptySet()
     }
+
+    /**
+     * 断行前把情景阅读的占位差额并进字宽。
+     *
+     * 之前是在断行之后才补占位，行已经排满，补出来的宽度只能从两端对齐的间隙里抢，
+     * 间隙被压成负数，英文词和后面的汉字直接叠在一起。
+     * 现在差额在测量阶段就计入，行会按真实占位重新断行，两端对齐也不会再被压负。
+     */
+    private fun applyStudyReserve(text: String, widthsArray: FloatArray, paint: TextPaint) {
+        studyReserve.clear()
+        if (studyWordSpans.isEmpty() || text.isEmpty()) return
+        studyWordSpans.forEach { span ->
+            if (span.start < 0 || span.end > text.length || span.end <= span.start) return@forEach
+            val zh = span.zh
+            if (zh.isEmpty()) return@forEach
+            val en = paint.measureText(text, span.start, span.end)
+            val extra = paint.measureText(zh) - en
+            if (extra <= 1f) return@forEach
+            // 差额全部记在词尾那一列上。若在词首也加一半，首字母和第二个字母之间
+            // 就会多出半个字的空隙，词内字母间距就不均匀了；差额放词尾，
+            // 绘制时再把整个词平移半个差额，词就居中落在占位框里，字母之间仍然等距。
+            widthsArray[span.end - 1] += extra
+            studyReserve[span.start] = StudyReserve(span.end, extra)
+        }
+    }
+
+    /** 让 StaticLayout 也按同样的占位宽度断行，保证两套排版结果一致 */
+    private fun withStudyReserveSpans(cs: CharSequence): CharSequence {
+        if (studyReserve.isEmpty()) return cs
+        val spannable = if (cs is SpannableString) cs else SpannableString(cs)
+        studyReserve.forEach { (start, reserve) ->
+            if (start >= 0 && reserve.end <= spannable.length) {
+                spannable.setSpan(
+                    StudyAdvanceSpan(reserve.extra), start, reserve.end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
+        return spannable
+    }
+
+    /** 只参与测量、不改变绘制的替换 span：给英文词补上中文占位多出来的宽度 */
+    private class StudyAdvanceSpan(private val extra: Float) : ReplacementSpan() {
+        override fun getSize(
+            paint: Paint,
+            text: CharSequence,
+            start: Int,
+            end: Int,
+            fm: Paint.FontMetricsInt?,
+        ): Int {
+            if (fm != null) paint.getFontMetricsInt(fm)
+            return ceil(paint.measureText(text, start, end) + extra).toInt()
+        }
+
+        override fun draw(
+            canvas: android.graphics.Canvas,
+            text: CharSequence,
+            start: Int,
+            end: Int,
+            x: Float,
+            top: Int,
+            y: Int,
+            bottom: Int,
+            paint: Paint,
+        ) {
+            canvas.drawText(text, start, end, x, y.toFloat(), paint)
+        }
+    }
+
     private val pageAnim = book.getPageAnim()
     private val rightTitleHasReview = isRightTitle && ChapterProvider.getReviewCount(
         paragraphNum = 0,
@@ -484,7 +563,9 @@ class TextChapterLayout(
             // 情景阅读：把中文词替换成英文，仅影响排版不影响缓存正文
             studyWordRanges = emptyList()
             studyWordSpans = emptyList()
-            if (studyReplaceEnabled) {
+            // 含图片的段落会把 <img> 换成占位字符、再拆成多段分别排版，
+            // 词的行内下标全部错位，这种段落直接不参与替换。
+            if (studyReplaceEnabled && !text.contains("<img")) {
                 // 情景阅读失败绝不能影响正文排版
                 try {
                     val marked = StudyEngine.replaceMarked(text, studyMaxPerSentence)
@@ -1212,12 +1293,16 @@ class TextChapterLayout(
                 widthsArray[index] = inset.contentWidth ?: widthsArray[index]
             }
         }
+        // 情景阅读的占位必须在断行之前就计入字宽，断行后已经没有余量可让
+        applyStudyReserve(text, widthsArray, textPaint)
         // Only the punctuation glyph hangs into the indent; extra edge space stays in the line.
         val hangingWidth = hangingPunctuationWidth(text, widthsArray, isTitle, isFirstLine)
         for (index in text.indices) {
             highlightSpacing[chapterStart + index]?.let { widthsArray[index] += it.before + it.after }
         }
-        val measuredText = highlightSpacing.withSpans(text, chapterStart)
+        val measuredText = withStudyReserveSpans(
+            highlightSpacing.withSpans(text, chapterStart)
+        )
         val usesRightTitleReviewInset =
             isTitle && rightTitleMayHaveReview && !emptyContent && !isVolumeTitle &&
             imageStyle?.uppercase() != Book.imgStyleSingle &&
@@ -1231,7 +1316,13 @@ class TextChapterLayout(
         val layout = if (useZhLayout) {
             val (words, widths) = measureTextSplit(text, widthsArray)
             val indentSize = if (isFirstLine) paragraphIndent.length else 0
-            ZhLayout(text, textPaint, textLayoutWidth, words, widths, indentSize, hangingWidth)
+            // 情景阅读的英文词不许在词内断行，否则词尾占位会被拆到两行
+            val atomic = if (studyReserve.isEmpty()) null
+            else studyReserve.entries.associate { (start, reserve) -> start to reserve.end }
+            ZhLayout(
+                text, textPaint, textLayoutWidth, words, widths, indentSize,
+                hangingWidth, atomic
+            )
         } else if (hangingWidth > 0f) {
             //悬挂标点不占行宽,首行放宽后其余行缩回版心
             val layoutWidth = HangingLineWidth.layoutWidth(textLayoutWidth, hangingWidth)
@@ -1364,33 +1455,25 @@ class TextChapterLayout(
             } else {
                 availableLineWidth
             }
-            // 情景阅读：英文词和它对应的原汉字宽度不同，占位在排版阶段就取两者里更宽的那个。
-            // 差额全部加在词尾那一列的右边缘（词内字母间距保持自然），
-            // 词首字形再右移半个差额，英文词就居中停在这个框里；
-            // 点词显示中文时正好填满框，不压到旁边的字，也没有任何横向压扁。
+            // 情景阅读：占位差额已经在 [applyStudyReserve] 里并入字宽并参与了断行，
+            // 这里只把同样的一半差额挂到词首/词尾列上做字形居中，
+            // 英文词停在「取两者宽的占位框」中间，点词显示中文时正好填满，不压到旁边的字。
             val studyHeadPad = HashMap<Int, Float>(4)
             val studyTailPad = HashMap<Int, Float>(4)
-            if (studyWordSpans.isNotEmpty()) {
-                // 只在行内自然排布剩下的空白里扩张，绝不把字挤出右边界
-                var padBudget = (lineAvailableWidth - widths.fastSum()).coerceAtLeast(0f)
+            if (studyReserve.isNotEmpty()) {
                 studyWordSpans.forEach { span ->
-                    if (span.start < lineStart || span.end > lineEnd) return@forEach
-                    val zh = span.zh
-                    if (zh.isEmpty()) return@forEach
-                    val enWidth = textPaint.measureText(text, span.start, span.end)
-                    var pad = textPaint.measureText(zh) - enWidth
-                    if (pad <= 1f) return@forEach
-                    if (pad > padBudget) pad = padBudget
-                    if (pad <= 1f) return@forEach
-                    val first = span.start - lineStart
-                    val last = span.end - 1 - lineStart
-                    // 差额平分到词首与词尾两侧的占位，字母本身仍紧贴
-                    val half = pad / 2f
-                    widths[first] = widths[first] + half
-                    widths[last] = widths[last] + half
-                    padBudget -= pad
-                    studyHeadPad[first] = half
-                    studyTailPad[last] = half
+                    val extra = studyReserve[span.start]?.extra ?: return@forEach
+                    val half = extra / 2f
+                    // 本行上的每个字母都右移半个差额，整词在占位框里居中，字母之间等距
+                    val from = maxOf(span.start, lineStart)
+                    val to = minOf(span.end, lineEnd)
+                    for (i in from until to) {
+                        studyHeadPad[i - lineStart] = half
+                    }
+                    val last = span.end - 1
+                    if (last in lineStart until lineEnd) {
+                        studyTailPad[last - lineStart] = extra
+                    }
                 }
             }
             val lineStartX = absStartX + lineLeftInset

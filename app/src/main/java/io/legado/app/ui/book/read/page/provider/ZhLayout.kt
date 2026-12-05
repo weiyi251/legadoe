@@ -21,7 +21,13 @@ class ZhLayout(
     widths: List<Float>,
     indentSize: Int,
     /**段首标点悬挂后首行多出的宽度*/
-    firstLineExtra: Float = 0f
+    firstLineExtra: Float = 0f,
+    /**
+     * 不可拆分的词组：下标 -> 该组最后一个字符之后的下标（开区间）。
+     * 情景阅读的英文词占位加在词尾那一列上，半个单词被挤到下一行会让占位错位，
+     * 所以整词一起换行。
+     */
+    private val atomicRuns: Map<Int, Int>? = null,
 ) : Layout(text, textPaint, width, Alignment.ALIGN_NORMAL, 0f, 0f) {
     companion object {
         private val postPanc = hashSetOf(
@@ -66,6 +72,25 @@ class ZhLayout(
             var offset = 0f
             var breakCharCnt = 0
 
+            val runEnd = atomicRuns?.get(length)
+            if (runEnd != null) {
+                // 情景阅读的英文词整体换行：放不下就先把整词推到下一行再继续
+                var runWidth = 0f
+                var runLength = length
+                var runIndex = index
+                while (runLength < runEnd && runIndex < words.size) {
+                    runWidth += widths[runIndex]
+                    runLength += words[runIndex].length
+                    runIndex++
+                }
+                val capacity = HangingLineWidth.lineCapacity(width, firstLineExtra, line)
+                if (lineW - cw + runWidth > capacity && lineW - cw > 0f) {
+                    lineWidth[line] = lineW - cw
+                    lineW = cw
+                    lineStart[line + 1] = length
+                    addLineArray(++line)
+                }
+            }
             if (lineW > HangingLineWidth.lineCapacity(width, firstLineExtra, line)) {
                 /*禁止在行尾的标点处理*/
                 breakMod = if (index >= 1 && isPrePanc(words[index - 1])) {

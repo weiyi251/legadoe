@@ -1,22 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!--
+  生词本行 · HIG list row
+  左侧单词 + 释义，右侧下次复习时间。整行 64dp 高，满足 44dp 触控区，
+  用分隔线而不是卡片阴影分组：阴影在长列表里会变成噪音。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="10dp"
-    android:layout_marginTop="3dp"
-    android:layout_marginEnd="10dp"
-    android:layout_marginBottom="3dp"
-    android:foreground="?android:attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/background_card"
-    app:cardCornerRadius="8dp"
-    app:cardElevation="0dp">
+    android:background="@color/surface_grouped"
+    android:foreground="?attr/selectableItemBackground"
+    android:minHeight="@dimen/study_row_min_height"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingTop="@dimen/space_12"
+        android:paddingEnd="@dimen/margin_screen"
+        android:paddingBottom="@dimen/space_12">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -26,39 +29,44 @@
 
             <TextView
                 android:id="@+id/tv_word"
+                style="@style/Text.Study.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/primaryText"
-                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_phonetic"
+                style="@style/Text.Study.Caption"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="@dimen/space_8"
                 android:layout_weight="1"
-                android:textColor="@color/secondaryText"
-                android:textSize="12sp" />
+                android:maxLines="1" />
 
+            <!-- 下次复习时间：比「第 2 阶段」更直观 -->
             <TextView
                 android:id="@+id/tv_stage"
+                style="@style/Text.Study.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/accent"
-                android:textSize="12sp" />
+                android:layout_marginStart="@dimen/space_8"
+                android:textColor="@color/state_due" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tv_translation"
+            style="@style/Text.Study.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/space_2"
             android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="@color/secondaryText"
-            android:textSize="13sp" />
-
+            android:maxLines="2" />
     </LinearLayout>
 
-</androidx.cardview.widget.CardView>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/hairline"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:background="@color/separator" />
+
+</LinearLayout>

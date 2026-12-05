@@ -56,6 +56,15 @@ object StudyScheduler {
         }
     }
 
+    /** "还没记住"：阶段回退一级，十分钟后再出现 */
+    suspend fun again(word: String) {
+        val entity = dao.getWord(word) ?: return
+        val now = System.currentTimeMillis()
+        val backStage = (entity.reviewStage - 1).coerceAtLeast(0)
+        dao.schedule(word, backStage, now + INTERVALS_MINUTES[0] * 60_000, now)
+        dao.setState(word, StudyWord.STATE_LEARNING, now, now + INTERVALS_MINUTES[0] * 60_000)
+    }
+
     /** 标记已掌握（不再替换、不再复习） */
     suspend fun markMastered(word: String) {
         dao.setState(word, StudyWord.STATE_MASTERED, System.currentTimeMillis(), 0L)
@@ -82,5 +91,18 @@ object StudyScheduler {
         stage <= 0 -> "新词"
         stage >= INTERVALS_MINUTES.size -> "已掌握"
         else -> "第 ${stage} 阶段"
+    }
+
+    /** 下次复习还有多久，列表里直接显示「3 天后」比「第 2 阶段」直观 */
+    fun nextReviewLabel(nextTime: Long): String {
+        if (nextTime <= 0L) return ""
+        val delta = nextTime - System.currentTimeMillis()
+        if (delta <= 0L) return "该复习了"
+        val minutes = delta / 60_000
+        return when {
+            minutes < 60 -> "${minutes.coerceAtLeast(1)} 分钟后"
+            minutes < 24 * 60 -> "${minutes / 60} 小时后"
+            else -> "${minutes / (24 * 60)} 天后"
+        }
     }
 }

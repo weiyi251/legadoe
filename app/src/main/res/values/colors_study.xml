@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设计令牌 · 颜色（浅色）
+  只放语义色，不放品牌色值。布局里引用语义名，换肤只改这一处。
+  暗色在 values-night/colors_study.xml 里一一对应。
+-->
+<resources>
+
+    <!-- 文本：主 / 次 / 三级。对比度都超过 4.5:1 -->
+    <color name="text_primary">#1C1C1E</color>
+    <color name="text_secondary">#6E6E73</color>
+    <color name="text_tertiary">#8E8E93</color>
+    <color name="text_on_accent">#FFFFFF</color>
+
+    <!-- 强调色：iOS 系统红，用于可点、已完成、词条高亮 -->
+    <color name="accent_system">#FF3B30</color>
+    <color name="accent_system_soft">#1AFF3B30</color>
+
+    <!-- 表面：卡片 / 分组底 / 页面底，三层递进 -->
+    <color name="surface_page">#F2F2F7</color>
+    <color name="surface_grouped">#FFFFFF</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_fill">#7676801F</color>
+    <color name="surface_fill_strong">#7676802E</color>
+
+    <!-- 分隔线 -->
+    <color name="separator">#3C3C4336</color>
+
+    <!-- 状态：已掌握用系统绿，学习中用系统蓝 -->
+    <color name="state_mastered">#34C759</color>
+    <color name="state_learning">#007AFF</color>
+    <color name="state_due">#FF9500</color>
+
+    <!-- 词卡专用：胶囊底、选中态 -->
+    <color name="chip_bg">#7676801F</color>
+    <color name="chip_bg_high">#33FF3B30</color>
+    <color name="chip_bg_mastered">#1F34C759</color>
+    <color name="chip_text_mastered">#248A2E</color>
+
+    <!-- 主按钮 / 次按钮 -->
+    <color name="button_primary_bg">#FF3B30</color>
+    <color name="button_secondary_bg">#7676801F</color>
+
+</resources>

@@ -530,9 +530,9 @@ class ContentTextView(context: Context, attrs: AttributeSet?) : View(context, at
         }
         revealedStudyColumns = targets
         revealedStudyBackup = targets.map { it.charData }
-        // 占位框在排版阶段就按「英文宽」和「原汉字宽」里更宽的那个定好了
-        // （见 TextChapterLayout.applyStudySpacing），这里直接用，不再改列坐标。
-        // 万一运行时中文又比占位宽（换了译法），才退到等比缩小，绝不压到旁边的字。
+        // 占位框在断行阶段就按「英文宽」和「原汉字宽」里更宽的那个占好了
+        // （见 TextChapterLayout.applyStudyReserve），这里直接用，不再改列坐标。
+        // 万一运行时中文又比占位宽（换了更长的译法），才退到等比缩小，绝不压到旁边的字。
         val measuredZh = line.textPaint.measureText(zh)
         val boxWidth = maxOf(spanWidth, measuredZh)
         // 第一个列显示完整中文，其余列清空；画框用上面算出的中文占位
