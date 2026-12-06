@@ -7,7 +7,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/surface_grouped"
+    android:background="?attr/dsColorSurfaceGrouped"
     android:foreground="?attr/selectableItemBackground"
     android:minHeight="@dimen/study_row_min_height"
     android:orientation="vertical">
@@ -67,6 +67,6 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/hairline"
         android:layout_marginStart="@dimen/margin_screen"
-        android:background="@color/separator" />
+        android:background="?attr/dsColorSeparator" />
 
 </LinearLayout>

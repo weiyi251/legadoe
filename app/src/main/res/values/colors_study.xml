@@ -1,30 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   设计令牌 · 颜色（浅色）
-  只放语义色，不放品牌色值。布局里引用语义名，换肤只改这一处。
+  只放语义色，不放品牌色值。布局引用语义名，换肤只改这一处。
   暗色在 values-night/colors_study.xml 里一一对应。
+  配色方案（石墨 / 海蓝 / 苔绿 / 藕荷）在 values/colors_palette.xml 里，
+  通过主题属性 ?attr/dsSurfacePage 等覆盖这一层的默认值。
 -->
 <resources>
 
     <!-- 文本：主 / 次 / 三级。对比度都超过 4.5:1 -->
     <color name="text_primary">#1C1C1E</color>
-    <color name="text_secondary">#6E6E73</color>
-    <color name="text_tertiary">#8E8E93</color>
+    <color name="text_secondary">#63636A</color>
+    <color name="text_tertiary">#8A8A90</color>
     <color name="text_on_accent">#FFFFFF</color>
 
     <!-- 强调色：iOS 系统红，用于可点、已完成、词条高亮 -->
     <color name="accent_system">#FF3B30</color>
     <color name="accent_system_soft">#1AFF3B30</color>
 
-    <!-- 表面：卡片 / 分组底 / 页面底，三层递进 -->
-    <color name="surface_page">#F2F2F7</color>
-    <color name="surface_grouped">#FFFFFF</color>
-    <color name="surface_card">#FFFFFF</color>
+    <!-- 表面：卡片 / 分组底 / 页面底。不用纯白，避免整片刺眼的白 -->
+    <color name="surface_page">#F2F2F5</color>
+    <color name="surface_grouped">#FCFCFD</color>
+    <color name="surface_card">#FCFCFD</color>
     <color name="surface_fill">#33767680</color>
     <color name="surface_fill_strong">#4D767680</color>
 
     <!-- 分隔线 -->
-    <color name="separator">#5C3C3C43</color>
+    <color name="separator">#293C3C43</color>
+    <color name="separator_strong">#5C3C3C43</color>
 
     <!-- 状态：已掌握用系统绿，学习中用系统蓝 -->
     <color name="state_mastered">#34C759</color>
@@ -41,7 +44,12 @@
     <color name="button_primary_bg">#FF3B30</color>
     <color name="button_secondary_bg">#33767680</color>
 
-
     <!-- 控件色：开关、复选、滑杆、文本光标。iOS 用系统色而非品牌红，红只留给被强调的内容 -->
     <color name="control_tint">#007AFF</color>
+
+    <!-- 悬浮工具栏：半透明底 + 极细描边，模拟 HIG 的玻璃层 -->
+    <color name="floating_bar_bg">#CCFCFCFD</color>
+    <color name="floating_bar_stroke">#1F000000</color>
+    <color name="floating_bar_active">#1F26282D</color>
+
 </resources>

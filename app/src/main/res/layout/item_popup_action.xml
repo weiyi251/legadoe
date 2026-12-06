@@ -27,7 +27,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:padding="5dp"
-        android:textColor="@color/text_primary"
+        android:textColor="?attr/dsColorTextPrimary"
         android:textSize="14sp"
         tools:text="Menu item" />
 

@@ -70,7 +70,7 @@
         android:layout_marginStart="@dimen/space_12"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textColor="@color/text_primary"
+        android:textColor="?attr/dsColorTextPrimary"
         android:textStyle="bold"
         app:layout_constraintEnd_toStartOf="@id/fl_has_new"
         app:layout_constraintStart_toEndOf="@+id/iv_cover"
@@ -86,7 +86,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_author"
         app:layout_constraintStart_toStartOf="@+id/tv_name"
         app:layout_constraintTop_toTopOf="@+id/tv_author"
-        app:tint="@color/text_tertiary" />
+        app:tint="?attr/dsColorTextTertiary" />
 
     <TextView
         android:id="@+id/tv_author"
@@ -124,7 +124,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_read"
         app:layout_constraintStart_toStartOf="@+id/tv_name"
         app:layout_constraintTop_toTopOf="@+id/tv_read"
-        app:tint="@color/text_tertiary" />
+        app:tint="?attr/dsColorTextTertiary" />
 
     <TextView
         android:id="@+id/tv_read"
@@ -149,7 +149,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_last"
         app:layout_constraintStart_toStartOf="@+id/tv_name"
         app:layout_constraintTop_toTopOf="@+id/tv_last"
-        app:tint="@color/text_tertiary" />
+        app:tint="?attr/dsColorTextTertiary" />
 
     <TextView
         android:id="@+id/tv_last"
@@ -185,11 +185,11 @@
         android:layout_height="3dp"
         android:layout_marginTop="@dimen/space_8"
         android:visibility="gone"
-        app:indicatorColor="@color/accent_system"
+        app:indicatorColor="?attr/dsColorAccent"
         app:layout_constraintEnd_toEndOf="@id/fl_has_new"
         app:layout_constraintStart_toStartOf="@+id/tv_name"
         app:layout_constraintTop_toBottomOf="@+id/tv_last"
-        app:trackColor="@color/surface_fill"
+        app:trackColor="?attr/dsColorSurfaceFill"
         app:trackThickness="3dp"
         tools:ignore="UnusedAttribute"
         tools:progress="60"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  悬浮底栏背景（HIG tab-bars + Liquid Glass 的功能层）
+  - 胶囊形：整块悬浮在内容上方，内容从它下面穿过去；
+  - 半透明底 + 1dp 极细描边：浅色下近似毛玻璃，暗色下不会糊成一片；
+  - 不用纯色块，避免底栏把页面切成两段。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/dsColorFloatingBarBg" />
+    <corners android:radius="@dimen/floating_bar_radius" />
+    <stroke
+        android:width="@dimen/hairline"
+        android:color="?attr/dsColorFloatingBarStroke" />
+</shape>

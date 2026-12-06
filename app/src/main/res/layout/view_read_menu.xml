@@ -86,7 +86,7 @@
                 app:layout_constraintBottom_toBottomOf="@+id/tv_chapter_url"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:radius="2dp" />
+                app:radius="@dimen/radius_small" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -163,9 +163,9 @@
                 android:layout_margin="16dp"
                 android:contentDescription="@string/search_content"
                 android:src="@drawable/ic_search"
-                android:tint="@color/text_primary"
+                android:tint="?attr/dsColorTextPrimary"
                 android:tooltipText="@string/search_content"
-                app:backgroundTint="@color/surface_grouped"
+                app:backgroundTint="?attr/dsColorSurfaceGrouped"
                 app:elevation="2dp"
                 app:fabSize="mini"
                 app:pressedTranslationZ="2dp"
@@ -183,9 +183,9 @@
                 android:layout_margin="16dp"
                 android:contentDescription="@string/auto_next_page"
                 android:src="@drawable/ic_auto_page"
-                android:tint="@color/text_primary"
+                android:tint="?attr/dsColorTextPrimary"
                 android:tooltipText="@string/auto_next_page"
-                app:backgroundTint="@color/surface_grouped"
+                app:backgroundTint="?attr/dsColorSurfaceGrouped"
                 app:elevation="2dp"
                 app:fabSize="mini"
                 app:pressedTranslationZ="2dp"
@@ -203,9 +203,9 @@
                 android:layout_margin="16dp"
                 android:contentDescription="@string/replace_rule_title"
                 android:src="@drawable/ic_find_replace"
-                android:tint="@color/text_primary"
+                android:tint="?attr/dsColorTextPrimary"
                 android:tooltipText="@string/replace_rule_title"
-                app:backgroundTint="@color/surface_grouped"
+                app:backgroundTint="?attr/dsColorSurfaceGrouped"
                 app:elevation="2dp"
                 app:fabSize="mini"
                 app:pressedTranslationZ="2dp"
@@ -223,9 +223,9 @@
                 android:layout_margin="16dp"
                 android:contentDescription="@string/dark_theme"
                 android:src="@drawable/ic_brightness"
-                android:tint="@color/text_primary"
+                android:tint="?attr/dsColorTextPrimary"
                 android:tooltipText="@string/dark_theme"
-                app:backgroundTint="@color/surface_grouped"
+                app:backgroundTint="?attr/dsColorSurfaceGrouped"
                 app:elevation="2dp"
                 app:fabSize="mini"
                 app:pressedTranslationZ="2dp"
@@ -238,7 +238,7 @@
             android:id="@+id/ll_bottom_bg"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/surface_grouped"
+            android:background="?attr/dsColorSurfaceGrouped"
             android:importantForAccessibility="no"
             android:orientation="vertical">
             <!--章节设置-->
@@ -265,7 +265,7 @@
                     android:paddingTop="10dp"
                     android:paddingBottom="10dp"
                     android:text="@string/previous_chapter"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/dsColorTextPrimary"
                     android:textSize="14sp"
                     tools:ignore="TouchTargetSizeCheck" />
 
@@ -289,7 +289,7 @@
                     android:paddingTop="10dp"
                     android:paddingBottom="10dp"
                     android:text="@string/next_chapter"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/dsColorTextPrimary"
                     android:textSize="14sp"
                     tools:ignore="TouchTargetSizeCheck" />
             </LinearLayout>

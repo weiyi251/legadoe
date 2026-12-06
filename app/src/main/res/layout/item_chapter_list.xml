@@ -21,7 +21,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/text_secondary"
+        app:tint="?attr/dsColorTextSecondary"
         tools:ignore="HardcodedText,RtlSymmetry"
         tools:visibility="visible" />
 
@@ -97,7 +97,7 @@
             android:padding="4dp"
             android:src="@drawable/ic_check"
             android:visibility="invisible"
-            app:tint="@color/text_secondary"
+            app:tint="?attr/dsColorTextSecondary"
             tools:visibility="visible" />
 
         <io.legado.app.lib.theme.view.ThemeCheckBox
@@ -120,7 +120,7 @@
             android:importantForAccessibility="no"
             android:src="@drawable/ic_expand_more"
             android:visibility="gone"
-            app:tint="@color/text_secondary"
+            app:tint="?attr/dsColorTextSecondary"
             tools:visibility="visible" />
 
     </FrameLayout>

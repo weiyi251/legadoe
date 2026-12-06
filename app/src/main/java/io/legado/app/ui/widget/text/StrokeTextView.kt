@@ -8,6 +8,8 @@ import io.legado.app.lib.theme.*
 import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.dpToPx
 import io.legado.app.utils.getCompatColor
+import io.legado.app.lib.theme.secondaryTextColor
+import io.legado.app.lib.theme.accentColor
 
 @Suppress("unused")
 open class StrokeTextView(context: Context, attrs: AttributeSet?) :
@@ -37,13 +39,13 @@ open class StrokeTextView(context: Context, attrs: AttributeSet?) :
                     .setCornerRadius(radius)
                     .setStrokeWidth(1.dpToPx())
                     .setDisabledStrokeColor(context.getCompatColor(R.color.md_grey_500))
-                    .setDefaultStrokeColor(context.getCompatColor(R.color.secondaryText))
+                    .setDefaultStrokeColor(context.secondaryTextColor)
                     .setSelectedStrokeColor(context.getCompatColor(R.color.accent))
                     .setPressedBgColor(context.getCompatColor(R.color.transparent30))
                     .create()
                 setTextColor(
                     Selector.colorBuild()
-                        .setDefaultColor(context.getCompatColor(R.color.secondaryText))
+                        .setDefaultColor(context.secondaryTextColor)
                         .setSelectedColor(context.getCompatColor(R.color.accent))
                         .setDisabledColor(context.getCompatColor(R.color.md_grey_500))
                         .create()

@@ -10,6 +10,7 @@ import io.legado.app.lib.theme.ThemeStore
 import io.legado.app.ui.book.read.page.entities.PageDirection
 import io.legado.app.utils.canvasrecorder.CanvasRecorderFactory
 import io.legado.app.utils.canvasrecorder.recordIfNeeded
+import io.legado.app.lib.theme.accentColor
 
 /**
  * 自动翻页

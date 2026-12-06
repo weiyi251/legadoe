@@ -29,7 +29,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/auto_play"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="16sp" />
 
             <CheckBox
@@ -52,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/default_float_window"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="16sp" />
 
             <CheckBox
@@ -75,7 +75,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/start_full"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="16sp" />
 
             <CheckBox
@@ -98,7 +98,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/full_bottom_progress"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="16sp" />
 
             <CheckBox
@@ -118,7 +118,7 @@
             android:paddingTop="12dp"
             android:paddingBottom="12dp"
             android:text="@string/press_speed"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             android:textSize="16sp" />
 
     </LinearLayout>

@@ -5,6 +5,7 @@ import android.util.AttributeSet
 import com.google.android.material.textfield.TextInputLayout
 import io.legado.app.lib.theme.Selector
 import io.legado.app.lib.theme.ThemeStore
+import io.legado.app.lib.theme.accentColor
 
 class TextInputLayout(context: Context, attrs: AttributeSet?) : TextInputLayout(context, attrs) {
 

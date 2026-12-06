@@ -15,8 +15,10 @@ import io.legado.app.constant.AppConst
 import io.legado.app.constant.EventBus
 import io.legado.app.constant.PreferKey
 import io.legado.app.help.config.AppConfig
+import io.legado.app.help.LifecycleHelp
 import io.legado.app.help.config.ThemeConfig
 import io.legado.app.lib.prefs.NameListPreference
+import io.legado.app.lib.theme.Palette
 import io.legado.app.lib.prefs.fragment.PreferenceFragment
 import io.legado.app.lib.theme.primaryColor
 import io.legado.app.ui.widget.number.NumberPickerDialog
@@ -49,6 +51,21 @@ class ThemeConfigFragment : PreferenceFragment(),
         findPreference<NameListPreference>(PreferKey.themeMode)
             ?.setOnPreferenceChangeListener { _, _ ->
                 view?.post { ThemeConfig.applyDayNight(requireContext()) }
+                true
+            }
+        // 配色方案：先落盘，再重建界面。
+        // 方案只覆盖主题属性，已经画出来的视图不会自己变色，
+        // 所以这里必须让 Activity 重建一次 —— 用 post 把重建推到本帧之后，
+        // 避免在偏好回调栈里直接 recreate 导致列表状态错乱。
+        findPreference<NameListPreference>(PreferKey.paletteScheme)
+            ?.setOnPreferenceChangeListener { _, newValue ->
+                val scheme = Palette.Scheme.entries
+                    .firstOrNull { it.key == newValue } ?: Palette.Scheme.Graphite
+                Palette.current = scheme
+                view?.post {
+                    ThemeConfig.applyTheme(requireContext())
+                    LifecycleHelp.recreateActivities()
+                }
                 true
             }
     }

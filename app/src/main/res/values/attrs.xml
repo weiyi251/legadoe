@@ -234,4 +234,22 @@
             <enum name="right_bottom_fill" value="7" />
         </attr>
     </declare-styleable>
+
+    <!-- ==== 配色方案令牌 ====
+         布局与 drawable 一律引用这些主题属性，而不是直接引用 @color/xxx，
+         这样换配色方案只需要在 initTheme() 里 applyStyle 一个覆盖层，
+         不用重建任何资源。默认值在 Base.AppTheme 里给（石墨）。 -->
+    <attr name="dsColorTextPrimary" format="color|reference" />
+    <attr name="dsColorTextSecondary" format="color|reference" />
+    <attr name="dsColorTextTertiary" format="color|reference" />
+    <attr name="dsColorSurfacePage" format="color|reference" />
+    <attr name="dsColorSurfaceGrouped" format="color|reference" />
+    <attr name="dsColorSurfaceFill" format="color|reference" />
+    <attr name="dsColorSeparator" format="color|reference" />
+    <attr name="dsColorAccent" format="color|reference" />
+    <attr name="dsColorAccentSoft" format="color|reference" />
+    <attr name="dsColorControl" format="color|reference" />
+    <attr name="dsColorFloatingBarBg" format="color|reference" />
+    <attr name="dsColorFloatingBarStroke" format="color|reference" />
+    <attr name="dsColorFloatingBarActiveColor" format="color|reference" />
 </resources>

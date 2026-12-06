@@ -11,6 +11,7 @@ import io.legado.app.databinding.ItemBookshelfGridGroup2Binding
 import io.legado.app.databinding.ItemBookshelfGridGroupBinding
 import io.legado.app.help.book.isLocal
 import io.legado.app.help.config.AppConfig
+import io.legado.app.lib.theme.pressFeedback
 import io.legado.app.ui.main.bookshelf.updateBookshelfReadProgress
 import io.legado.app.utils.gone
 import io.legado.app.utils.invisible
@@ -106,6 +107,10 @@ class BooksAdapterGrid(context: Context, callBack: CallBack) :
         }
 
         fun registerListener(item: Any) {
+            // 书架封面按下缩到 0.96：手指按住那一刻要有回应。
+            // 封面是高频点击的地方，所以只做「按下」这一下，
+            // 不做出现动画、不做位移动画。
+            binding.root.pressFeedback(0.96f)
             binding.root.setOnClickListener {
                 callBack.onItemClick(item)
             }
@@ -163,6 +168,10 @@ class BooksAdapterGrid(context: Context, callBack: CallBack) :
         }
 
         fun registerListener(item: Any) {
+            // 书架封面按下缩到 0.96：手指按住那一刻要有回应。
+            // 封面是高频点击的地方，所以只做「按下」这一下，
+            // 不做出现动画、不做位移动画。
+            binding.root.pressFeedback(0.96f)
             binding.root.setOnClickListener {
                 callBack.onItemClick(item)
             }

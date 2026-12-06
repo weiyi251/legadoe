@@ -180,6 +180,8 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
             PreferKey.cBackground, PreferKey.cNBackground, PreferKey.cBBackground, PreferKey.cNBBackground,
             PreferKey.bgImage, PreferKey.bgImageN -> ResourceThemeGeneration.changed()
 
+            PreferKey.paletteScheme -> ResourceThemeGeneration.changed()
+
             PreferKey.themeMode -> {
                 // Each preference mutation invalidates resources, including A -> B -> A
                 // before queued preference callbacks observe the final value.

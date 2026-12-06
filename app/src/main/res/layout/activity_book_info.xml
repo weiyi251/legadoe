@@ -68,7 +68,7 @@
                             android:layout_marginTop="90dp"
                             app:arcDirectionTop="true"
                             app:arcHeight="36dp"
-                            app:bgColor="@color/surface_page" />
+                            app:bgColor="?attr/dsColorSurfacePage" />
 
                         <androidx.cardview.widget.CardView
                             android:id="@+id/iv_cover_c"
@@ -76,7 +76,7 @@
                             android:layout_height="wrap_content"
                             android:layout_centerHorizontal="true"
                             android:layout_margin="3dp"
-                            app:cardCornerRadius="5dp"
+                            app:cardCornerRadius="@dimen/radius_small"
                             app:cardElevation="8dp">
 
                             <io.legado.app.ui.widget.image.CoverImageView
@@ -95,7 +95,7 @@
                         android:id="@+id/ll_info"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@color/surface_page"
+                        android:background="?attr/dsColorSurfacePage"
                         android:orientation="vertical"
                         android:paddingLeft="8dp"
                         android:paddingRight="8dp"
@@ -124,7 +124,7 @@
                                     android:includeFontPadding="false"
                                     android:singleLine="true"
                                     android:text="@string/book_name"
-                                    android:textColor="@color/text_primary"
+                                    android:textColor="?attr/dsColorTextPrimary"
                                     android:textSize="18sp"
                                     tools:ignore="RtlHardcoded" />
                             </HorizontalScrollView>
@@ -165,7 +165,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/author"
                                     android:src="@drawable/ic_author"
-                                    app:tint="@color/text_secondary" />
+                                    app:tint="?attr/dsColorTextSecondary" />
 
                                 <TextView
                                     android:id="@+id/tv_author"
@@ -177,7 +177,7 @@
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
                                     android:text="@string/author"
-                                    android:textColor="@color/text_secondary"
+                                    android:textColor="?attr/dsColorTextSecondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry" />
 
@@ -198,7 +198,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/origin_format"
                                     android:src="@drawable/ic_web_outline"
-                                    app:tint="@color/text_secondary" />
+                                    app:tint="?attr/dsColorTextSecondary" />
 
                                 <TextView
                                     android:id="@+id/tv_origin"
@@ -209,7 +209,7 @@
                                     android:includeFontPadding="false"
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
-                                    android:textColor="@color/text_secondary"
+                                    android:textColor="?attr/dsColorTextSecondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry"
                                     tools:text="@string/origin_format" />
@@ -223,7 +223,7 @@
                                     android:paddingRight="5dp"
                                     android:text="@string/change_origin"
                                     android:textSize="13sp"
-                                    app:radius="2dp" />
+                                    app:radius="@dimen/radius_small" />
 
                             </LinearLayout>
 
@@ -243,7 +243,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/read_dur_progress"
                                     android:src="@drawable/ic_book_last"
-                                    app:tint="@color/text_secondary" />
+                                    app:tint="?attr/dsColorTextSecondary" />
 
                                 <TextView
                                     android:id="@+id/tv_lasted"
@@ -254,7 +254,7 @@
                                     android:includeFontPadding="false"
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
-                                    android:textColor="@color/text_secondary"
+                                    android:textColor="?attr/dsColorTextSecondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry"
                                     tools:text="@string/read_dur_progress" />
@@ -275,7 +275,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/read_dur_progress"
                                     android:src="@drawable/ic_groups"
-                                    app:tint="@color/text_secondary" />
+                                    app:tint="?attr/dsColorTextSecondary" />
 
                                 <TextView
                                     android:id="@+id/tv_group"
@@ -286,7 +286,7 @@
                                     android:includeFontPadding="false"
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
-                                    android:textColor="@color/text_secondary"
+                                    android:textColor="?attr/dsColorTextSecondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry"
                                     tools:text="@string/group_s" />
@@ -300,7 +300,7 @@
                                     android:paddingRight="5dp"
                                     android:text="@string/change_group"
                                     android:textSize="13sp"
-                                    app:radius="2dp" />
+                                    app:radius="@dimen/radius_small" />
 
                             </LinearLayout>
 
@@ -319,7 +319,7 @@
                                     android:layout_marginEnd="6dp"
                                     android:contentDescription="@string/read_dur_progress"
                                     android:src="@drawable/ic_folder_open"
-                                    app:tint="@color/text_secondary" />
+                                    app:tint="?attr/dsColorTextSecondary" />
 
                                 <TextView
                                     android:id="@+id/tv_toc"
@@ -330,7 +330,7 @@
                                     android:includeFontPadding="false"
                                     android:paddingEnd="6dp"
                                     android:singleLine="true"
-                                    android:textColor="@color/text_secondary"
+                                    android:textColor="?attr/dsColorTextSecondary"
                                     android:textSize="13sp"
                                     tools:ignore="NestedWeights,RtlSymmetry"
                                     tools:text="@string/toc_s" />
@@ -344,7 +344,7 @@
                                     android:paddingRight="5dp"
                                     android:text="@string/view_toc"
                                     android:textSize="13sp"
-                                    app:radius="2dp" />
+                                    app:radius="@dimen/radius_small" />
 
                             </LinearLayout>
 
@@ -397,13 +397,13 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1px"
-            android:background="@color/bg_divider_line" />
+            android:background="?attr/dsColorSeparator" />
 
         <LinearLayout
             android:id="@+id/fl_action"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/surface_grouped"
+            android:background="?attr/dsColorSurfaceGrouped"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="12dp"
@@ -419,7 +419,7 @@
                 android:includeFontPadding="false"
                 android:text="@string/remove_from_bookshelf"
                 android:textSize="15sp"
-                app:radius="8dp" />
+                app:radius="@dimen/radius_small" />
 
             <io.legado.app.ui.widget.text.AccentBgTextView
                 android:id="@+id/tv_read"
@@ -431,7 +431,7 @@
                 android:includeFontPadding="false"
                 android:text="@string/reading"
                 android:textSize="15sp"
-                app:radius="8dp" />
+                app:radius="@dimen/radius_small" />
 
         </LinearLayout>
 

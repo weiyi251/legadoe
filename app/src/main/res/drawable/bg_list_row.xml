@@ -17,7 +17,7 @@
     <item android:gravity="bottom">
         <inset android:insetLeft="@dimen/margin_screen">
             <shape android:shape="rectangle">
-                <solid android:color="@color/separator" />
+                <solid android:color="?attr/dsColorSeparator" />
                 <size android:height="@dimen/hairline" />
             </shape>
         </inset>

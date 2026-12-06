@@ -22,6 +22,7 @@ import io.legado.app.utils.printOnDebug
 import io.legado.app.utils.spToPx
 import kotlin.math.min
 import kotlin.math.pow
+import io.legado.app.lib.theme.primaryTextColor
 
 @Suppress("unused", "MemberVisibilityCanBePrivate")
 class CircleImageView @JvmOverloads constructor(
@@ -116,7 +117,7 @@ class CircleImageView @JvmOverloads constructor(
 
     private var text: String? = null
 
-    private var textColor = context.getCompatColor(R.color.primaryText)
+    private var textColor = context.primaryTextColor
     private var textBold = false
     var isInView = false
 
@@ -141,7 +142,7 @@ class CircleImageView @JvmOverloads constructor(
         if (a.hasValue(R.styleable.CircleImageView_textColor)) {
             textColor = a.getColor(
                 R.styleable.CircleImageView_textColor,
-                context.getCompatColor(R.color.primaryText)
+                context.primaryTextColor
             )
         }
         a.recycle()

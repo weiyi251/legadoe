@@ -88,6 +88,25 @@ class ExploreFragment() : VMBaseFragment<ExploreViewModel>(R.layout.fragment_exp
 
     override val viewModel by viewModels<ExploreViewModel>()
     private val binding by viewBinding(FragmentExploreBinding::bind)
+
+    /**
+     * 底栏浮在内容上，列表底部要能滚到它上方。
+     * 用 padding 而不是 margin：容器边界不变，内容才能从胶囊底下穿过去。
+     * 记录初始值再叠加，避免重复收到 insets 时 padding 越加越多。
+     */
+    private var barInsetBasePadding = -1
+
+    override fun onApplyFloatingBarInset(inset: Int) {
+        // 只为「视图还在」的页面落 inset；已销毁的页面由 store 记着，等下次取出
+        if (view == null) return
+        val rv = binding.rvFind
+        if (barInsetBasePadding < 0) barInsetBasePadding = rv.paddingBottom
+        val target = barInsetBasePadding + inset
+        if (rv.paddingBottom != target) rv.setPadding(
+            rv.paddingLeft, rv.paddingTop, rv.paddingRight, target
+        )
+    }
+
     private val adapter by lazy { ExploreAdapter(requireContext(), this) }
     private val linearLayoutManager by lazy { LinearLayoutManager(context) }
     private val searchView: SearchView by lazy {
@@ -105,6 +124,8 @@ class ExploreFragment() : VMBaseFragment<ExploreViewModel>(R.layout.fragment_exp
         initRecyclerView()
         initGroupData()
         upExploreData()
+        // 视图刚建好，把主界面之前记下的底栏高度补上
+        flushFloatingBarInset()
     }
 
     override fun onCompatCreateOptionsMenu(menu: Menu) {

@@ -24,17 +24,18 @@ import io.legado.app.R
 import io.legado.app.constant.AppConst
 import io.legado.app.constant.Theme
 import io.legado.app.help.config.AppConfig
+import io.legado.app.lib.theme.Palette
 import io.legado.app.lib.theme.ThemeStore
 import io.legado.app.lib.theme.backgroundColor
 import io.legado.app.lib.theme.primaryColor
 import io.legado.app.ui.widget.TitleBar
-import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.applyBackgroundTint
 import io.legado.app.utils.applyOpenTint
 import io.legado.app.utils.applyTint
 import io.legado.app.utils.disableAutoFill
 import io.legado.app.utils.fullScreen
 import io.legado.app.utils.hideSoftInput
+import io.legado.app.utils.isNightMode
 import io.legado.app.utils.installMd3OverflowMenu
 import io.legado.app.utils.setLightStatusBar
 import io.legado.app.utils.setNavigationBarColorAuto
@@ -199,13 +200,29 @@ abstract class BaseActivity<VB : ViewBinding>(
             }
 
             else -> {
-                if (ColorUtils.isColorLight(primaryColor)) {
-                    setTheme(R.style.AppTheme_Light)
-                } else {
+                // 用 uiMode 判断，而不是「主色够不够浅」。资源系统就是按 uiMode
+                // 挑 values / values-night 的，两者一致才不会出现文字与底色反着来。
+                if (resources.isNightMode) {
                     setTheme(R.style.AppTheme_Dark)
+                } else {
+                    setTheme(R.style.AppTheme_Light)
                 }
                 applyWindowBackground()
             }
+        }
+        applyPalette()
+    }
+
+    /**
+     * 套上用户选的配色方案。
+     * 必须在 super.onCreate() 之前做完：这一刻窗口还没建，
+     * 之后 inflate 的每个视图读到的都是最终的主题属性，
+     * 不会出现「先按默认灰画一帧、再跳成选中的色调」。
+     */
+    private fun applyPalette() {
+        Palette.apply(this)
+        if (theme != Theme.Transparent && shouldShowWindowBackground()) {
+            window.decorView.applyBackgroundTint(backgroundColor)
         }
     }
 
@@ -241,13 +258,15 @@ abstract class BaseActivity<VB : ViewBinding>(
         upNavigationBarColor()
     }
 
+    /**
+     * 导航栏与页面同色。
+     *
+     * 以前非沉浸模式下会把导航栏压暗一档，页面底与导航栏之间因此多出一条色带；
+     * 现在底栏是一个悬浮胶囊，下面那层必须干净，否则胶囊看起来像是贴在一条
+     * 深浅不一的边上。系统手势样式由 setNavigationBarColorAuto 负责。
+     */
     open fun upNavigationBarColor() {
-        if (AppConfig.immNavigationBar) {
-            setNavigationBarColorAuto(ThemeStore.navigationBarColor(this))
-        } else {
-            val nbColor = ColorUtils.darkenColor(ThemeStore.navigationBarColor(this))
-            setNavigationBarColorAuto(nbColor)
-        }
+        setNavigationBarColorAuto(ThemeStore.navigationBarColor(this))
     }
 
     open fun observeLiveBus() {

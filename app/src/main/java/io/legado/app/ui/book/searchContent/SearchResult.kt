@@ -3,6 +3,7 @@ package io.legado.app.ui.book.searchContent
 import android.text.Spanned
 import androidx.core.text.HtmlCompat
 import io.legado.app.help.config.AppConfig
+import io.legado.app.lib.theme.accentColor
 
 data class SearchResult(
     val resultCount: Int = 0,

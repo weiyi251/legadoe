@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="@string/sleep_timer_title"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -37,7 +37,7 @@
                 android:gravity="center_vertical"
                 android:minHeight="48dp"
                 android:paddingHorizontal="12dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="30 分钟后停止" />
 
             <io.legado.app.ui.widget.image.ImageButton
@@ -48,7 +48,7 @@
                 android:contentDescription="@string/sleep_timer_off"
                 android:padding="12dp"
                 android:src="@drawable/ic_baseline_close"
-                app:tint="@color/accent" />
+                app:tint="?attr/dsColorAccent" />
 
         </LinearLayout>
 
@@ -58,7 +58,7 @@
             android:layout_marginTop="12dp"
             android:paddingVertical="4dp"
             android:text="@string/sleep_timer_by_time"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/dsColorTextSecondary"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -100,7 +100,7 @@
             android:layout_marginTop="12dp"
             android:paddingVertical="4dp"
             android:text="@string/sleep_timer_by_chapter"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/dsColorTextSecondary"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -164,7 +164,7 @@
                 android:gravity="center"
                 android:minWidth="72dp"
                 android:text="@string/confirm"
-                android:textColor="@color/accent" />
+                android:textColor="?attr/dsColorAccent" />
 
         </LinearLayout>
 

@@ -3,7 +3,7 @@
     android:shape="line">
     <stroke
         android:width="1px"
-        android:color="@color/bg_divider_line"
+        android:color="?attr/dsColorSeparator"
         android:dashWidth="3dp"
         android:dashGap="3dp" />
 

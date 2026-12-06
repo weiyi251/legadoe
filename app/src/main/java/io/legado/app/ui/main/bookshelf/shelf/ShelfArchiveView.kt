@@ -33,6 +33,7 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import io.legado.app.lib.theme.ThemeUtils
 
 /**
  * 立体书架：一排侧立的书，中间那本被抽出来。
@@ -189,22 +190,22 @@ class ShelfArchiveView @JvmOverloads constructor(
     }
 
     private val inkColor: Int by lazy {
-        ContextCompat.getColor(context, R.color.text_primary)
+        ThemeUtils.resolveColor(context, R.attr.dsColorTextPrimary, 0)
     }
     private val subColor: Int by lazy {
-        ContextCompat.getColor(context, R.color.text_secondary)
+        ThemeUtils.resolveColor(context, R.attr.dsColorTextSecondary, 0)
     }
     private val accent: Int by lazy {
-        ContextCompat.getColor(context, R.color.accent_system)
+        ThemeUtils.resolveColor(context, R.attr.dsColorAccent, 0)
     }
     private val pageColor: Int by lazy {
-        ContextCompat.getColor(context, R.color.surface_page)
+        ThemeUtils.resolveColor(context, R.attr.dsColorSurfacePage, 0)
     }
     private val cardColor: Int by lazy {
-        ContextCompat.getColor(context, R.color.surface_grouped)
+        ThemeUtils.resolveColor(context, R.attr.dsColorSurfaceGrouped, 0)
     }
     private val lineColor: Int by lazy {
-        ContextCompat.getColor(context, R.color.separator)
+        ThemeUtils.resolveColor(context, R.attr.dsColorSeparator, 0)
     }
 
     init {
@@ -254,9 +255,22 @@ class ShelfArchiveView @JvmOverloads constructor(
      * 看着像页面没画完。
      */
     private fun shelfTop(height: Float): Float {
-        val spare = height - rowH
+        // 底栏压住的那块要从可用高度里先扣掉，否则居中算出来的位置会把
+        // 说明区压到胶囊后面
+        val usable = height - bottomInset
+        val spare = usable - rowH
         if (spare <= 0f) return 4f * density
         return min(spare * 0.5f, 96f * density)
+    }
+
+    /** 底栏高度：由外部（Fragment）在收到 insets 时写入 */
+    private var bottomInset = 0
+
+    fun setBottomInset(inset: Int) {
+        if (bottomInset == inset) return
+        bottomInset = inset
+        topOffset = shelfTop(height.toFloat())
+        invalidate()
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {

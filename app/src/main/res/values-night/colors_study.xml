@@ -3,37 +3,43 @@
   设计令牌 · 颜色（暗色）
   与 values/colors_study.xml 逐项对应。暗色不是把浅色调暗，
   而是换一组底、抬高强调色的亮度，保证同样的对比度。
+  底色不用纯黑：纯黑会让卡片边界消失，文字也显得发飘。
 -->
 <resources>
 
-    <color name="text_primary">#F2F2F7</color>
-    <color name="text_secondary">#AEAEB2</color>
-    <color name="text_tertiary">#8E8E93</color>
+    <color name="text_primary">#EDEDF0</color>
+    <color name="text_secondary">#A9A9B0</color>
+    <color name="text_tertiary">#85858C</color>
     <color name="text_on_accent">#FFFFFF</color>
 
     <color name="accent_system">#FF453A</color>
     <color name="accent_system_soft">#33FF453A</color>
 
-    <color name="surface_page">#000000</color>
-    <color name="surface_grouped">#1C1C1E</color>
-    <color name="surface_card">#1C1C1E</color>
-    <color name="surface_fill">#3D767680</color>
-    <color name="surface_fill_strong">#5C767680</color>
+    <color name="surface_page">#141416</color>
+    <color name="surface_grouped">#1E1E21</color>
+    <color name="surface_card">#1E1E21</color>
+    <color name="surface_fill">#3D9A9AA2</color>
+    <color name="surface_fill_strong">#5C9A9AA2</color>
 
-    <color name="separator">#99545458</color>
+    <color name="separator">#33FFFFFF</color>
+    <color name="separator_strong">#57FFFFFF</color>
 
     <color name="state_mastered">#30D158</color>
     <color name="state_learning">#0A84FF</color>
     <color name="state_due">#FF9F0A</color>
 
-    <color name="chip_bg">#3D767680</color>
+    <color name="chip_bg">#3D9A9AA2</color>
     <color name="chip_bg_high">#4DFF453A</color>
     <color name="chip_bg_mastered">#3330D158</color>
     <color name="chip_text_mastered">#30D158</color>
 
     <color name="button_primary_bg">#FF453A</color>
-    <color name="button_secondary_bg">#3D767680</color>
-
+    <color name="button_secondary_bg">#3D9A9AA2</color>
 
     <color name="control_tint">#0A84FF</color>
+
+    <color name="floating_bar_bg">#CC1E1E21</color>
+    <color name="floating_bar_stroke">#26FFFFFF</color>
+    <color name="floating_bar_active">#24FFFFFF</color>
+
 </resources>

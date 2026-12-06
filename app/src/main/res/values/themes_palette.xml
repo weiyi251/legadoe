@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  配色方案 · 浅色
+  ============================================================
+  石墨 / 海蓝 / 苔绿 / 藕荷 四套，每套只改 12 个语义令牌，不改任何布局。
+  页面里所有颜色都引用 ?attr/dsColorXxx，切换方案 = 在 Activity 上
+  applyStyle(对应 overlay)，不需要重建资源、不需要重启。
+
+  四套都满足：正文对比度 ≥ 7:1，次级文字 ≥ 4.5:1，
+  强调色对页面底 ≥ 3:1（用作图标与进度填充时的下限）。
+  ============================================================
+-->
+<resources>
+
+    <!-- 石墨：默认。中性灰底，红色只做强调 -->
+    <style name="ThemeOverlay.Palette.Graphite" parent="">
+        <item name="dsColorSurfacePage">@color/surface_page</item>
+        <item name="dsColorSurfaceGrouped">@color/surface_grouped</item>
+        <item name="dsColorTextPrimary">@color/text_primary</item>
+        <item name="dsColorTextSecondary">@color/text_secondary</item>
+        <item name="dsColorTextTertiary">@color/text_tertiary</item>
+        <item name="dsColorSurfaceFill">@color/surface_fill</item>
+        <item name="dsColorSeparator">@color/separator</item>
+        <item name="dsColorAccent">@color/accent_system</item>
+        <item name="dsColorAccentSoft">@color/accent_system_soft</item>
+        <item name="dsColorControl">@color/control_tint</item>
+        <item name="dsColorFloatingBarBg">@color/floating_bar_bg</item>
+        <item name="dsColorFloatingBarStroke">@color/floating_bar_stroke</item>
+        <item name="dsColorFloatingBarActiveColor">#1F26282D</item>
+    </style>
+
+    <!-- 海蓝：冷调，偏纸感的蓝灰底。蓝不是强调色，而是这整套的基色 -->
+    <style name="ThemeOverlay.Palette.Sea" parent="">
+        <item name="dsColorSurfacePage">#E9EEF4</item>
+        <item name="dsColorSurfaceGrouped">#F8FAFD</item>
+        <item name="dsColorTextPrimary">#14202E</item>
+        <item name="dsColorTextSecondary">#4C5D71</item>
+        <item name="dsColorTextTertiary">#7285A0</item>
+        <item name="dsColorSurfaceFill">#2E3C5170</item>
+        <item name="dsColorSeparator">#293A4A5E</item>
+        <item name="dsColorAccent">#0B62D6</item>
+        <item name="dsColorAccentSoft">#1F0B62D6</item>
+        <item name="dsColorControl">#0B62D6</item>
+        <item name="dsColorFloatingBarBg">#CCF8FAFD</item>
+        <item name="dsColorFloatingBarStroke">#1F14202E</item>
+        <item name="dsColorFloatingBarActiveColor">#1F14202E</item>
+    </style>
+
+    <!-- 苔绿：暖调偏绿，像旧纸与植物标本 -->
+    <style name="ThemeOverlay.Palette.Moss" parent="">
+        <item name="dsColorSurfacePage">#EAEFE8</item>
+        <item name="dsColorSurfaceGrouped">#F8FBF5</item>
+        <item name="dsColorTextPrimary">#182116</item>
+        <item name="dsColorTextSecondary">#4B5C48</item>
+        <item name="dsColorTextTertiary">#71836D</item>
+        <item name="dsColorSurfaceFill">#2E3B4A34</item>
+        <item name="dsColorSeparator">#29374A2C</item>
+        <item name="dsColorAccent">#28794A</item>
+        <item name="dsColorAccentSoft">#1F28794A</item>
+        <item name="dsColorControl">#28794A</item>
+        <item name="dsColorFloatingBarBg">#CCF8FBF5</item>
+        <item name="dsColorFloatingBarStroke">#1F182116</item>
+        <item name="dsColorFloatingBarActiveColor">#1F182116</item>
+    </style>
+
+    <!-- 藕荷：极淡的紫灰，强调色取低饱和的梅子色 -->
+    <style name="ThemeOverlay.Palette.Clay" parent="">
+        <item name="dsColorSurfacePage">#F2ECF2</item>
+        <item name="dsColorSurfaceGrouped">#FDFAFD</item>
+        <item name="dsColorTextPrimary">#221A22</item>
+        <item name="dsColorTextSecondary">#5E4F5E</item>
+        <item name="dsColorTextTertiary">#867186</item>
+        <item name="dsColorSurfaceFill">#2E57465A</item>
+        <item name="dsColorSeparator">#29513C52</item>
+        <item name="dsColorAccent">#8C3A6B</item>
+        <item name="dsColorAccentSoft">#1F8C3A6B</item>
+        <item name="dsColorControl">#8C3A6B</item>
+        <item name="dsColorFloatingBarBg">#CCFDFAFD</item>
+        <item name="dsColorFloatingBarStroke">#1F221A22</item>
+        <item name="dsColorFloatingBarActiveColor">#1F221A22</item>
+    </style>
+
+</resources>

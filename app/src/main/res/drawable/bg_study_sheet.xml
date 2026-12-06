@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 词卡底：上两角 22dp，下两角按是否贴底在代码里覆盖 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/surface_card" />
+    <solid android:color="?attr/dsColorSurfaceGrouped" />
     <corners android:radius="@dimen/radius_sheet" />
 </shape>

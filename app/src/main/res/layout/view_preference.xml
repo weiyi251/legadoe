@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:text="@string/title"
-            android:textColor="@color/text_primary" />
+            android:textColor="?attr/dsColorTextPrimary" />
 
         <TextView
             android:id="@+id/preference_desc"
@@ -51,7 +51,7 @@
             android:layout_marginTop="@dimen/space_2"
             android:lineSpacingExtra="@dimen/space_2"
             android:text="@string/default1"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/dsColorTextSecondary"
             android:textSize="@dimen/text_caption" />
 
     </LinearLayout>

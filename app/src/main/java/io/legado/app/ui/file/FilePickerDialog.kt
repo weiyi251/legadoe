@@ -39,6 +39,7 @@ import io.legado.app.utils.setLayout
 import io.legado.app.utils.toastOnUi
 import io.legado.app.utils.viewbindingdelegate.viewBinding
 import java.io.File
+import io.legado.app.lib.theme.primaryTextColor
 
 
 class FilePickerDialog : BaseDialogFragment(R.layout.dialog_file_chooser),

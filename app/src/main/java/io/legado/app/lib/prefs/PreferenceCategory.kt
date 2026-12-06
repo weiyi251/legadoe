@@ -6,9 +6,11 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import io.legado.app.lib.theme.ThemeUtils
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import io.legado.app.R
+import io.legado.app.lib.theme.accentColor
 
 /**
  * 设置页小节标题。
@@ -31,7 +33,13 @@ class PreferenceCategory(context: Context, attrs: AttributeSet) :
         if (view is TextView) {
             view.text = title
             if (view.isInEditMode) return
-            view.setTextColor(ContextCompat.getColor(context, R.color.text_tertiary))
+            // 走主题属性而不是固定令牌：配色方案换掉时这里也要跟着变
+            view.setTextColor(
+                ThemeUtils.resolveColor(
+                    context, R.attr.dsColorTextTertiary,
+                    ContextCompat.getColor(context, R.color.text_tertiary)
+                )
+            )
             view.isVisible = !title.isNullOrEmpty()
 
             val da = holder.findViewById(R.id.preference_divider_above)

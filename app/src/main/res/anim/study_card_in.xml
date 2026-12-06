@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<set xmlns:android="http://schemas.android.com/apk/res/android">
+<!--
+  词卡 · 顶部弹出（进入）
+  ease-out + 位移 + 淡入，220ms。
+  位移从 -100% 改成 -32%：卡片本来就是从屏幕边缘滑进来的，
+  移得太远会让用户觉得「它刚才在哪」，移一点点就够表达方向。
+  曲线用强 ease-out，起步立刻可见，不会出现「点了没反应」的空档。
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/ease_out_strong">
+
     <translate
-        android:duration="180"
-        android:fromYDelta="-100%"
+        android:duration="220"
+        android:fromYDelta="-32%"
         android:toYDelta="0" />
     <alpha
-        android:duration="180"
+        android:duration="220"
         android:fromAlpha="0"
         android:toAlpha="1" />
 </set>

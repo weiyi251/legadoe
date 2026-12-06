@@ -74,7 +74,7 @@
                 android:layout_width="0dp"
                 android:layout_height="4dp"
                 android:visibility="gone"
-                app:indicatorColor="@color/accent"
+                app:indicatorColor="?attr/dsColorAccent"
                 app:layout_constraintBottom_toBottomOf="@+id/iv_cover"
                 app:layout_constraintEnd_toEndOf="@+id/iv_cover"
                 app:layout_constraintStart_toStartOf="@+id/iv_cover"
@@ -96,7 +96,7 @@
             android:lines="2"
             android:scrollbars="none"
             android:text="@string/book_name"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             android:textSize="12sp"
             tools:ignore="RtlHardcoded,RtlSymmetry" />
 

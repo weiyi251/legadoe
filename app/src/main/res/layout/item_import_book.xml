@@ -28,7 +28,7 @@
             android:scaleType="center"
             android:visibility="invisible"
             android:src="@drawable/ic_folder"
-            app:tint="@color/text_primary" />
+            app:tint="?attr/dsColorTextPrimary" />
     </FrameLayout>
 
     <LinearLayout
@@ -68,7 +68,7 @@
                 android:text="TXT"
                 android:maxLines="1"
                 android:maxWidth="50dp"
-                app:radius="2dp"
+                app:radius="@dimen/radius_small"
                 tools:ignore="HardcodedText,RtlHardcoded" />
 
             <TextView

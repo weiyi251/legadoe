@@ -1849,4 +1849,8 @@
     <string name="light_mode">浅色模式</string>
     <string name="dark_mode">深色模式</string>
     <string name="theme_mode_desc">浅色、深色，或跟随系统</string>
+    <string name="palette_scheme">配色方案</string>
+    <string name="palette_scheme_desc">四套调好的配色，各带浅色与暗色两版</string>
+    <string name="floating_bar_style">悬浮底栏样式</string>
+    <string name="floating_bar_style_desc">底栏浮在内容上方的方式</string>
 </resources>

@@ -83,7 +83,7 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/title_font"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_title_font"
@@ -94,7 +94,7 @@
                 android:maxLines="1"
                 android:padding="6dp"
                 android:text="@string/follow_text_font"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
         </LinearLayout>
 
@@ -113,7 +113,7 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/title_font_weight"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_title_font_weight"
@@ -122,7 +122,7 @@
                 android:maxWidth="180dp"
                 android:padding="6dp"
                 android:text="@string/title_font_weight_follow"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
         </LinearLayout>
 
@@ -140,14 +140,14 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/title_color"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_title_color"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="#E53935" />
 
         </LinearLayout>
@@ -198,14 +198,14 @@
                     android:layout_weight="1"
                     android:padding="6dp"
                     android:text="@string/title_number_color"
-                    android:textColor="@color/text_primary" />
+                    android:textColor="?attr/dsColorTextPrimary" />
 
                 <TextView
                     android:id="@+id/tv_title_number_color"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="6dp"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/dsColorTextPrimary"
                     tools:text="#E53935" />
 
             </LinearLayout>
@@ -249,14 +249,14 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/show_hide"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_header_show"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/show_hide" />
 
         </LinearLayout>
@@ -275,7 +275,7 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/left"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_header_left"
@@ -286,7 +286,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/title" />
 
         </LinearLayout>
@@ -305,7 +305,7 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/middle"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_header_middle"
@@ -316,7 +316,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/title" />
 
         </LinearLayout>
@@ -335,7 +335,7 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/right"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_header_right"
@@ -346,7 +346,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/title" />
 
         </LinearLayout>
@@ -371,14 +371,14 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/show_hide"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_footer_show"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/show_hide" />
 
         </LinearLayout>
@@ -397,7 +397,7 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/left"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_footer_left"
@@ -408,7 +408,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/title" />
 
         </LinearLayout>
@@ -427,7 +427,7 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/middle"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_footer_middle"
@@ -438,7 +438,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/title" />
 
         </LinearLayout>
@@ -457,7 +457,7 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/right"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_footer_right"
@@ -468,7 +468,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/title" />
 
         </LinearLayout>
@@ -501,14 +501,14 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/text_color"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_tip_color"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/text_color" />
 
         </LinearLayout>
@@ -527,14 +527,14 @@
                 android:layout_weight="1"
                 android:padding="6dp"
                 android:text="@string/tip_divider_color"
-                android:textColor="@color/text_primary" />
+                android:textColor="?attr/dsColorTextPrimary" />
 
             <TextView
                 android:id="@+id/tv_tip_divider_color"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 tools:text="@string/tip_divider_color" />
 
         </LinearLayout>

@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<set xmlns:android="http://schemas.android.com/apk/res/android">
+<!--
+  词卡 · 顶部收起（退出）
+  退出的路径必须和进入一致（从上面来就从上面走），否则关闭时像凭空消失。
+  180ms 比进入快一点：离开不需要被看清。
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/ease_out_strong">
+
     <translate
-        android:duration="150"
+        android:duration="180"
         android:fromYDelta="0"
-        android:toYDelta="-100%" />
+        android:toYDelta="-32%" />
     <alpha
-        android:duration="150"
+        android:duration="180"
         android:fromAlpha="1"
         android:toAlpha="0" />
 </set>

@@ -29,6 +29,7 @@ import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.applyNavigationBarPadding
 import io.legado.app.utils.dpToPx
 import io.legado.app.utils.visible
+import io.legado.app.lib.theme.primaryTextColor
 
 
 @Suppress("unused")

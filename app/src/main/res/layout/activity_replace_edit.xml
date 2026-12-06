@@ -84,7 +84,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_help"
-                    app:tint="@color/text_primary"
+                    app:tint="?attr/dsColorTextPrimary"
                     android:contentDescription="@string/help" />
 
             </LinearLayout>

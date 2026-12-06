@@ -68,6 +68,8 @@ import splitties.systemservices.windowManager
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
+import io.legado.app.lib.theme.secondaryTextColor
+import io.legado.app.lib.theme.primaryTextColor
 
 class ReviewDetailDialog() : BaseDialogFragment(R.layout.dialog_recycler_view) {
 
@@ -229,7 +231,7 @@ class ReviewDetailDialog() : BaseDialogFragment(R.layout.dialog_recycler_view) {
             val countView = TextView(requireContext()).apply {
                 tag = "review_count_tag"
                 text = getString(R.string.review_total_count, totalCount)
-                setTextColor(getCompatColor(R.color.secondaryText))
+                setTextColor(secondaryTextColor)
                 textSize = 14f
                 includeFontPadding = false
                 gravity = Gravity.CENTER_VERTICAL
@@ -246,7 +248,7 @@ class ReviewDetailDialog() : BaseDialogFragment(R.layout.dialog_recycler_view) {
         }
         binding.toolBar.setNavigationIcon(R.drawable.ic_baseline_close)
         binding.toolBar.setNavigationContentDescription(R.string.close)
-        binding.toolBar.navigationIcon?.setTint(getCompatColor(R.color.secondaryText))
+        binding.toolBar.navigationIcon?.setTint(secondaryTextColor)
         binding.toolBar.setNavigationOnClickListener { dismiss() }
         setupHeightDrag()
         val layoutManager = LinearLayoutManager(requireContext())
@@ -958,8 +960,8 @@ class ReviewDetailDialog() : BaseDialogFragment(R.layout.dialog_recycler_view) {
                     .into(binding.ivAvatar)
             }
 
-            val primaryColor = context.getCompatColor(R.color.primaryText)
-            val secondaryColor = context.getCompatColor(R.color.secondaryText)
+            val primaryColor = context.primaryTextColor
+            val secondaryColor = context.secondaryTextColor
             val contentColor = context.getCompatColor(R.color.reviewContentText)
             binding.llBadges.visibility = if (item.badges.isEmpty()) View.GONE else View.VISIBLE
             bindBadges(binding.llBadges, item.badges)
@@ -1145,7 +1147,7 @@ class ReviewDetailDialog() : BaseDialogFragment(R.layout.dialog_recycler_view) {
                             ViewGroup.LayoutParams.WRAP_CONTENT
                         ).apply { setMargins(0, 0, 6.dpToPx(), 0) }
                         setPadding(6.dpToPx(), 2.dpToPx(), 6.dpToPx(), 2.dpToPx())
-                        setTextColor(context.getCompatColor(R.color.secondaryText))
+                        setTextColor(context.secondaryTextColor)
                         textSize = 11f
                         text = badge
                         setBackgroundResource(R.drawable.bg_review_badge_chip)

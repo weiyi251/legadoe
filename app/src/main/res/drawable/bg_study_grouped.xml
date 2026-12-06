@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 分组卡片底：16dp 连续圆角，正方形色，无描边 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/surface_grouped" />
+    <solid android:color="?attr/dsColorSurfaceGrouped" />
     <corners android:radius="@dimen/radius_card" />
 </shape>

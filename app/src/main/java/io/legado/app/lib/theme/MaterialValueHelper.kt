@@ -12,6 +12,7 @@ import io.legado.app.R
 import io.legado.app.help.config.AppConfig
 import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.dpToPx
+import io.legado.app.utils.getCompatColor
 
 /**
  * 文本色与控件色。
@@ -22,19 +23,19 @@ import io.legado.app.utils.dpToPx
  */
 @ColorInt
 fun Context.getPrimaryTextColor(@Suppress("UNUSED_PARAMETER") dark: Boolean): Int =
-    ContextCompat.getColor(this, R.color.text_primary)
+    ThemeUtils.resolveColor(this, R.attr.dsColorTextPrimary, getCompatColor(R.color.text_primary))
 
 @ColorInt
 fun Context.getSecondaryTextColor(@Suppress("UNUSED_PARAMETER") dark: Boolean): Int =
-    ContextCompat.getColor(this, R.color.text_secondary)
+    ThemeUtils.resolveColor(this, R.attr.dsColorTextSecondary, getCompatColor(R.color.text_secondary))
 
 @ColorInt
 fun Context.getPrimaryDisabledTextColor(@Suppress("UNUSED_PARAMETER") dark: Boolean): Int =
-    ContextCompat.getColor(this, R.color.text_tertiary)
+    ThemeUtils.resolveColor(this, R.attr.dsColorTextTertiary, getCompatColor(R.color.text_tertiary))
 
 @ColorInt
 fun Context.getSecondaryDisabledTextColor(@Suppress("UNUSED_PARAMETER") dark: Boolean): Int =
-    ContextCompat.getColor(this, R.color.text_tertiary)
+    ThemeUtils.resolveColor(this, R.attr.dsColorTextTertiary, getCompatColor(R.color.text_tertiary))
 
 val Context.primaryColor: Int
     get() = ThemeStore.primaryColor(this)
@@ -43,7 +44,7 @@ val Context.primaryColorDark: Int
     get() = ThemeStore.primaryColorDark(this)
 
 val Context.accentColor: Int
-    get() = ContextCompat.getColor(this, R.color.accent_system)
+    get() = ThemeStore.accentColor(this)
 
 val Context.backgroundColor: Int
     get() = ThemeStore.backgroundColor(this)
@@ -86,7 +87,7 @@ val Fragment.primaryColorDark: Int
     get() = ThemeStore.primaryColorDark(requireContext())
 
 val Fragment.accentColor: Int
-    get() = ContextCompat.getColor(requireContext(), R.color.accent_system)
+    get() = ThemeStore.accentColor(requireContext())
 
 val Fragment.backgroundColor: Int
     get() = ThemeStore.backgroundColor(requireContext())
@@ -107,7 +108,7 @@ val Fragment.secondaryDisabledTextColor: Int
     get() = requireContext().getSecondaryDisabledTextColor(isDarkTheme)
 
 val Context.buttonDisabledColor: Int
-    get() = ContextCompat.getColor(this, R.color.text_tertiary)
+    get() = ThemeUtils.resolveColor(this, R.attr.dsColorTextTertiary, getCompatColor(R.color.text_tertiary))
 
 /**
  * 当前是否暗色。

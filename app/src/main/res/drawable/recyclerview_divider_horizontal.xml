@@ -3,7 +3,7 @@
     <shape>
         <size android:width="0.5dp" />
         <!--分割线的颜色-->
-        <solid android:color="@color/bg_divider_line" />
+        <solid android:color="?attr/dsColorSeparator" />
     </shape>
 
 </inset>

@@ -32,6 +32,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
+import io.legado.app.lib.theme.primaryTextColor
 
 class ChapterListAdapter(context: Context, val callback: Callback) :
     DiffRecyclerAdapter<TocListItem, ItemChapterListBinding>(context) {
@@ -211,7 +212,7 @@ class ChapterListAdapter(context: Context, val callback: Callback) :
                 if (isCurrentGroup) {
                     tvChapterName.setTextColor(context.accentColor)
                 } else {
-                    tvChapterName.setTextColor(context.getCompatColor(R.color.primaryText))
+                    tvChapterName.setTextColor(context.primaryTextColor)
                 }
                 if (isVolume) {
                     tvChapterItem.setBackgroundColor(context.getCompatColor(R.color.btn_bg_press))

@@ -324,4 +324,10 @@ object PreferKey {
     const val editAutoComplete = "editAutoComplete"
     const val showBoardLine = "showBoardLine"
     const val bottomBarSkin = "bottomBarSkin"
+
+    /** 配色方案 key，取值见 Palette.Scheme */
+    const val paletteScheme = "paletteScheme"
+
+    /** 悬浮底栏样式：glass=玻璃胶囊 / solid=实心胶囊 / minimal=只有图标 */
+    const val floatingBarStyle = "floatingBarStyle"
 }

@@ -27,7 +27,7 @@
         android:maxLines="2"
         android:ellipsize="end"
         android:text="@string/app_name"
-        android:textColor="@color/text_primary"
+        android:textColor="?attr/dsColorTextPrimary"
         android:textSize="15sp"
         android:textStyle="bold"
         android:paddingLeft="12dp"
@@ -58,7 +58,7 @@
         app:layout_constraintTop_toBottomOf="@+id/tv_pub_date"
         android:layout_height="8dp"
         android:layout_width="match_parent"
-        android:background="@color/bg_divider_line" />
+        android:background="?attr/dsColorSeparator" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

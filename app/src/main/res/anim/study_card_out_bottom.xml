@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<set xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- 词卡 · 底部收起（退出）：沿进入的那条路回去 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/ease_out_strong">
+
     <translate
-        android:duration="150"
+        android:duration="180"
         android:fromYDelta="0"
-        android:toYDelta="100%" />
+        android:toYDelta="32%" />
     <alpha
-        android:duration="150"
+        android:duration="180"
         android:fromAlpha="1"
         android:toAlpha="0" />
 </set>

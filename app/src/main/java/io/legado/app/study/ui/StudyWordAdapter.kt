@@ -37,6 +37,8 @@ class StudyWordAdapter(
     }
 
     override fun registerListener(holder: ItemViewHolder, binding: ItemStudyWordBinding) {
+        // 列表行不加动效：它是「几十次/天」的使用频率，动起来只会显得拖沓。
+        // 保留行的 ripple（布局里的 foreground）就够了。
         binding.root.onClick {
             getItemByLayoutPosition(holder.layoutPosition)?.let { callback.onItemClick(it) }
         }

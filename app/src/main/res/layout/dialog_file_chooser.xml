@@ -4,7 +4,7 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_page">
+    android:background="?attr/dsColorSurfacePage">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/tool_bar"
@@ -20,14 +20,14 @@
         android:layout_height="24dp"
         android:paddingLeft="10dp"
         android:paddingRight="10dp"
-        android:background="@color/surface_grouped"
+        android:background="?attr/dsColorSurfaceGrouped"
         android:elevation="5dp" />
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="@color/surface_grouped">
+        android:background="?attr/dsColorSurfaceGrouped">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_file"

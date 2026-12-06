@@ -5,7 +5,7 @@
     android:id="@+id/vw_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_page"
+    android:background="?attr/dsColorSurfacePage"
     android:orientation="vertical">
 
     <FrameLayout
@@ -66,7 +66,7 @@
         android:id="@+id/vw_top_divider"
         android:layout_width="match_parent"
         android:layout_height="0.5dp"
-        android:background="@color/divider"
+        android:background="?attr/dsColorSeparator"
         android:visibility="invisible"
         app:layout_constraintTop_toBottomOf="@id/ll_header" />
 
@@ -82,7 +82,7 @@
         android:id="@+id/vw_bottom_divider"
         android:layout_width="match_parent"
         android:layout_height="0.5dp"
-        android:background="@color/divider"
+        android:background="?attr/dsColorSeparator"
         android:visibility="invisible"
         app:layout_constraintBottom_toTopOf="@id/ll_footer" />
 

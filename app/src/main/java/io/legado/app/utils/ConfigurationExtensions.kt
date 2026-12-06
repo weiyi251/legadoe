@@ -12,3 +12,6 @@ val Configuration.isNightMode: Boolean
         val mode = uiMode and Configuration.UI_MODE_NIGHT_MASK
         return mode == Configuration.UI_MODE_NIGHT_YES
     }
+/** 资源侧当前是否暗色：与资源系统挑 values-night 用的是同一个判断 */
+val Resources.isNightMode: Boolean
+    get() = configuration.isNightMode

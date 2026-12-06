@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 分段控件外框：浅灰底 + 圆角，选中段由内部 View 覆盖 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/surface_fill" />
+    <solid android:color="?attr/dsColorSurfaceFill" />
     <corners android:radius="@dimen/radius_small" />
 </shape>

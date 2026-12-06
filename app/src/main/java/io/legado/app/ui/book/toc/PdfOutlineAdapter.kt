@@ -17,6 +17,7 @@ import io.legado.app.utils.getCompatColor
 import io.legado.app.utils.gone
 import io.legado.app.utils.longToastOnUi
 import io.legado.app.utils.visible
+import io.legado.app.lib.theme.primaryTextColor
 
 internal class PdfOutlineAdapter(
     context: Context,
@@ -36,7 +37,7 @@ internal class PdfOutlineAdapter(
         val node = item.node
         tvChapterItem.updatePaddingRelative(start = (12 + minOf(node.depth, 8) * 10).dpToPx())
         tvChapterName.text = title(node)
-        tvChapterName.setTextColor(context.getCompatColor(R.color.primaryText))
+        tvChapterName.setTextColor(context.primaryTextColor)
         tvChapterName.isSingleLine = false
         tvChapterName.maxLines = 2
         tvChapterName.ellipsize = TextUtils.TruncateAt.END

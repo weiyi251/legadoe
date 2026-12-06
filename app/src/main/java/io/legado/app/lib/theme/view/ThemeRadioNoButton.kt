@@ -13,6 +13,7 @@ import io.legado.app.lib.theme.getPrimaryTextColor
 import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.dpToPx
 import io.legado.app.utils.getCompatColor
+import io.legado.app.lib.theme.primaryTextColor
 
 class ThemeRadioNoButton(context: Context, attrs: AttributeSet) :
     AppCompatRadioButton(context, attrs) {
@@ -56,7 +57,7 @@ class ThemeRadioNoButton(context: Context, attrs: AttributeSet) :
             }
             else -> {
                 val accentColor = context.accentColor
-                val defaultTextColor = context.getCompatColor(R.color.primaryText)
+                val defaultTextColor = context.primaryTextColor
                 val checkedTextColor = if (ColorUtils.isColorLight(accentColor)) {
                     Color.BLACK
                 } else {

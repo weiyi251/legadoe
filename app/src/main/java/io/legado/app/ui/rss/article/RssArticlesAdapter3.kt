@@ -19,6 +19,7 @@ import android.graphics.drawable.Drawable
 import androidx.collection.LruCache
 import com.bumptech.glide.request.target.Target
 import io.legado.app.help.CacheManager
+import io.legado.app.lib.theme.primaryTextColor
 
 class RssArticlesAdapter3(context: Context, callBack: CallBack) :
     BaseRssArticlesAdapter<ItemRssArticle3Binding>(context, callBack) {
@@ -69,7 +70,7 @@ class RssArticlesAdapter3(context: Context, callBack: CallBack) :
                         if (item.read) {
                             binding.tvTitle.setTextColor(context.getCompatColor(R.color.tv_text_summary))
                         } else {
-                            binding.tvTitle.setTextColor(context.getCompatColor(R.color.primaryText))
+                            binding.tvTitle.setTextColor(context.primaryTextColor)
                         }
                     }
                     "title" -> {
@@ -84,7 +85,7 @@ class RssArticlesAdapter3(context: Context, callBack: CallBack) :
             if (item.read) {
                 tvTitle.setTextColor(context.getCompatColor(R.color.tv_text_summary))
             } else {
-                tvTitle.setTextColor(context.getCompatColor(R.color.primaryText))
+                tvTitle.setTextColor(context.primaryTextColor)
             }
             tvPubDate.text = item.pubDate
             val imageUrl = item.image

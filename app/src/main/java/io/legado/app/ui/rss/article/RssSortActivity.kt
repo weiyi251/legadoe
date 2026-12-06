@@ -39,6 +39,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.viewpager.widget.ViewPager
 import io.legado.app.utils.startActivity
+import io.legado.app.lib.theme.secondaryTextColor
 
 class RssSortActivity : VMBaseActivity<ActivityRssArtivlesBinding, RssSortViewModel>(),
     VariableDialog.Callback {
@@ -136,7 +137,7 @@ class RssSortActivity : VMBaseActivity<ActivityRssArtivlesBinding, RssSortViewMo
                 marginEnd = 6.dpToPx()
             }
             setOnClickListener {
-                setTextColor(context.getCompatColor(R.color.secondaryText)) //点击变色
+                setTextColor(context.secondaryTextColor) //点击变色
                 binding.viewPager.currentItem = position
                 updateTabSelection(position)
             }

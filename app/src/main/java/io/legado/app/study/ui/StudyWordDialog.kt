@@ -17,6 +17,7 @@ import io.legado.app.data.appDb
 import io.legado.app.databinding.DialogStudyWordBinding
 import io.legado.app.help.TTS
 import io.legado.app.help.config.AppConfig
+import io.legado.app.lib.theme.pressFeedback
 import io.legado.app.model.ReadBook
 import io.legado.app.ui.book.read.ReadBookActivity
 import io.legado.app.study.data.StudyWord
@@ -160,6 +161,12 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
         // 词卡样式只定尺寸与字色，底色在这里给：主按钮实心、次按钮浅填充
         binding.btnPrimary.setBackgroundResource(R.drawable.bg_study_button_primary)
         binding.btnSecondary.setBackgroundResource(R.drawable.bg_study_button_secondary)
+        // 按下时整张按钮缩到 0.97：这是「听到了」的即时回应，
+        // 120ms 起步、200ms 回弹。词卡是偶发动作，值得给这一下。
+        binding.btnPrimary.pressFeedback()
+        binding.btnSecondary.pressFeedback()
+        binding.tvSpeak.pressFeedback(0.94f)
+        binding.tvClose.pressFeedback(0.94f)
         if (reviewing) {
             // 复习模式只有两个动作：记住了 / 还没记住
             binding.btnPrimary.setOnClickListener { reviewKnown() }

@@ -16,7 +16,6 @@ import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookGroup
 import io.legado.app.databinding.FragmentBookshelf1Binding
 import io.legado.app.help.config.AppConfig
-import io.legado.app.lib.theme.accentColor
 import io.legado.app.lib.theme.primaryColor
 import io.legado.app.ui.book.group.GroupEditDialog
 import io.legado.app.ui.book.search.SearchActivity
@@ -49,6 +48,17 @@ class BookshelfFragment1() : BaseBookshelfFragment(R.layout.fragment_bookshelf1)
     }
     private val bookGroups = mutableListOf<BookGroup>()
     private val fragmentMap = hashMapOf<Long, BooksFragment>()
+
+    /**
+     * 书架（Style1）自己不是滚动容器，真正的列表在子 Fragment 里，
+     * 所以这里只做转发 —— 主界面把 inset 交给它，它交给当前这一组。
+     */
+    private var currentBarInset = 0
+
+    override fun onApplyFloatingBarInset(inset: Int) {
+        currentBarInset = inset
+        fragmentMap.values.forEach { it.applyFloatingBarInset(inset) }
+    }
     override val groupId: Long get() = selectedGroup?.groupId ?: 0
 
     override val books: List<Book>
@@ -63,6 +73,7 @@ class BookshelfFragment1() : BaseBookshelfFragment(R.layout.fragment_bookshelf1)
         bindShelfHeader(binding.shelfHeader)
         initView()
         initBookGroupData()
+        flushFloatingBarInset()
     }
 
     private val selectedGroup: BookGroup?
@@ -70,9 +81,8 @@ class BookshelfFragment1() : BaseBookshelfFragment(R.layout.fragment_bookshelf1)
 
     private fun initView() {
         binding.viewPagerBookshelf.setEdgeEffectColor(primaryColor)
-        tabLayout.isTabIndicatorFullWidth = false
+        // 选中态交给 SlidingPillTabLayout 自绘的胶囊，这里不再画下划线
         tabLayout.tabMode = TabLayout.MODE_SCROLLABLE
-        tabLayout.setSelectedTabIndicatorColor(requireContext().accentColor)
         tabLayout.setupWithViewPager(binding.viewPagerBookshelf)
         binding.viewPagerBookshelf.offscreenPageLimit = 1
         binding.viewPagerBookshelf.adapter = adapter
@@ -184,6 +194,9 @@ class BookshelfFragment1() : BaseBookshelfFragment(R.layout.fragment_bookshelf1)
                 fragment = super.instantiateItem(container, position) as BooksFragment
             }
             fragmentMap[group.groupId] = fragment
+            // 新建的页面要立刻拿到当前底栏高度，否则它第一次滚到底
+            // 会停在胶囊后面（inset 还没送到）
+            fragment.applyFloatingBarInset(currentBarInset)
             return fragment
         }
 

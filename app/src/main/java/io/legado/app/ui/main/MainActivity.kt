@@ -10,6 +10,7 @@ import android.view.MenuItem
 import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.activity.viewModels
+import androidx.core.view.ViewCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.get
 import androidx.core.view.postDelayed
@@ -18,6 +19,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.core.view.animation.PathInterpolatorCompat
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import io.legado.app.BuildConfig
@@ -258,24 +260,78 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
         bottomNavigationView.setOnNavigationItemSelectedListener(this@MainActivity)
         bottomNavigationView.setOnNavigationItemReselectedListener(this@MainActivity)
         if (AppConfig.isEInkMode) {
-            bottomNavigationView.setBackgroundResource(R.drawable.bg_eink_border_top)
+            // 墨水屏不要阴影：elevation 在刷新型屏幕上会变成一块灰边。
+            // 背景仍用悬浮胶囊（bg_floating_bar），只去掉浮起的感觉。
+            bottomNavigationView.elevation = 0f
         }
+        // 悬浮底栏。
+        //
+        // 之前给 ViewPager 加 bottomPadding，等于把页面「缩矮」了 ——
+        // 内容滚到底就停在胶囊上方，胶囊下面露出一条空白的页面底色，
+        // 看起来像是胶囊贴在一条挡板上，而不是浮在内容上。
+        //
+        // 现在页面拿满整屏，胶囊高度通过 contentPaddingBottom 交给**每个页面的
+        // 滚动容器**（见 MainFragmentInterface.applyFloatingBarInset）：
+        // 容器自己的 padding 只影响「能滚到哪」，不影响容器边界，
+        // 于是内容真的可以从胶囊底下穿过去。
         bottomNavigationView.setOnApplyWindowInsetsListenerCompat { view, windowInsets ->
-            val height = windowInsets.navigationBarHeight
-            view.bottomPadding = height
+            val navBar = windowInsets.navigationBarHeight
+            val ime = windowInsets.imeHeight
+            val marginParams = view.layoutParams as ViewGroup.MarginLayoutParams
+            val baseMargin = resources.getDimensionPixelSize(R.dimen.floating_bar_margin_bottom)
             view.doOnLayout {
-                val location = IntArray(2)
-                view.getLocationInWindow(location)
-                val keyboardTop = window.decorView.height - windowInsets.imeHeight
-                // The pager already ends above the bottom navigation, even when IME covers it.
-                viewPagerMain.bottomPadding = (location[1] - keyboardTop).coerceAtLeast(0)
-                if (windowInsets.imeHeight > 0) viewPagerMain.doOnLayout {
+                marginParams.bottomMargin = baseMargin + navBar
+                view.layoutParams = marginParams
+            }
+            val barSpace = resources.getDimensionPixelSize(R.dimen.floating_bar_height) +
+                    baseMargin + navBar + resources.getDimensionPixelSize(R.dimen.space_8)
+            viewPagerMain.doOnLayout {
+                if (ime > 0) {
                     currentFocus?.takeIf { it.onCheckIsTextEditor() }?.let { input ->
                         input.requestRectangleOnScreen(Rect(0, 0, input.width, input.height), true)
                     }
                 }
+                applyBarInsetToFragments(if (ime > 0) ime else barSpace)
             }
-            windowInsets.inset(0, 0, 0, height)
+            windowInsets
+        }
+        // 键盘弹出时胶囊整体下沉隐去，否则它会压在输入框上
+        ViewCompat.setOnApplyWindowInsetsListener(rootMain) { _, insets ->
+            val ime = insets.imeHeight
+            val hidden = ime > 0
+            bottomNavigationView.animate()
+                .alpha(if (hidden) 0f else 1f)
+                .translationY(if (hidden) bottomNavigationView.height.toFloat() else 0f)
+                // 收起 140ms 用强 ease-out（快速让位），弹回 200ms 用抽屉曲线（带一点惯性）
+                .setDuration(if (hidden) 140 else 200)
+                .setInterpolator(
+                    if (hidden) PathInterpolatorCompat.create(0.23f, 1f, 0.32f, 1f)
+                    else PathInterpolatorCompat.create(0.32f, 0.72f, 0f, 1f)
+                )
+                .start()
+            insets
+        }
+        // 首个页面建好后把 inset 交过去
+        viewPagerMain.post { upFloatingInset() }
+    }
+
+    /** 底栏占用的底部空间（含导航栏高度）；键盘弹出时为键盘高度 */
+    private var floatingInset = 0
+
+    private fun applyBarInsetToFragments(inset: Int) {
+        if (floatingInset == inset) return
+        floatingInset = inset
+        upFloatingInset()
+    }
+
+    /**
+     * 把底栏高度交给每个页面的滚动容器。
+     * 容器用 padding 而不是 margin：padding 只改变「内容能滚到哪」，
+     * 不改变容器自身的边界，内容才能从胶囊底下穿过去。
+     */
+    private fun upFloatingInset() {
+        fragmentMap.values.forEach { fragment ->
+            (fragment as? MainFragmentInterface)?.applyFloatingBarInset(floatingInset)
         }
     }
 
@@ -634,6 +690,12 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
         override fun onPageSelected(position: Int) {
             pagePosition = position
             binding.bottomNavigationView.menu[realPositions[position]].isChecked = true
+            // 勾选状态变了，但滑块要等菜单项真正重绘后才量得到新位置。
+            // 直接量会拿到旧布局，滑块先跳到半路再纠回来；post 到下一帧最稳。
+            // 弹簧会被连续调用打断，所以快速连点也不会出现「排队滑行」。
+            binding.bottomNavigationView.post {
+                binding.bottomNavigationView.syncSlider()
+            }
         }
 
     }
@@ -682,6 +744,9 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
                 fragment = super.instantiateItem(container, position) as Fragment
             }
             fragmentMap[getId(position)] = fragment
+            // 新页面建好后立刻吃一次当前底栏高度：insets 回调可能在这之前就跑完了，
+            // 那时它还不存在，不补这一次它就要等到下次 insets 变化才让出空间
+            (fragment as? MainFragmentInterface)?.applyFloatingBarInset(floatingInset)
             return fragment
         }
 

@@ -8,6 +8,6 @@
     android:layout_marginRight="6dp"
     android:scaleType="centerCrop"
     android:src="@drawable/image_cover_default"
-    app:civ_border_color="@color/text_primary"
+    app:civ_border_color="?attr/dsColorTextPrimary"
     app:civ_border_width="1dp"
     app:text="@string/text" />

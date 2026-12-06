@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:padding="6dp"
             android:singleLine="true"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toLeftOf="@+id/tv_remove"
             app:layout_constraintTop_toTopOf="parent"
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:padding="6dp"
             android:singleLine="true"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/dsColorTextSecondary"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toLeftOf="@+id/tv_remove"
             app:layout_constraintTop_toBottomOf="@id/tv_book_name"
@@ -52,7 +52,7 @@
             android:background="?attr/selectableItemBackground"
             android:padding="6dp"
             android:text="@string/clear"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -71,7 +71,7 @@
         android:padding="24dp"
         android:gravity="center"
         android:text="@string/read_record_empty"
-        android:textColor="@color/text_secondary"
+        android:textColor="?attr/dsColorTextSecondary"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView

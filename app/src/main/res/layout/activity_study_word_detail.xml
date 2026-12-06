@@ -8,7 +8,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_page">
+    android:background="?attr/dsColorSurfacePage">
 
     <io.legado.app.ui.widget.TitleBar
         android:id="@+id/title_bar"
@@ -211,7 +211,7 @@
         android:id="@+id/ll_actions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface_grouped"
+        android:background="?attr/dsColorSurfaceGrouped"
         android:elevation="8dp"
         android:orientation="horizontal"
         android:paddingStart="@dimen/margin_screen"

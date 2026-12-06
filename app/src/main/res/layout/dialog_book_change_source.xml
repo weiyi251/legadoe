@@ -4,13 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_page">
+    android:background="?attr/dsColorSurfacePage">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/tool_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface_grouped"
+        android:background="?attr/dsColorSurfaceGrouped"
         android:elevation="5dp"
         android:theme="?attr/actionBarStyle"
         app:contentInsetStartWithNavigation="0dp"
@@ -39,7 +39,7 @@
         android:id="@+id/ll_bottom_bar"
         android:layout_width="match_parent"
         android:layout_height="36dp"
-        android:background="@color/surface_page"
+        android:background="?attr/dsColorSurfacePage"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="10dp"
@@ -57,7 +57,7 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:singleLine="true"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             android:textSize="12sp" />
 
         <androidx.appcompat.widget.AppCompatImageView
@@ -68,7 +68,7 @@
             android:contentDescription="@string/go_to_top"
             android:src="@drawable/ic_arrow_drop_up"
             android:tooltipText="@string/go_to_top"
-            app:tint="@color/text_primary"
+            app:tint="?attr/dsColorTextPrimary"
             tools:ignore="UnusedAttribute" />
 
         <androidx.appcompat.widget.AppCompatImageView
@@ -79,7 +79,7 @@
             android:contentDescription="@string/go_to_bottom"
             android:src="@drawable/ic_arrow_drop_down"
             android:tooltipText="@string/go_to_bottom"
-            app:tint="@color/text_primary"
+            app:tint="?attr/dsColorTextPrimary"
             tools:ignore="UnusedAttribute" />
     </LinearLayout>
 

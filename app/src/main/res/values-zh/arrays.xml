@@ -115,4 +115,18 @@
         <item>自定义</item>
     </string-array>
 
+    <string-array name="palette_scheme">
+        <item>石墨</item>
+        <item>海蓝</item>
+        <item>苔绿</item>
+        <item>藕荷</item>
+    </string-array>
+
+    <string-array name="palette_scheme_v">
+        <item>graphite</item>
+        <item>sea</item>
+        <item>moss</item>
+        <item>clay</item>
+    </string-array>
+
 </resources>

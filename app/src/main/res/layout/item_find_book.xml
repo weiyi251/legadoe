@@ -31,7 +31,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             tools:text="起点中文" />
 
         <io.legado.app.ui.widget.anima.RotateLoading
@@ -49,7 +49,7 @@
             android:layout_height="16dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_arrow_right"
-            app:tint="@color/text_tertiary" />
+            app:tint="?attr/dsColorTextTertiary" />
 
     </LinearLayout>
 

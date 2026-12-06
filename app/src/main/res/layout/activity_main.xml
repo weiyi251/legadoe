@@ -1,34 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   主界面外壳。
-  HIG tab-bars：「Include tab labels to help with navigation」—— 原来是无标签模式，
-  四个图标没有任何文字提示，新用户只能靠猜。现在带标签，并使用系统红作为选中色。
-  底栏背景用页面底色而不是卡片色，与内容同域。
+  ============================================================
+  HIG tab-bars + Liquid Glass：
+  底栏属于「功能层」—— 它浮在内容上方，内容从它下面穿过，而不是把页面切成两段。
+  所以这里用 CoordinatorLayout + 悬浮胶囊，ViewPager 铺满整屏、底部留出
+  胶囊高度 + 导航栏的 padding（clipToPadding=false，内容可以滚到胶囊下面）。
+
+  选中态是一块自己画的滑块（见 ThemeBottomNavigationVIew）：
+  位置由弹簧驱动，点哪一项它就流到哪一项，中途可被打断。
+  ============================================================
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_page"
-    android:orientation="vertical">
+    android:background="?attr/dsColorSurfacePage">
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/view_pager_main"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="match_parent"
         tools:ignore="SpeakableTextPresentCheck" />
 
+    <!-- 内容滚到底栏附近时渐隐：HIG 的 scroll edge effect。
+         没有这一层，半透明胶囊下面会透出一半文字，看着像脏而不像玻璃。 -->
+    <io.legado.app.lib.theme.view.FloatingBarScrim
+        android:id="@+id/floating_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/floating_bar_scrim_height"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="@dimen/floating_bar_scrim_bottom"
+        android:importantForAccessibility="no" />
+
+    <!--
+      悬浮底栏。
+      layout_gravity=bottom + 左右外边距，高度 52dp（20dp 图标 + 10sp 标签）；
+      elevation 让它浮起来，背景是半透明胶囊 + 发丝描边。
+      导航栏区域由 MainActivity 在 insets 回调里补 margin，胶囊不会被手势条压住。
+    -->
     <io.legado.app.lib.theme.view.ThemeBottomNavigationVIew
         android:id="@+id/bottom_navigation_view"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/surface_page"
-        android:minHeight="@dimen/touch_min"
-        app:itemActiveIndicatorStyle="@color/transparent"
-        app:itemIconSize="24dp"
+        android:layout_height="@dimen/floating_bar_height"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="@dimen/floating_bar_margin_h"
+        android:layout_marginEnd="@dimen/floating_bar_margin_h"
+        android:layout_marginBottom="@dimen/floating_bar_margin_bottom"
+        android:background="@drawable/bg_floating_bar"
+        android:elevation="@dimen/floating_bar_elevation"
+        android:outlineProvider="background"
+        app:itemIconSize="20dp"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/main_bnv" />
 
-</LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

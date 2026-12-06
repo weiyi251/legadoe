@@ -14,7 +14,7 @@
         android:paddingTop="12dp"
         android:paddingEnd="16dp"
         android:paddingBottom="4dp"
-        android:textColor="@color/text_secondary"
+        android:textColor="?attr/dsColorTextSecondary"
         android:textSize="12sp"
         android:textStyle="bold"
         android:visibility="gone"
@@ -45,7 +45,7 @@
             android:contentDescription="@string/drag_to_reorder"
             android:padding="8dp"
             android:src="@drawable/ic_menu"
-            app:tint="@color/text_secondary" />
+            app:tint="?attr/dsColorTextSecondary" />
 
     </LinearLayout>
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 强 ease-in-out：用于「在屏幕上移动」的元素（比如分段控件的滑块）。 -->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.77"
+    android:controlY1="0"
+    android:controlX2="0.175"
+    android:controlY2="1" />

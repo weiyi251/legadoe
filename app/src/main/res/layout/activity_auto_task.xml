@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="@string/auto_task_no_tasks"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/dsColorTextSecondary"
             android:textSize="16sp"
             android:visibility="gone"
             tools:visibility="visible" />

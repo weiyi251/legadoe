@@ -95,6 +95,7 @@ import androidx.core.net.toUri
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.lib.theme.ThemeStore
 import io.legado.app.utils.hexString
+import io.legado.app.lib.theme.accentColor
 
 internal fun parseJsRequestHeaders(headers: Any?): Map<String, String> {
     val rawHeaders = when (headers) {

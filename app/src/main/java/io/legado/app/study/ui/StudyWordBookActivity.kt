@@ -6,6 +6,7 @@ import android.view.MenuItem
 import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.doOnLayout
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
 import io.legado.app.R
@@ -13,6 +14,8 @@ import io.legado.app.base.VMBaseActivity
 import io.legado.app.data.appDb
 import io.legado.app.databinding.ActivityStudyWordBookBinding
 import io.legado.app.lib.dialogs.selector
+import io.legado.app.lib.theme.Motion
+import io.legado.app.lib.theme.animationsEnabled
 import io.legado.app.study.data.StudyWord
 import io.legado.app.study.help.StudyEngine
 import io.legado.app.study.help.StudyScheduler
@@ -61,6 +64,8 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
         binding.btnClearSearch.setOnClickListener {
             binding.etSearch.setText("")
         }
+        // 滑块的位置要在布局完成后才知道：段宽 = (控件宽 - 2*内边距) / 2
+        binding.segmented.doOnLayout { placeSegmentThumb() }
         syncSegments()
         lifecycleScope.launch {
             appDb.studyWordDao.flowAll().collect { list ->
@@ -73,18 +78,46 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
     private fun selectTab(index: Int) {
         if (index == tabIndex) return
         tabIndex = index
-        render()
+        render(animateTabs = true)
     }
 
-    /** 分段控件只有两个段：选中段盖一层白底，文字用主色，另一段用次级色 */
-    private fun syncSegments() {
+    /**
+     * 摆放滑块。
+     * 用 translationX 而不是改 layoutParams：位移是纯 transform，不触发布局，
+     * 中断时也不会有一次重新测量。宽度靠 width 改一次（只在首次布局时做）。
+     */
+    private fun placeSegmentThumb(animate: Boolean = false) {
+        val container = binding.segmented
+        val inner = container.width - container.paddingLeft - container.paddingRight
+        if (inner <= 0) return
+        val thumb = binding.segmentThumb
+        val targetWidth = inner / 2
+        if (thumb.width != targetWidth) {
+            thumb.layoutParams = thumb.layoutParams.also { it.width = targetWidth }
+        }
+        val targetX = if (tabIndex == 0) 0f else targetWidth.toFloat()
+        if (!animate || !animationsEnabled()) {
+            thumb.translationX = targetX
+            return
+        }
+        thumb.animate()
+            .translationX(targetX)
+            // 180ms + 强 ease-in-out：滑块在「移动」而不是「出现」，
+            // 所以用 in-out，让起步和停下都有缓冲，像被手指带过去
+            .setDuration(180L)
+            .setInterpolator(Motion.EaseInOut)
+            .start()
+    }
+
+    /**
+     * 分段控件：一块滑块在两端之间移动，两个文字只改变颜色。
+     *
+     * 之前是「哪个选中就在哪个后面挂白底」，切换时白底会瞬移 ——
+     * 用户看到的是两块东西互相闪，而不是一个东西走了过去。
+     * 现在滑块是独立的一层，位移用 transform 完成，不触发布局。
+     */
+    private fun syncSegments(animate: Boolean = false) {
         val learningSelected = tabIndex == 0
-        binding.segmentLearning.setBackgroundResource(
-            if (learningSelected) R.drawable.bg_study_segment_thumb else 0
-        )
-        binding.segmentMastered.setBackgroundResource(
-            if (learningSelected) 0 else R.drawable.bg_study_segment_thumb
-        )
         binding.segmentLearning.setTextColor(
             getColor(if (learningSelected) R.color.text_primary else R.color.text_secondary)
         )
@@ -102,12 +135,13 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
         )
     }
 
-    private fun render() {
+    private fun render(animateTabs: Boolean = false) {
         val now = System.currentTimeMillis()
         val dueCount = allWords.count {
             it.state != StudyWord.STATE_MASTERED && it.nextReviewTime in 1..now
         }
         syncSegments()
+        placeSegmentThumb(animateTabs)
         val source = allWords.filter {
             if (tabIndex == 0) it.state != StudyWord.STATE_MASTERED
             else it.state == StudyWord.STATE_MASTERED

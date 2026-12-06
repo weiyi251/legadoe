@@ -40,7 +40,7 @@
         android:id="@+id/help"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface_page"
+        android:background="?attr/dsColorSurfacePage"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@+id/title_bar"
         tools:visibility="visible">
@@ -55,7 +55,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="调试搜索>>输入关键字，如："
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/dsColorTextSecondary"
                 tools:ignore="HardcodedText" />
 
             <LinearLayout
@@ -77,7 +77,7 @@
                     android:paddingRight="12dp"
                     android:paddingBottom="4dp"
                     android:text="我的"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/dsColorTextPrimary"
                     android:textSize="14sp"
                     tools:ignore="HardcodedText,UnusedAttribute" />
 
@@ -95,7 +95,7 @@
                     android:paddingRight="12dp"
                     android:paddingBottom="4dp"
                     android:text="系统"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/dsColorTextPrimary"
                     android:textSize="14sp"
                     tools:ignore="HardcodedText,UnusedAttribute" />
             </LinearLayout>
@@ -105,7 +105,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="调试分类>>输入分类URL，如："
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/dsColorTextSecondary"
                 tools:ignore="HardcodedText" />
 
             <TextView
@@ -122,7 +122,7 @@
                 android:paddingRight="12dp"
                 android:paddingBottom="4dp"
                 android:text="系统::http://xxx"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="14sp"
                 tools:ignore="HardcodedText,UnusedAttribute" />
 
@@ -130,7 +130,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="调试内容页>>输入内容页URL，如："
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/dsColorTextSecondary"
                 tools:ignore="HardcodedText" />
 
             <TextView
@@ -147,7 +147,7 @@
                 android:paddingRight="12dp"
                 android:paddingBottom="4dp"
                 android:text="https://m.qidian.com/book/1015609210"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="14sp"
                 tools:ignore="HardcodedText,UnusedAttribute" />
 

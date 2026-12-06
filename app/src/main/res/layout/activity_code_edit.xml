@@ -33,7 +33,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@color/surface_grouped"
+        android:background="?attr/dsColorSurfaceGrouped"
         android:orientation="vertical"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
@@ -86,7 +86,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/find"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -126,7 +126,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/replace"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -165,7 +165,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/btn_previous"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="14sp" />
 
             <Button
@@ -175,7 +175,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/btn_next"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="14sp" />
 
             <Button
@@ -185,7 +185,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/replace"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="14sp" />
 
             <Button

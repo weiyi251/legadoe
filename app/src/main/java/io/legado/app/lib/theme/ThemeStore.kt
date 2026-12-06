@@ -1,6 +1,7 @@
 package io.legado.app.lib.theme
 
 import android.content.Context
+import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
 import io.legado.app.R
 import io.legado.app.utils.getCompatColor
@@ -11,52 +12,59 @@ import splitties.init.appCtx
  *
  * 这里以前是一套可持久化的主题存储：主色、强调色、背景色、底栏色全都存在
  * SharedPreferences 里，用户在设置页改一个色就会把某一页变成「黑字黑底」。
- * 现在只保留两套固定的语义色板 —— 浅色在 values/，暗色在 values-night/，
- * 系统按 night 资源自动切换，代码里不再有任何可写的颜色状态。
+ * 现在颜色只有一份来源：主题属性 dsColorXxx。
  *
- * 布局引用 @color/xxx 令牌；这里是 Kotlin 侧的同一份取值，
- * 供自绘控件（立体书架、自动翻页光标等）使用。
+ *   values/ + values-night/ 决定浅色还是暗色（系统按 uiMode 自动挑）；
+ *   Palette 的 ThemeOverlay 决定采用哪一套配色方案。
+ *
+ * 代码里没有任何可写的颜色状态，所以「代码取色」和「资源取色」不可能再打架。
  */
 @Suppress("unused")
 object ThemeStore {
 
     fun init(context: Context) = Unit
 
+    /**
+     * 读主题属性。属性没定义时退回语义色令牌 —— 正常情况走不到，
+     * 但 Dialog / Popup 这类窗口如果用了裸 Context 就会缺属性，不能直接崩。
+     */
+    @ColorInt
+    private fun color(context: Context, @AttrRes attr: Int, @ColorInt fallback: Int): Int =
+        ThemeUtils.resolveColor(context, attr, fallback)
+
     @ColorInt
     fun primaryColor(context: Context = appCtx): Int =
-        context.getCompatColor(R.color.primary)
+        color(context, R.attr.dsColorSurfacePage, context.getCompatColor(R.color.surface_page))
 
     @ColorInt
     fun primaryColorDark(context: Context = appCtx): Int =
-        context.getCompatColor(R.color.primaryDark)
+        color(context, R.attr.dsColorSurfaceGrouped, context.getCompatColor(R.color.surface_grouped))
 
     @ColorInt
     fun accentColor(context: Context = appCtx): Int =
-        context.getCompatColor(R.color.accent_system)
+        color(context, R.attr.dsColorAccent, context.getCompatColor(R.color.accent_system))
 
     @ColorInt
     fun backgroundColor(context: Context = appCtx): Int =
-        context.getCompatColor(R.color.surface_page)
+        color(context, R.attr.dsColorSurfacePage, context.getCompatColor(R.color.surface_page))
 
     @ColorInt
     fun bottomBackground(context: Context = appCtx): Int =
-        context.getCompatColor(R.color.surface_grouped)
+        color(context, R.attr.dsColorSurfaceGrouped, context.getCompatColor(R.color.surface_grouped))
 
     @ColorInt
-    fun statusBarColor(context: Context, transparent: Boolean): Int =
-        context.getCompatColor(R.color.surface_page)
+    fun statusBarColor(context: Context, transparent: Boolean): Int = backgroundColor(context)
 
     @ColorInt
-    fun navigationBarColor(context: Context): Int =
-        context.getCompatColor(R.color.surface_grouped)
+    fun navigationBarColor(context: Context): Int = backgroundColor(context)
 
     @ColorInt
     fun textColorPrimary(context: Context = appCtx): Int =
-        context.getCompatColor(R.color.text_primary)
+        color(context, R.attr.dsColorTextPrimary, context.getCompatColor(R.color.text_primary))
 
     @ColorInt
     fun textColorSecondary(context: Context = appCtx): Int =
-        context.getCompatColor(R.color.text_secondary)
+        color(context, R.attr.dsColorTextSecondary, context.getCompatColor(R.color.text_secondary))
 
     @ColorInt
     fun textColorPrimaryInverse(context: Context = appCtx): Int =

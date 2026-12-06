@@ -54,4 +54,33 @@
     <dimen name="study_word_title_size">20sp</dimen>
     <dimen name="study_definition_size">15sp</dimen>
     <dimen name="study_card_button_height">40dp</dimen>
+
+    <!-- 悬浮底栏：胶囊高度、外边距、触控底限 -->
+    <!-- 悬浮底栏：20dp 图标 + 2dp 间隔 + 10sp 标签 + 上下 5dp 内边距 = 52dp。
+         之前 66dp 是按内置指示器（32dp 胶囊）算的，现在滑块自己绘制，
+         不再需要为它预留高度，整条压下来 14dp。
+         radius 永远是 height 的一半，胶囊两端才是半圆。 -->
+    <dimen name="floating_bar_height">52dp</dimen>
+    <dimen name="floating_bar_radius">26dp</dimen>
+    <dimen name="floating_bar_margin_h">20dp</dimen>
+    <dimen name="floating_bar_margin_bottom">10dp</dimen>
+    <dimen name="floating_bar_elevation">8dp</dimen>
+
+    <!-- 渐隐层：从胶囊底边往上铺，高度比胶囊高一截，内容在接近时就开始淡出 -->
+    <dimen name="floating_bar_scrim_height">96dp</dimen>
+    <dimen name="floating_bar_scrim_bottom">10dp</dimen>
+
+    <!-- 滑块：包住「图标 + 标签」的实际内容，不是整项。
+         横向左右各缩 6dp，让相邻两项的滑块之间留出缝；
+         纵向取「内容包围盒 + 呼吸空间」与「整项高度 - 上下 3dp」的并集，
+         这样无论内容量出来偏紧还是偏松，滑块都一定把图标和文字包住。 -->
+    <dimen name="floating_bar_slider_inset_h">6dp</dimen>
+    <dimen name="floating_bar_slider_pad_v">6dp</dimen>
+    <dimen name="floating_bar_slider_margin_v">3dp</dimen>
+
+    <!-- 顶部分类标签的选中胶囊：贴着文字量，不是铺满整个 Tab。
+         铺满时短标签（「已读」「全部」）会变成一个圆球，看不出是胶囊。
+         文字左右各加 14dp、上下各加 7dp，圆角取半高，短标签也是橄榄形。 -->
+    <dimen name="tab_pill_pad_h">14dp</dimen>
+    <dimen name="tab_pill_pad_v">7dp</dimen>
 </resources>

@@ -59,6 +59,25 @@ class MyFragment() : BaseFragment(R.layout.fragment_my_config), MainFragmentInte
 
     private val binding by viewBinding(FragmentMyConfigBinding::bind)
 
+    /**
+     * 设置页是一整条分组列表，底栏浮在它上面。
+     * 列表的 paddingBottom 决定「能滚到哪」，容器边界不变，
+     * 所以最后一行也能滚到胶囊上面来。
+     */
+    override fun onApplyFloatingBarInset(inset: Int) {
+        // 子 Fragment 还没 add / 视图已销毁时拿不到列表，直接跳过
+        if (view == null) return
+        val list = (childFragmentManager.findFragmentByTag("prefFragment")
+            as? MyPreferenceFragment)?.listView ?: return
+        if (barInsetBasePadding < 0) barInsetBasePadding = list.paddingBottom
+        val target = barInsetBasePadding + inset
+        if (list.paddingBottom != target) {
+            list.setPadding(list.paddingLeft, list.paddingTop, list.paddingRight, target)
+        }
+    }
+
+    private var barInsetBasePadding = -1
+
     override fun onFragmentCreated(view: View, savedInstanceState: Bundle?) {
         setSupportToolbar(binding.titleBar.toolbar)
         val fragmentTag = "prefFragment"
@@ -66,6 +85,8 @@ class MyFragment() : BaseFragment(R.layout.fragment_my_config), MainFragmentInte
         if (preferenceFragment == null) preferenceFragment = MyPreferenceFragment()
         childFragmentManager.beginTransaction()
             .replace(R.id.pre_fragment, preferenceFragment, fragmentTag).commit()
+        // 子 Fragment 是异步 add 的，等它真正挂上再落 inset
+        binding.preFragment.post { flushFloatingBarInset() }
     }
 
     override fun onCompatCreateOptionsMenu(menu: Menu) {

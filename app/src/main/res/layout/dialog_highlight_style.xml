@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/surface_page"
+    android:background="?attr/dsColorSurfacePage"
     android:fillViewport="true">
 
     <LinearLayout
@@ -18,7 +18,7 @@
             android:paddingHorizontal="16dp"
             android:paddingBottom="6dp"
             android:text="@string/highlight_presets"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/dsColorTextSecondary"
             android:textSize="13sp" />
 
         <com.google.android.flexbox.FlexboxLayout
@@ -32,7 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="8dp"
-            android:background="@color/divider" />
+            android:background="?attr/dsColorSeparator" />
 
         <LinearLayout
             android:id="@+id/ll_channels"
@@ -44,7 +44,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="8dp"
-            android:background="@color/divider" />
+            android:background="?attr/dsColorSeparator" />
 
         <LinearLayout
             android:id="@+id/ll_highlight_font"
@@ -63,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/text_font"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/dsColorTextPrimary"
                 android:textSize="15sp" />
 
             <TextView
@@ -74,7 +74,7 @@
                 android:maxWidth="180dp"
                 android:singleLine="true"
                 android:text="@string/default_font"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/dsColorTextSecondary"
                 android:textSize="14sp" />
 
         </LinearLayout>
@@ -89,7 +89,7 @@
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
             android:focusable="true"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             android:textSize="15sp" />
 
         <TextView
@@ -102,7 +102,7 @@
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
             android:focusable="true"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             android:textSize="15sp" />
 
         <io.legado.app.lib.theme.view.ThemeCheckBox
@@ -122,7 +122,7 @@
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
             android:focusable="true"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             android:textSize="15sp" />
 
     </LinearLayout>

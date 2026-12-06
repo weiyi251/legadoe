@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<set xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- 词卡 · 底部弹出（进入）：与顶部版对称，只是方向相反 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/ease_out_strong">
+
     <translate
-        android:duration="180"
-        android:fromYDelta="100%"
+        android:duration="220"
+        android:fromYDelta="32%"
         android:toYDelta="0" />
     <alpha
-        android:duration="180"
+        android:duration="220"
         android:fromAlpha="0"
         android:toAlpha="1" />
 </set>

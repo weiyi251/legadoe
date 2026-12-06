@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.tabs.TabLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  顶部分类标签。
+  选中态是自绘的滑动胶囊（SlidingPillTabLayout），与底部导航栏同一套手感：
+  点哪个标签，胶囊就从当前位置流过去，中途改主意会顺着速度拐弯。
+  自带的下划线 indicator 已经关掉 —— 胶囊就是选中态，再来一条线等于两套语言。
+-->
+<io.legado.app.lib.theme.view.SlidingPillTabLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/tab_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/transparent"
+    android:theme="?attr/actionBarStyle"
     app:tabBackground="@android:color/transparent"
-    app:tabRippleColor="@android:color/transparent"
-    android:theme="?attr/actionBarStyle" />
+    app:tabRippleColor="@android:color/transparent" />

@@ -68,6 +68,28 @@ class BookshelfFragment2() : BaseBookshelfFragment(R.layout.fragment_bookshelf2)
     }
 
     private val binding by viewBinding(FragmentBookshelf2Binding::bind)
+
+    /**
+     * 底栏浮在内容上，列表底部要能滚到它上方。
+     * 用 padding 而不是 margin：容器边界不变，内容才能从胶囊底下穿过去。
+     * 记录初始值再叠加，避免重复收到 insets 时 padding 越加越多。
+     */
+    private var barInsetBasePadding = -1
+
+    override fun onApplyFloatingBarInset(inset: Int) {
+        // 只为「视图还在」的页面落 inset；已销毁的页面由 store 记着，等下次取出
+        if (view == null) return
+        val rv = binding.rvBookshelf
+        if (barInsetBasePadding < 0) barInsetBasePadding = rv.paddingBottom
+        val target = barInsetBasePadding + inset
+        if (rv.paddingBottom != target) rv.setPadding(
+            rv.paddingLeft, rv.paddingTop, rv.paddingRight, target
+        )
+        // 立体书架是自绘的：它把整排书竖直居中，底栏压掉的那块要算进去，
+        // 否则书排会被胶囊遮住下半截
+        binding.shelfArchive.setBottomInset(inset)
+    }
+
     private val bookshelfLayout by lazy { AppConfig.bookshelfLayout }
     private val booksAdapter: BaseBooksAdapter<*> by lazy {
         if (bookshelfLayout >= 2) {
@@ -95,6 +117,7 @@ class BookshelfFragment2() : BaseBookshelfFragment(R.layout.fragment_bookshelf2)
         initRecyclerView()
         initBookGroupData()
         initBooksData()
+        flushFloatingBarInset()
     }
 
     private fun initRecyclerView() {

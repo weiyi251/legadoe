@@ -21,23 +21,39 @@
     <!-- Welcome主题 -->
     <style name="AppTheme.Welcome" parent="Base.AppTheme">
         <item name="android:windowNoTitle">true</item>
-        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowBackground">?attr/dsColorSurfacePage</item>
     </style>
 
     <!-- Base application theme. -->
     <style name="Base.AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primaryDark</item>
+        <item name="colorPrimary">?attr/dsColorSurfacePage</item>
+        <item name="colorPrimaryDark">?attr/dsColorSurfaceGrouped</item>
         <!-- 强调色统一成系统红：主界面的可点元素与词卡强调色是同一个色 -->
         <!-- 强调色只用于「被强调的内容」（词条高亮、选中分段）。
              开关、复选、滑杆这些控件用系统蓝，否则整页到处是红点。 -->
-        <item name="colorAccent">@color/control_tint</item>
-        <item name="colorControlActivated">@color/control_tint</item>
+        <item name="colorAccent">?attr/dsColorControl</item>
+        <item name="colorControlActivated">?attr/dsColorControl</item>
         <item name="actionOverflowMenuStyle">@style/Style.PopupMenu</item>
         <item name="android:itemTextAppearance">@style/Style.MenuItemText</item>
         <item name="android:popupMenuStyle">@style/Style.PopupMenu</item>
         <item name="android:statusBarColor">@color/transparent</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <!-- 配色方案令牌的默认值（石墨）。运行时由 Palette.apply() 覆盖成用户选的那套；
+             这里必须给默认值，否则任何一处 ?attr/dsColorXxx 在解析失败时会让视图崩掉。 -->
+        <item name="dsColorTextPrimary">@color/text_primary</item>
+        <item name="dsColorTextSecondary">@color/text_secondary</item>
+        <item name="dsColorTextTertiary">@color/text_tertiary</item>
+        <item name="dsColorSurfacePage">@color/surface_page</item>
+        <item name="dsColorSurfaceGrouped">@color/surface_grouped</item>
+        <item name="dsColorSurfaceFill">@color/surface_fill</item>
+        <item name="dsColorSeparator">@color/separator</item>
+        <item name="dsColorAccent">@color/accent_system</item>
+        <item name="dsColorAccentSoft">@color/accent_system_soft</item>
+        <item name="dsColorControl">@color/control_tint</item>
+        <item name="dsColorFloatingBarBg">@color/floating_bar_bg</item>
+        <item name="dsColorFloatingBarStroke">@color/floating_bar_stroke</item>
+        <item name="dsColorFloatingBarActiveColor">@color/floating_bar_active</item>
     </style>
 
     <!-- Keep the existing Design bottom-sheet behavior while opting this dialog into edge-to-edge. -->
@@ -49,25 +65,38 @@
         <item name="paddingLeftSystemWindowInsets">true</item>
         <item name="paddingRightSystemWindowInsets">true</item>
         <item name="paddingTopSystemWindowInsets">true</item>
-    </style>
+            <item name="dsColorTextPrimary">@color/text_primary</item>
+        <item name="dsColorTextSecondary">@color/text_secondary</item>
+        <item name="dsColorTextTertiary">@color/text_tertiary</item>
+        <item name="dsColorSurfacePage">@color/surface_page</item>
+        <item name="dsColorSurfaceGrouped">@color/surface_grouped</item>
+        <item name="dsColorSurfaceFill">@color/surface_fill</item>
+        <item name="dsColorSeparator">@color/separator</item>
+        <item name="dsColorAccent">@color/accent_system</item>
+        <item name="dsColorAccentSoft">@color/accent_system_soft</item>
+        <item name="dsColorControl">@color/control_tint</item>
+        <item name="dsColorFloatingBarBg">@color/floating_bar_bg</item>
+        <item name="dsColorFloatingBarStroke">@color/floating_bar_stroke</item>
+        <item name="dsColorFloatingBarActiveColor">@color/floating_bar_active</item>
+</style>
 
     <!-- 工具栏 / 菜单的文字与图标色，全部走语义令牌，深浅两套自动切换 -->
     <style name="AppTheme.AppBarOverlay.Light" parent="ThemeOverlay.AppCompat.Light">
-        <item name="colorAccent">@color/text_primary</item>
-        <item name="android:textColorPrimary">@color/text_primary</item>
-        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="colorAccent">?attr/dsColorTextPrimary</item>
+        <item name="android:textColorPrimary">?attr/dsColorTextPrimary</item>
+        <item name="android:textColorSecondary">?attr/dsColorTextSecondary</item>
     </style>
 
     <style name="AppTheme.AppBarOverlay.Dark" parent="ThemeOverlay.AppCompat.Dark">
-        <item name="colorAccent">@color/text_primary</item>
-        <item name="android:textColorPrimary">@color/text_primary</item>
-        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="colorAccent">?attr/dsColorTextPrimary</item>
+        <item name="android:textColorPrimary">?attr/dsColorTextPrimary</item>
+        <item name="android:textColorSecondary">?attr/dsColorTextSecondary</item>
     </style>
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light">
         <item name="overlapAnchor">false</item>
-        <item name="colorAccent">@color/text_primary</item>
-        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="colorAccent">?attr/dsColorTextPrimary</item>
+        <item name="android:textColorPrimary">?attr/dsColorTextPrimary</item>
     </style>
 
     <style name="Spinner" parent="android:Theme.Holo.Light" />
@@ -83,7 +112,7 @@
     </style>
 
     <style name="Style.MenuItemText" parent="@android:style/TextAppearance.Widget.IconMenu.Item">
-        <item name="android:textColor">@color/menu_color_default</item>
+        <item name="android:textColor">?attr/dsColorTextPrimary</item>
         <item name="android:textSize">16sp</item>
     </style>
 
@@ -135,7 +164,7 @@
     <style name="Style.Line" parent="android:Widget">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">0.5dp</item>
-        <item name="android:background">@color/divider</item>
+        <item name="android:background">?attr/dsColorSeparator</item>
     </style>
 
     <style name="Style.Text.Primary.Normal" parent="android:Widget">
@@ -165,7 +194,20 @@
     <style name="dialog_style" parent="@android:style/Theme.Dialog">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
-    </style>
+            <item name="dsColorTextPrimary">@color/text_primary</item>
+        <item name="dsColorTextSecondary">@color/text_secondary</item>
+        <item name="dsColorTextTertiary">@color/text_tertiary</item>
+        <item name="dsColorSurfacePage">@color/surface_page</item>
+        <item name="dsColorSurfaceGrouped">@color/surface_grouped</item>
+        <item name="dsColorSurfaceFill">@color/surface_fill</item>
+        <item name="dsColorSeparator">@color/separator</item>
+        <item name="dsColorAccent">@color/accent_system</item>
+        <item name="dsColorAccentSoft">@color/accent_system_soft</item>
+        <item name="dsColorControl">@color/control_tint</item>
+        <item name="dsColorFloatingBarBg">@color/floating_bar_bg</item>
+        <item name="dsColorFloatingBarStroke">@color/floating_bar_stroke</item>
+        <item name="dsColorFloatingBarActiveColor">@color/floating_bar_active</item>
+</style>
 
     <style name="SleepTimerOption" parent="android:Widget.TextView">
         <item name="android:layout_width">0dp</item>
@@ -179,7 +221,7 @@
         <item name="android:maxLines">1</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingHorizontal">2dp</item>
-        <item name="android:textColor">@color/primaryText</item>
+        <item name="android:textColor">?attr/dsColorTextPrimary</item>
         <item name="android:textSize">12sp</item>
     </style>
 

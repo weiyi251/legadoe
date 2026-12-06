@@ -55,7 +55,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/dsColorTextPrimary"
             tools:text="A book" />
 
         <TextView
@@ -85,7 +85,7 @@
             android:layout_marginStart="@dimen/space_4"
             android:contentDescription="@null"
             android:src="@drawable/ic_arrow_right"
-            app:tint="@color/text_tertiary" />
+            app:tint="?attr/dsColorTextTertiary" />
 
     </LinearLayout>
 

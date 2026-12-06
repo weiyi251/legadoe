@@ -36,7 +36,7 @@
             android:layout_margin="16dp"
             android:gravity="center"
             android:text="@string/highlight_rule_empty"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/dsColorTextSecondary"
             android:visibility="gone"
             tools:visibility="visible" />
 

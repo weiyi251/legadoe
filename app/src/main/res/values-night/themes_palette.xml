@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  配色方案 · 暗色
+  与 values/themes_palette.xml 一一对应。暗色不用纯黑：纯黑让卡片边界消失，
+  文字看起来发飘。每套的页面底都比分组底更暗，层级靠明度差而不是描边。
+-->
+<resources>
+
+    <style name="ThemeOverlay.Palette.Graphite" parent="">
+        <item name="dsColorSurfacePage">@color/surface_page</item>
+        <item name="dsColorSurfaceGrouped">@color/surface_grouped</item>
+        <item name="dsColorTextPrimary">@color/text_primary</item>
+        <item name="dsColorTextSecondary">@color/text_secondary</item>
+        <item name="dsColorTextTertiary">@color/text_tertiary</item>
+        <item name="dsColorSurfaceFill">@color/surface_fill</item>
+        <item name="dsColorSeparator">@color/separator</item>
+        <item name="dsColorAccent">@color/accent_system</item>
+        <item name="dsColorAccentSoft">@color/accent_system_soft</item>
+        <item name="dsColorControl">@color/control_tint</item>
+        <item name="dsColorFloatingBarBg">@color/floating_bar_bg</item>
+        <item name="dsColorFloatingBarStroke">@color/floating_bar_stroke</item>
+        <item name="dsColorFloatingBarActiveColor">#24FFFFFF</item>
+    </style>
+
+    <style name="ThemeOverlay.Palette.Sea" parent="">
+        <item name="dsColorSurfacePage">#0B1118</item>
+        <item name="dsColorSurfaceGrouped">#151E28</item>
+        <item name="dsColorTextPrimary">#E8EFF7</item>
+        <item name="dsColorTextSecondary">#A3B4C8</item>
+        <item name="dsColorTextTertiary">#7C8FA6</item>
+        <item name="dsColorSurfaceFill">#3D8FA8C8</item>
+        <item name="dsColorSeparator">#33FFFFFF</item>
+        <item name="dsColorAccent">#4C9BFF</item>
+        <item name="dsColorAccentSoft">#334C9BFF</item>
+        <item name="dsColorControl">#4C9BFF</item>
+        <item name="dsColorFloatingBarBg">#CC1A232E</item>
+        <item name="dsColorFloatingBarStroke">#26FFFFFF</item>
+        <item name="dsColorFloatingBarActiveColor">#26A9C4E0</item>
+    </style>
+
+    <style name="ThemeOverlay.Palette.Moss" parent="">
+        <item name="dsColorSurfacePage">#0D1210</item>
+        <item name="dsColorSurfaceGrouped">#171F1A</item>
+        <item name="dsColorTextPrimary">#E9F0E6</item>
+        <item name="dsColorTextSecondary">#A9B8A4</item>
+        <item name="dsColorTextTertiary">#81907C</item>
+        <item name="dsColorSurfaceFill">#3D9AB095</item>
+        <item name="dsColorSeparator">#33FFFFFF</item>
+        <item name="dsColorAccent">#57C98A</item>
+        <item name="dsColorAccentSoft">#3357C98A</item>
+        <item name="dsColorControl">#57C98A</item>
+        <item name="dsColorFloatingBarBg">#CC1C2420</item>
+        <item name="dsColorFloatingBarStroke">#26FFFFFF</item>
+        <item name="dsColorFloatingBarActiveColor">#26A9C2A2</item>
+    </style>
+
+    <style name="ThemeOverlay.Palette.Clay" parent="">
+        <item name="dsColorSurfacePage">#110D12</item>
+        <item name="dsColorSurfaceGrouped">#1D1720</item>
+        <item name="dsColorTextPrimary">#F1E9F1</item>
+        <item name="dsColorTextSecondary">#BEAEC0</item>
+        <item name="dsColorTextTertiary">#94849B</item>
+        <item name="dsColorSurfaceFill">#3DB4A0B8</item>
+        <item name="dsColorSeparator">#33FFFFFF</item>
+        <item name="dsColorAccent">#D877B8</item>
+        <item name="dsColorAccentSoft">#33D877B8</item>
+        <item name="dsColorControl">#D877B8</item>
+        <item name="dsColorFloatingBarBg">#CC231B26</item>
+        <item name="dsColorFloatingBarStroke">#26FFFFFF</item>
+        <item name="dsColorFloatingBarActiveColor">#26C4AEC6</item>
+    </style>
+
+</resources>

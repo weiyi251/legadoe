@@ -135,7 +135,7 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
                         android:text="@string/highlight_style"
-                        android:textColor="@color/text_primary" />
+                        android:textColor="?attr/dsColorTextPrimary" />
 
                 </LinearLayout>
 

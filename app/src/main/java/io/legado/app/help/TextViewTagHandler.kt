@@ -16,6 +16,7 @@ import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.dpToPx
 import org.xml.sax.XMLReader
 import splitties.init.appCtx
+import io.legado.app.lib.theme.accentColor
 
 class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListener? = null) : Html.TagHandler {
     companion object {

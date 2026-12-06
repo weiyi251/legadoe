@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.explore
 
-import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -29,6 +28,7 @@ import io.legado.app.utils.getCompatColor
 import io.legado.app.utils.startActivity
 import io.legado.app.utils.toastOnUi
 import io.legado.app.utils.viewbindingdelegate.viewBinding
+import io.legado.app.lib.theme.primaryTextColor
 
 /**
  * 发现列表
@@ -168,14 +168,14 @@ class ExploreShowActivity : VMBaseActivity<ActivityExploreShowBinding, ExploreSh
         binding.categoriesContainer.removeAllViews()
         categoryTabs.clear()
         splitExploreCategoryRows(categories).forEach { row ->
-            val tabs = TabLayout(this).apply {
+            // 分类标签与底部导航栏同一套手感：选中态是一块会流的胶囊
+            val tabs = io.legado.app.lib.theme.view.SlidingPillTabLayout(this).apply {
                 tabMode = TabLayout.MODE_SCROLLABLE
                 tabGravity = TabLayout.GRAVITY_START
                 minimumHeight = 40.dpToPx()
                 setPadding(0, 0, 0, 0)
-                setTabTextColors(getCompatColor(R.color.primaryText), accentColor)
-                setSelectedTabIndicatorColor(accentColor)
-                setTabIndicatorFullWidth(false)
+                setTabTextColors(primaryTextColor, accentColor)
+                setBackgroundColor(android.graphics.Color.TRANSPARENT) // 透明底，胶囊自己画
             }
             row.forEach { category ->
                 val tab = tabs.newTab().setText(category.title).setTag(category)
@@ -192,6 +192,7 @@ class ExploreShowActivity : VMBaseActivity<ActivityExploreShowBinding, ExploreSh
             }
             tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
                 override fun onTabSelected(tab: TabLayout.Tab) {
+                    // SlidingPillTabLayout 自己会跟一次；这里不动胶囊位置
                     val category = tab.tag as ExploreCategory
                     if (category != viewModel.categoryData.value) {
                         clearCategorySelection()
@@ -218,7 +219,6 @@ class ExploreShowActivity : VMBaseActivity<ActivityExploreShowBinding, ExploreSh
             tab.parent?.post {
                 if (viewModel.categoryData.value == selected) {
                     clearCategorySelection()
-                    tab.parent?.setSelectedTabIndicatorColor(accentColor)
                     tab.select()
                 }
             }
@@ -227,9 +227,6 @@ class ExploreShowActivity : VMBaseActivity<ActivityExploreShowBinding, ExploreSh
 
     private fun clearCategorySelection() {
         categoryTabs.mapNotNull { it.second.parent }.distinct().forEach { tabs ->
-            // selectTab(null) leaves the indicator drawn; tint it directly to keep it hidden.
-            tabs.getTabSelectedIndicator().setTint(Color.TRANSPARENT)
-            tabs.getChildAt(0)?.invalidate()
             for (index in 0 until tabs.tabCount) {
                 tabs.getTabAt(index)?.view?.apply {
                     isSelected = false

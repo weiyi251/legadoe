@@ -18,6 +18,7 @@ import io.legado.app.help.glide.OkHttpModelLoader
 import io.legado.app.utils.getCompatColor
 import io.legado.app.utils.gone
 import io.legado.app.utils.visible
+import io.legado.app.lib.theme.primaryTextColor
 
 
 class RssArticlesAdapter2(context: Context, callBack: CallBack) :
@@ -41,7 +42,7 @@ class RssArticlesAdapter2(context: Context, callBack: CallBack) :
                         if (item.read) {
                             binding.tvTitle.setTextColor(context.getCompatColor(R.color.tv_text_summary))
                         } else {
-                            binding.tvTitle.setTextColor(context.getCompatColor(R.color.primaryText))
+                            binding.tvTitle.setTextColor(context.primaryTextColor)
                         }
                     }
                     "title" -> {
@@ -56,7 +57,7 @@ class RssArticlesAdapter2(context: Context, callBack: CallBack) :
             if (item.read) {
                 tvTitle.setTextColor(context.getCompatColor(R.color.tv_text_summary))
             } else {
-                tvTitle.setTextColor(context.getCompatColor(R.color.primaryText))
+                tvTitle.setTextColor(context.primaryTextColor)
             }
             tvPubDate.text = item.pubDate
             if (item.image.isNullOrBlank() && !callBack.isGridLayout) {

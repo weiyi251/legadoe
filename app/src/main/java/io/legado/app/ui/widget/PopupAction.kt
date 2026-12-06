@@ -30,6 +30,7 @@ import io.legado.app.utils.getCompatColor
 import io.legado.app.utils.resolveDropDownYOffset
 import io.legado.app.utils.setTintMutate
 import splitties.systemservices.layoutInflater
+import io.legado.app.lib.theme.primaryTextColor
 
 class PopupAction(private val context: Context) :
     PopupWindow(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT) {
@@ -243,7 +244,7 @@ class PopupAction(private val context: Context) :
                 val textColor = when {
                     !enabled -> context.secondaryDisabledTextColor
                     item.value in dangerValues -> context.getCompatColor(R.color.error)
-                    else -> context.getCompatColor(R.color.primaryText)
+                    else -> context.primaryTextColor
                 }
                 textView.setTextColor(textColor)
                 bindLeadingIcon(ivIcon, item, textColor)

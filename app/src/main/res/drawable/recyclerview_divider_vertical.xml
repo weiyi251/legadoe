@@ -6,7 +6,7 @@
         <!--分割线的高度，横向的RecyclerView,这里设置宽度即可-->
         <size android:height="1px" />
         <!--分割线的颜色-->
-        <solid android:color="@color/bg_divider_line" />
+        <solid android:color="?attr/dsColorSeparator" />
     </shape>
 
 </inset>

@@ -8,8 +8,8 @@
     android:layout_marginEnd="10dp"
     android:layout_marginBottom="3dp"
     android:foreground="?android:attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/surface_grouped"
-    app:cardCornerRadius="8dp"
+    app:cardBackgroundColor="?attr/dsColorSurfaceGrouped"
+    app:cardCornerRadius="@dimen/radius_small"
     app:cardElevation="0dp"
     app:cardUseCompatPadding="false">
 

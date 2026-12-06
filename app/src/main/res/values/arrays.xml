@@ -275,4 +275,18 @@
         <item>never</item>
         <item>ask</item>
     </string-array>
+    <string-array name="palette_scheme">
+        <item>Graphite</item>
+        <item>Sea</item>
+        <item>Moss</item>
+        <item>Clay</item>
+    </string-array>
+
+    <string-array name="palette_scheme_v">
+        <item>graphite</item>
+        <item>sea</item>
+        <item>moss</item>
+        <item>clay</item>
+    </string-array>
+
 </resources>

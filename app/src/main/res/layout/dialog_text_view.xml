@@ -8,7 +8,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/surface_page">
+        android:background="?attr/dsColorSurfacePage">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/tool_bar"
@@ -49,7 +49,7 @@
                 android:accessibilityLiveRegion="polite"
                 android:gravity="center"
                 android:minWidth="40dp"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/dsColorTextSecondary"
                 android:textSize="12sp" />
 
             <ImageButton
@@ -62,7 +62,7 @@
                 android:padding="12dp"
                 android:rotation="180"
                 android:src="@drawable/ic_arrow_down"
-                app:tint="@color/text_primary" />
+                app:tint="?attr/dsColorTextPrimary" />
 
             <ImageButton
                 android:id="@+id/btn_search_next"
@@ -73,7 +73,7 @@
                 android:enabled="false"
                 android:padding="12dp"
                 android:src="@drawable/ic_arrow_down"
-                app:tint="@color/text_primary" />
+                app:tint="?attr/dsColorTextPrimary" />
 
         </LinearLayout>
 
@@ -83,7 +83,7 @@
             android:layout_height="0dp"
             android:padding="12dp"
             android:scrollbarStyle="outsideOverlay"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/dsColorTextSecondary"
             android:textIsSelectable="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@id/search_bar" />
@@ -104,7 +104,7 @@
         android:layout_width="264dp"
         android:layout_height="match_parent"
         android:layout_gravity="end"
-        android:background="@color/surface_page"
+        android:background="?attr/dsColorSurfacePage"
         android:choiceMode="singleChoice"
         android:clipToPadding="false"
         android:paddingVertical="8dp" />

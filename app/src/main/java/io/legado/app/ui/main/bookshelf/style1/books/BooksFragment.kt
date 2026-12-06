@@ -67,6 +67,25 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
     }
 
     private val binding by viewBinding(FragmentBooksBinding::bind)
+
+    /**
+     * 底栏浮在内容上。书架两种形态（列表 / 立体书架）都要让出这块空间：
+     * 列表用 padding（内容能滚到胶囊下方），立体书架用垂直居中偏移
+     * （它本来就把整排书竖直居中，不需要额外留白）。
+     */
+    fun applyFloatingBarInset(inset: Int) {
+        // 视图不在时直接跳过：BookshelfFragment1 会在页面重建后再发一次
+        if (view == null) return
+        if (barInsetBasePadding < 0) barInsetBasePadding = binding.rvBookshelf.paddingBottom
+        val rv = binding.rvBookshelf
+        val target = barInsetBasePadding + inset
+        if (rv.paddingBottom != target) {
+            rv.setPadding(rv.paddingLeft, rv.paddingTop, rv.paddingRight, target)
+        }
+        binding.shelfArchive.setBottomInset(inset)
+    }
+
+    private var barInsetBasePadding = -1
     private val activityViewModel by activityViewModels<MainViewModel>()
     private val bookshelfLayout by lazy { AppConfig.bookshelfLayout }
     private val booksAdapter: BaseBooksAdapter<*> by lazy {
@@ -107,7 +126,14 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
         }
         initRecyclerView()
         upRecyclerData()
+        // 主界面可能在这之前就下发过 inset（那时视图还不存在），补一次
+        applyFloatingBarInset(currentInset())
     }
+
+    /** 由父级（BookshelfFragment1）记录，这里只读 */
+    private fun currentInset(): Int =
+        (parentFragment as? io.legado.app.ui.main.MainFragmentInterface)
+            ?.let { io.legado.app.ui.main.FloatingBarInsetStore.get(it) } ?: 0
 
     private fun initRecyclerView() {
         binding.rvBookshelf.setEdgeEffectColor(primaryColor)

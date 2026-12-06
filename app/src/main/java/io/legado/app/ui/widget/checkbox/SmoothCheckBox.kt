@@ -16,6 +16,7 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
+import io.legado.app.lib.theme.accentColor
 
 class SmoothCheckBox @JvmOverloads constructor(
     context: Context,

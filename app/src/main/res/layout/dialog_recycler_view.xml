@@ -80,7 +80,7 @@
                 android:layout_height="48dp"
                 android:src="@drawable/ic_description"
                 android:visibility="gone"
-                app:tint="@color/text_secondary" />
+                app:tint="?attr/dsColorTextSecondary" />
 
             <TextView
                 android:id="@+id/tv_msg"
@@ -88,7 +88,7 @@
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 android:visibility="gone"
-                android:textColor="@color/text_secondary" />
+                android:textColor="?attr/dsColorTextSecondary" />
         </LinearLayout>
 
     </FrameLayout>
@@ -125,7 +125,7 @@
                 android:layout_height="wrap_content"
                 android:padding="12dp"
                 android:text="@string/cancel"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/dsColorTextSecondary"
                 android:visibility="gone"
                 tools:ignore="RtlHardcoded"
                 tools:visibility="visible" />

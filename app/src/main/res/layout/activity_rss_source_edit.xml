@@ -20,8 +20,8 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="8dp"
         android:layout_marginTop="4dp"
-        app:cardBackgroundColor="@color/surface_grouped"
-        app:cardCornerRadius="8dp"
+        app:cardBackgroundColor="?attr/dsColorSurfaceGrouped"
+        app:cardCornerRadius="@dimen/radius_small"
         app:cardElevation="0dp"
         app:cardUseCompatPadding="false">
 
@@ -54,7 +54,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/setting"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/dsColorTextPrimary"
                         android:textSize="16sp" />
 
                     <TextView
@@ -63,7 +63,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:singleLine="true"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/dsColorTextSecondary"
                         android:textSize="12sp"
                         tools:text="Enable: Yes | Single URL: No | CookieJar: Yes | Preload: No" />
 
@@ -76,7 +76,7 @@
                     android:importantForAccessibility="no"
                     android:padding="8dp"
                     android:src="@drawable/ic_expand_more"
-                    app:tint="@color/text_secondary" />
+                    app:tint="?attr/dsColorTextSecondary" />
 
             </LinearLayout>
 
@@ -187,7 +187,7 @@
         android:id="@+id/tab_layout"
         android:layout_width="match_parent"
         android:layout_height="36dp"
-        android:background="@color/surface_page"
+        android:background="?attr/dsColorSurfacePage"
         android:elevation="3dp"
         tools:ignore="SpeakableTextPresentCheck" />
 
@@ -195,7 +195,7 @@
         android:id="@+id/field_nav"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:background="@color/surface_page"
+        android:background="?attr/dsColorSurfacePage"
         app:tabIndicatorFullWidth="false"
         app:tabMode="scrollable"
         tools:ignore="SpeakableTextPresentCheck" />

@@ -25,6 +25,15 @@
             android:title="@string/theme_mode"
             app:iconSpaceReserved="false" />
 
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="graphite"
+            android:entries="@array/palette_scheme"
+            android:entryValues="@array/palette_scheme_v"
+            android:key="paletteScheme"
+            android:summary="@string/palette_scheme_desc"
+            android:title="@string/palette_scheme"
+            app:iconSpaceReserved="false" />
+
         <io.legado.app.lib.prefs.Preference
             android:key="fontScale"
             android:summary="@string/font_scale_summary"
