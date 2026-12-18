@@ -14,10 +14,10 @@ import org.junit.Test
 class UpdateTest {
 
     private val lastReleaseUrl =
-        "https://api.github.com/repos/LegadoTeam/legado/releases/latest"
+        "https://api.github.com/repos/weiyi251/legadoe/releases/latest"
 
     private val lastBetaReleaseUrl =
-        "https://api.github.com/repos/LegadoTeam/legado/releases?per_page=10"
+        "https://api.github.com/repos/weiyi251/legadoe/releases?per_page=10"
 
     @Test
     fun updateApp_beta() {

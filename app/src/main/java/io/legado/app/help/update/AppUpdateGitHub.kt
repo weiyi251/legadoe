@@ -111,19 +111,13 @@ object AppUpdateGitHub : AppUpdate.AppUpdateInterface {
 }
 
 internal fun AppReleaseInfo.toUpdateInfo(isBeta: Boolean = false): AppUpdate.UpdateInfo {
-    // 直接从自己的 release 附件下载。上游那几个 cdn.mgz.la / cdn.gigu.edu.kg
-    // 镜像里只有上游的 APK，本项目的文件名在那边不存在，走镜像只会下到 404。
-    val primaryUrl = downloadUrl
-    val mirrorUrl: String? = null
-    val alternateMirrorUrl: String? = null
+    // 直接从本项目的 GitHub Release 附件下载。
     return AppUpdate.UpdateInfo(
         tagName = versionName,
         updateLog = note,
-        downloadUrl = primaryUrl,
+        downloadUrl = downloadUrl,
         fileName = name,
         backupDownloadUrl = null,
-        mirrorDownloadUrl = mirrorUrl,
-        alternateMirrorDownloadUrl = alternateMirrorUrl,
         size = size,
         createdAt = createdAt,
         isBeta = isBeta

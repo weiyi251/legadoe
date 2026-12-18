@@ -43,7 +43,7 @@ export ANDROID_HOME=/path/to/android-sdk
 ./gradlew :app:assembleAppRelease
 ```
 
-产物：`app/build/outputs/apk/app/release/app-app-release.apk`
+产物：`app/build/outputs/apk/app/release/legadoe-0.2.1.apk`（`legadoe-<版本号>.apk`）
 
 ### 签名
 
@@ -71,9 +71,9 @@ RELEASE_KEY_PASSWORD=******
 | 工作流 | 用途 | 需要配置 |
 | --- | --- | --- |
 | `test.yml` | 单元测试 + 构建 APK | 可选 Secrets：`RELEASE_KEY_STORE`（base64）、`RELEASE_STORE_PASSWORD`、`RELEASE_KEY_PASSWORD`、`RELEASE_KEY_ALIAS` |
-| `TestRelease.yml` | 每次推 master 发测试版 | `RELEASE_KEY_STORE` 等签名 Secrets，以及 Lanzou 相关 Secrets |
+| `TestRelease.yml` | 手动触发测试版（`workflow_dispatch`；Web 资产更新后自动调度） | `RELEASE_KEY_STORE` 等签名 Secrets，以及 Lanzou 相关 Secrets |
 | `release.yml`、`BetaRelease.yml` | 正式版 / Beta 发布 | 同上，另需 Play 服务账号 |
-| `web.yml` | 构建 Web 模块并推资源 | 只在仓库等于上游时执行 |
+| `web.yml` | 构建 Web 模块并推资源 | 仅在 `weiyi251/legadoe` 仓库执行 |
 | 其余 | cronet、pdf、源码浏览器测试等 | 无 |
 
 不想要发布流水线，直接删掉对应文件即可；`test.yml` 中签名步骤在缺少 Secrets 时会自动跳过，产出未签名 APK。

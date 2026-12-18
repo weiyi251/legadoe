@@ -543,6 +543,8 @@ class TextChapterLayout(
         val sb = StringBuffer()
         var isSetTypedImage = false
         var wordCount = 0
+        // 本次排版专用的"最近替换词"窗口：每章新建，不与其它排版任务共享
+        val studyRecentWindow = ArrayDeque<String>()
         contents.forEachIndexed { contentIndex, content ->
             paragraphItems.beginBlock("body:$contentIndex")
             currentCoroutineContext().ensureActive()
@@ -568,7 +570,9 @@ class TextChapterLayout(
             if (studyReplaceEnabled && !text.contains("<img")) {
                 // 情景阅读失败绝不能影响正文排版
                 try {
-                    val marked = StudyEngine.replaceMarked(text, studyMaxPerSentence)
+                    val marked = StudyEngine.replaceMarked(
+                        text, studyMaxPerSentence, studyRecentWindow
+                    )
                     if (marked.spans.isNotEmpty()) {
                         text = marked.text
                         studyWordSpans = marked.spans

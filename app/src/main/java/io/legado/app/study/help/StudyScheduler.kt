@@ -1,8 +1,10 @@
 package io.legado.app.study.help
 
+import io.legado.app.R
 import io.legado.app.data.appDb
 import io.legado.app.study.data.StudyWord
 import io.legado.app.study.data.StudyWordDao
+import splitties.init.appCtx
 
 /**
  * 复习调度：简化版艾宾浩斯。
@@ -12,7 +14,7 @@ import io.legado.app.study.data.StudyWordDao
  */
 object StudyScheduler {
 
-    private val INTERVALS_MINUTES = longArrayOf(
+    internal val INTERVALS_MINUTES = longArrayOf(
         10L,          // 10 分钟
         24L * 60,     // 1 天
         2 * 24L * 60, // 2 天
@@ -22,22 +24,62 @@ object StudyScheduler {
         30 * 24L * 60 // 30 天
     )
 
+    /** 一次调度计算的结果，纯数据便于单元测试 */
+    internal data class Schedule(val state: Int, val stage: Int, val nextReviewTime: Long)
+
+    /** 新词 / 重新学习：排第一次复习（10 分钟后） */
+    internal fun scheduleNew(now: Long): Schedule = Schedule(
+        state = StudyWord.STATE_LEARNING,
+        stage = 0,
+        nextReviewTime = now + INTERVALS_MINUTES[0] * 60_000L,
+    )
+
+    /** 记住了：推进一个阶段；走完全部阶段后标记为已掌握 */
+    internal fun scheduleReview(currentStage: Int, now: Long): Schedule {
+        val nextStage = currentStage + 1
+        return if (nextStage >= INTERVALS_MINUTES.size) {
+            Schedule(StudyWord.STATE_MASTERED, nextStage, 0L)
+        } else {
+            Schedule(
+                StudyWord.STATE_LEARNING,
+                nextStage,
+                now + INTERVALS_MINUTES[nextStage] * 60_000L,
+            )
+        }
+    }
+
+    /** 还没记住：阶段回退一级（不低于 0），十分钟后再出现 */
+    internal fun scheduleAgain(currentStage: Int, now: Long): Schedule {
+        val backStage = (currentStage - 1).coerceAtLeast(0)
+        return Schedule(
+            StudyWord.STATE_LEARNING,
+            backStage,
+            now + INTERVALS_MINUTES[0] * 60_000L,
+        )
+    }
+
     private val dao: StudyWordDao get() = appDb.studyWordDao
 
     /** 记住一个词：加入生词本并排第一次复习 */
     suspend fun addWord(word: StudyWord) {
         val now = System.currentTimeMillis()
+        val schedule = scheduleNew(now)
         val exists = dao.getWord(word.word)
         if (exists != null) {
-            // 已存在则重置为学习中，重新排队
-            dao.schedule(word.word, 0, now + INTERVALS_MINUTES[0] * 60_000, now)
-            dao.setState(word.word, StudyWord.STATE_LEARNING, now, now + INTERVALS_MINUTES[0] * 60_000)
+            // 已存在则重置为学习中，重新排队（单条 SQL 同时更新状态、阶段与时间）
+            dao.updateSchedule(
+                word.word,
+                schedule.state,
+                schedule.stage,
+                schedule.nextReviewTime,
+                now
+            )
         } else {
             dao.upsert(
                 word.copy(
-                    state = StudyWord.STATE_LEARNING,
-                    reviewStage = 0,
-                    nextReviewTime = now + INTERVALS_MINUTES[0] * 60_000,
+                    state = schedule.state,
+                    reviewStage = schedule.stage,
+                    nextReviewTime = schedule.nextReviewTime,
                 )
             )
         }
@@ -47,22 +89,16 @@ object StudyScheduler {
     suspend fun review(word: String) {
         val entity = dao.getWord(word) ?: return
         val now = System.currentTimeMillis()
-        val nextStage = entity.reviewStage + 1
-        if (nextStage >= INTERVALS_MINUTES.size) {
-            dao.setState(word, StudyWord.STATE_MASTERED, now, 0L)
-            dao.schedule(word, nextStage, 0L, now)
-        } else {
-            dao.schedule(word, nextStage, now + INTERVALS_MINUTES[nextStage] * 60_000, now)
-        }
+        val schedule = scheduleReview(entity.reviewStage, now)
+        dao.updateSchedule(word, schedule.state, schedule.stage, schedule.nextReviewTime, now)
     }
 
     /** "还没记住"：阶段回退一级，十分钟后再出现 */
     suspend fun again(word: String) {
         val entity = dao.getWord(word) ?: return
         val now = System.currentTimeMillis()
-        val backStage = (entity.reviewStage - 1).coerceAtLeast(0)
-        dao.schedule(word, backStage, now + INTERVALS_MINUTES[0] * 60_000, now)
-        dao.setState(word, StudyWord.STATE_LEARNING, now, now + INTERVALS_MINUTES[0] * 60_000)
+        val schedule = scheduleAgain(entity.reviewStage, now)
+        dao.updateSchedule(word, schedule.state, schedule.stage, schedule.nextReviewTime, now)
     }
 
     /** 标记已掌握（不再替换、不再复习） */
@@ -73,8 +109,8 @@ object StudyScheduler {
     /** 重新回到学习中 */
     suspend fun markLearning(word: String) {
         val now = System.currentTimeMillis()
-        dao.schedule(word, 0, now + INTERVALS_MINUTES[0] * 60_000, now)
-        dao.setState(word, StudyWord.STATE_LEARNING, now, now + INTERVALS_MINUTES[0] * 60_000)
+        val schedule = scheduleNew(now)
+        dao.updateSchedule(word, schedule.state, schedule.stage, schedule.nextReviewTime, now)
     }
 
     suspend fun dueCount(): Int = dao.dueCount(System.currentTimeMillis())
@@ -88,21 +124,30 @@ object StudyScheduler {
     }
 
     fun stageLabel(stage: Int): String = when {
-        stage <= 0 -> "新词"
-        stage >= INTERVALS_MINUTES.size -> "已掌握"
-        else -> "第 ${stage} 阶段"
+        stage <= 0 -> appCtx.getString(R.string.study_stage_new)
+        stage >= INTERVALS_MINUTES.size -> appCtx.getString(R.string.study_mastered)
+        else -> appCtx.getString(R.string.study_stage_n, stage)
     }
 
     /** 下次复习还有多久，列表里直接显示「3 天后」比「第 2 阶段」直观 */
     fun nextReviewLabel(nextTime: Long): String {
         if (nextTime <= 0L) return ""
         val delta = nextTime - System.currentTimeMillis()
-        if (delta <= 0L) return "该复习了"
+        if (delta <= 0L) return appCtx.getString(R.string.study_due_now)
         val minutes = delta / 60_000
         return when {
-            minutes < 60 -> "${minutes.coerceAtLeast(1)} 分钟后"
-            minutes < 24 * 60 -> "${minutes / 60} 小时后"
-            else -> "${minutes / (24 * 60)} 天后"
+            minutes < 60 -> appCtx.getString(
+                R.string.study_next_minutes,
+                minutes.coerceAtLeast(1).toInt()
+            )
+            minutes < 24 * 60 -> appCtx.getString(
+                R.string.study_next_hours,
+                (minutes / 60).toInt()
+            )
+            else -> appCtx.getString(
+                R.string.study_next_days,
+                (minutes / (24 * 60)).toInt()
+            )
         }
     }
 }

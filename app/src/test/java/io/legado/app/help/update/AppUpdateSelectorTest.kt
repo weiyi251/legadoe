@@ -347,84 +347,13 @@ class AppUpdateSelectorTest {
     }
 
     @Test
-    fun updateDownloadsUseCdnExceptForHistoricalSanitizedNames() {
-        val armFile = "legado_app_3.26071309_release.apk"
-        assertEquals(
-            "https://cdn.mgz.la/app/legado_app_3.26071309_release.apk",
-            resolveAppUpdateDownloadUrl(
-                armFile,
-                "https://github.com/example/arm.apk"
-            )
-        )
-        assertEquals(
-            "https://cdn.gigu.edu.kg/app/legado_app_3.26071309_release.apk",
-            resolveAppUpdateMirrorUrl(
-                armFile,
-                "https://cdn.mgz.la/app/$armFile"
-            )
-        )
-        assertEquals(
-            "https://cdn.mgz.edu.kg/app/legado_app_3.26071309_release.apk",
-            resolveAppUpdateAlternateMirrorUrl(
-                armFile,
-                "https://cdn.mgz.la/app/$armFile",
-                "https://cdn.gigu.edu.kg/app/$armFile"
-            )
-        )
-        assertEquals(
-            "https://cdn.mgz.la/app/legado_app_3.26071309_universal_release.apk",
-            resolveAppUpdateDownloadUrl(
-                "legado_app_3.26071309_universal_release.apk",
-                "https://github.com/example/universal.apk"
-            )
-        )
-        assertEquals(
-            "https://github.com/example/legacy-universal.apk",
-            resolveAppUpdateDownloadUrl(
-                "legado_app_3.26.0713082212_._release.apk",
-                "https://github.com/example/legacy-universal.apk"
-            )
-        )
-        assertNull(
-            resolveAppUpdateMirrorUrl(
-                "legado_app_3.26.0713082212_._release.apk",
-                "https://github.com/example/legacy-universal.apk"
-            )
-        )
-        assertNull(
-            resolveAppUpdateAlternateMirrorUrl(
-                "legado_app_3.26.0713082212_._release.apk",
-                "https://github.com/example/legacy-universal.apk",
-                null
-            )
-        )
-    }
-
-    @Test
     fun updateFallbackAndIgnorePoliciesStayScoped() {
         val githubUrl = "https://github.com/example/app.apk"
-        val cdnUrl = resolveAppUpdateDownloadUrl("legado_app_release.apk", githubUrl)
 
-        assertEquals(githubUrl, resolveAppUpdateBackupUrl(cdnUrl, githubUrl))
-        assertEquals(
-            "https://cdn.gigu.edu.kg/app/legado_app_release.apk",
-            resolveAppUpdateMirrorUrl("legado_app_release.apk", cdnUrl)
-        )
-        assertEquals(
-            "https://cdn.mgz.edu.kg/app/legado_app_release.apk",
-            resolveAppUpdateAlternateMirrorUrl(
-                "legado_app_release.apk",
-                cdnUrl,
-                "https://cdn.gigu.edu.kg/app/legado_app_release.apk"
-            )
-        )
-        // 本项目的更新直接取自己 release 里的附件：上游那几个 CDN 镜像里
-        // 只有上游的 APK，走镜像会 404，所以不再提供备用地址。
+        // 本项目的更新直接取自己 release 里的附件，不再提供镜像地址。
         val update = release("legado_app_release.apk").copy(downloadUrl = githubUrl)
             .toUpdateInfo()
         assertEquals(githubUrl, update.downloadUrl)
-        assertNull(update.mirrorDownloadUrl)
-        assertNull(update.alternateMirrorDownloadUrl)
         assertNull(update.backupDownloadUrl)
         assertNull(resolveAppUpdateBackupUrl(githubUrl, githubUrl))
         assertTrue(isIgnoredAppUpdate("3.26080220", "3.26080220"))
@@ -439,8 +368,6 @@ class AppUpdateSelectorTest {
 
         assertEquals(release.downloadUrl, update.downloadUrl)
         assertNull(update.backupDownloadUrl)
-        assertNull(update.mirrorDownloadUrl)
-        assertNull(update.alternateMirrorDownloadUrl)
         assertTrue(update.isBeta)
     }
 

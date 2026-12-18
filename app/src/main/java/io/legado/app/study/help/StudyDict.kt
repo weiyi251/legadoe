@@ -1,11 +1,11 @@
 package io.legado.app.study.help
 
+import io.legado.app.R
 import io.legado.app.constant.AppLog
 import io.legado.app.help.config.AppConfig
 import io.legado.app.study.data.StudyWord
 import org.json.JSONObject
 import splitties.init.appCtx
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * 内置精简词典（assets/study_dict.json，数据来源 ECDICT / MIT）。
@@ -71,7 +71,7 @@ object StudyDict {
     @Volatile
     private var highFreqThreshold: Int = Int.MIN_VALUE
 
-    private val loading = AtomicBoolean(false)
+    private val loadLock = Any()
 
     private val ZH_ONLY = Regex("[\\u4e00-\\u9fa5]+")
 
@@ -88,24 +88,28 @@ object StudyDict {
     }
 
     /** 切换词典后整本重新加载 */
-    @Synchronized
     fun reload() {
-        raw = null
-        loading.set(false)
+        synchronized(loadLock) {
+            raw = null
+        }
     }
 
     fun isLoaded(): Boolean = raw != null
 
-    /** 幂等加载，可在任意线程调用 */
+    /**
+     * 幂等加载，可在任意线程调用。
+     * 首次加载会阻塞到词典就绪（失败时保持未加载状态，下次调用重试），
+     * 避免并发线程在加载完成前拿到空词典并缓存出空映射表。
+     */
     fun ensureLoaded() {
         if (raw != null) return
-        if (!loading.compareAndSet(false, true)) return
-        try {
-            load()
-        } catch (e: Exception) {
-            AppLog.put("加载内置词典失败\n${e.localizedMessage}", e)
-        } finally {
-            loading.set(false)
+        synchronized(loadLock) {
+            if (raw != null) return
+            try {
+                load()
+            } catch (e: Exception) {
+                AppLog.put("加载内置词典失败\n${e.localizedMessage}", e)
+            }
         }
     }
 
@@ -175,8 +179,11 @@ object StudyDict {
     /** 设置页与词卡显示当前词典名称 */
     fun dictionaryLabel(): String {
         val tags = activeTags()
-        if (tags.isEmpty()) return "$SOURCE_NAME（全部词库）"
-        return "$SOURCE_NAME · " + tags.joinToString("/") { "${tagLabel(it)}词库" }
+        if (tags.isEmpty()) {
+            return appCtx.getString(R.string.study_dict_all_lists, SOURCE_NAME)
+        }
+        val labels = tags.joinToString("/") { tagLabel(it) }
+        return appCtx.getString(R.string.study_dict_selected_lists, SOURCE_NAME, labels)
     }
 
     /**
@@ -305,13 +312,13 @@ object StudyDict {
     }
 
     fun tagLabel(tag: String): String = when (tag) {
-        "zk" -> "中考"
-        "gk" -> "高考"
-        "cet4" -> "四级"
-        "cet6" -> "六级"
-        "ky" -> "考研"
-        "ielts" -> "雅思"
-        "toefl" -> "托福"
+        "zk" -> appCtx.getString(R.string.study_tag_zk)
+        "gk" -> appCtx.getString(R.string.study_tag_gk)
+        "cet4" -> appCtx.getString(R.string.study_tag_cet4)
+        "cet6" -> appCtx.getString(R.string.study_tag_cet6)
+        "ky" -> appCtx.getString(R.string.study_tag_ky)
+        "ielts" -> appCtx.getString(R.string.study_tag_ielts)
+        "toefl" -> appCtx.getString(R.string.study_tag_toefl)
         else -> tag
     }
 
@@ -337,7 +344,7 @@ object StudyDict {
     )
 
     /** 判断这个中文词是否可以作为独立替换单位 */
-    private fun isReplaceable(zh: String): Boolean {
+    internal fun isReplaceable(zh: String): Boolean {
         if (zh.length !in 2..MAX_ZH_LEN || !ZH_ONLY.matches(zh)) return false
         if (zh in STRUCT_SAFE) return true
         if (zh.first() in STRUCT_HEAD) return false
@@ -346,7 +353,7 @@ object StudyDict {
     }
 
     /** 参与替换的中文词最大长度 */
-    private const val MAX_ZH_LEN = 4
+    internal const val MAX_ZH_LEN = 4
 
     /** 每个中文词最多保留多少个候选译法 */
     private const val MAX_CANDIDATES = 8

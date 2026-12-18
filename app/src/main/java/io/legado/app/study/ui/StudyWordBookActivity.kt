@@ -47,6 +47,7 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
     /** 本轮复习队列与已复习数，用于卡片上的进度 */
     private var reviewQueue: List<StudyWord> = emptyList()
     private var reviewDone = 0
+    private var pendingReview: Runnable? = null
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         binding.recyclerView.adapter = adapter
@@ -64,9 +65,11 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
         binding.btnClearSearch.setOnClickListener {
             binding.etSearch.setText("")
         }
+        // 监听只绑一次，避免每次 render 重复设置
+        binding.btnReview.setOnClickListener { startReview() }
         // 滑块的位置要在布局完成后才知道：段宽 = (控件宽 - 2*内边距) / 2
         binding.segmented.doOnLayout { placeSegmentThumb() }
-        syncSegments()
+        syncSegments(0, 0)
         lifecycleScope.launch {
             appDb.studyWordDao.flowAll().collect { list ->
                 allWords = list
@@ -78,7 +81,8 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
     private fun selectTab(index: Int) {
         if (index == tabIndex) return
         tabIndex = index
-        render(animateTabs = true)
+        render()
+        placeSegmentThumb(animate = true)
     }
 
     /**
@@ -116,7 +120,7 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
      * 用户看到的是两块东西互相闪，而不是一个东西走了过去。
      * 现在滑块是独立的一层，位移用 transform 完成，不触发布局。
      */
-    private fun syncSegments(animate: Boolean = false) {
+    private fun syncSegments(learningCount: Int, masteredCount: Int) {
         val learningSelected = tabIndex == 0
         binding.segmentLearning.setTextColor(
             getColor(if (learningSelected) R.color.text_primary else R.color.text_secondary)
@@ -127,33 +131,38 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
         // 计数写在段内，一眼看到每类有多少词
         binding.segmentLearning.text = getString(
             R.string.study_segment_learning,
-            allWords.count { it.state != StudyWord.STATE_MASTERED }
+            learningCount
         )
         binding.segmentMastered.text = getString(
             R.string.study_segment_mastered,
-            allWords.count { it.state == StudyWord.STATE_MASTERED }
+            masteredCount
         )
     }
 
-    private fun render(animateTabs: Boolean = false) {
+    private fun render() {
         val now = System.currentTimeMillis()
-        val dueCount = allWords.count {
-            it.state != StudyWord.STATE_MASTERED && it.nextReviewTime in 1..now
-        }
-        syncSegments()
-        placeSegmentThumb(animateTabs)
-        val source = allWords.filter {
-            if (tabIndex == 0) it.state != StudyWord.STATE_MASTERED
-            else it.state == StudyWord.STATE_MASTERED
-        }
-        val list = if (keyword.isEmpty()) {
-            source
-        } else {
-            val key = keyword.lowercase()
-            source.filter { word ->
-                word.word.lowercase().contains(key) ||
-                    word.translation.lowercase().contains(key)
+        // 一次遍历同时统计两类数量与到期数
+        var learningCount = 0
+        var dueCount = 0
+        for (word in allWords) {
+            if (word.state != StudyWord.STATE_MASTERED) {
+                learningCount++
+                if (word.nextReviewTime in 1..now) dueCount++
             }
+        }
+        syncSegments(learningCount, allWords.size - learningCount)
+        val learningTab = tabIndex == 0
+        val key = keyword.lowercase()
+        val list = ArrayList<StudyWord>(if (learningTab) learningCount else allWords.size - learningCount)
+        for (word in allWords) {
+            if ((word.state != StudyWord.STATE_MASTERED) != learningTab) continue
+            if (key.isNotEmpty() &&
+                !word.word.lowercase().contains(key) &&
+                !word.translation.lowercase().contains(key)
+            ) {
+                continue
+            }
+            list.add(word)
         }
         adapter.setItems(list)
         binding.tvEmpty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
@@ -163,7 +172,7 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
         // 摘要只留一行：总数与到期数，今天的统计放到按钮上不另外占一行
         binding.tvSummary.text = getString(
             R.string.study_word_book_summary,
-            source.size,
+            if (learningTab) learningCount else allWords.size - learningCount,
             dueCount
         )
         binding.btnReview.visibility = if (dueCount > 0 && keyword.isEmpty()) {
@@ -172,7 +181,6 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
             View.GONE
         }
         binding.btnReview.text = getString(R.string.study_review_with_count, dueCount)
-        binding.btnReview.setOnClickListener { startReview() }
         binding.tvToday.text = getString(
             R.string.study_today,
             StudyStats.todayWords,
@@ -227,6 +235,7 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
     private fun startReview() {
         lifecycleScope.launch {
             val due = StudyScheduler.dueWords()
+            if (isFinishing || isDestroyed) return@launch
             if (due.isEmpty()) {
                 toastOnUi(R.string.study_review_done)
                 return@launch
@@ -238,6 +247,7 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
     }
 
     private fun showNextReview() {
+        if (isFinishing || isDestroyed) return
         val word = reviewQueue.getOrNull(reviewDone)
         if (word == null) {
             toastOnUi(R.string.study_review_done)
@@ -249,10 +259,26 @@ class StudyWordBookActivity : VMBaseActivity<ActivityStudyWordBookBinding, Study
         )
         dialog.onReviewed = {
             reviewDone++
-            // 卡片关闭动画结束后再弹下一张，避免两张卡叠在一起闪
-            binding.root.postDelayed({ showNextReview() }, 180)
+            scheduleNextReview()
         }
         showDialogFragment(dialog)
+    }
+
+    /** 卡片关闭动画结束后再弹下一张，避免两张卡叠在一起闪；页面销毁时取消 */
+    private fun scheduleNextReview() {
+        pendingReview?.let { binding.root.removeCallbacks(it) }
+        val runnable = Runnable {
+            pendingReview = null
+            showNextReview()
+        }
+        pendingReview = runnable
+        binding.root.postDelayed(runnable, 180)
+    }
+
+    override fun onDestroy() {
+        pendingReview?.let { binding.root.removeCallbacks(it) }
+        pendingReview = null
+        super.onDestroy()
     }
 
     override fun onItemLongClick(item: StudyWord) {

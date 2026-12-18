@@ -1,4 +1,4 @@
-/** https://github.com/gedoor/legado/tree/master/app/src/main/java/io/legado/app/data/entities */
+/** https://github.com/weiyi251/legadoe/tree/master/app/src/main/java/io/legado/app/data/entities */
 type BaseSource = {
   /**
    * 并发率

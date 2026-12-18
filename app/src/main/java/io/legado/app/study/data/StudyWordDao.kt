@@ -46,8 +46,8 @@ interface StudyWordDao {
     @Query("update studyWords set hitCount = hitCount + 1, updateTime = :time where word = :word")
     suspend fun increaseHit(word: String, time: Long)
 
-    @Query("update studyWords set reviewStage = :stage, nextReviewTime = :nextReview, updateTime = :time where word = :word")
-    suspend fun schedule(word: String, stage: Int, nextReview: Long, time: Long)
+    @Query("update studyWords set state = :state, reviewStage = :stage, nextReviewTime = :nextReview, updateTime = :time where word = :word")
+    suspend fun updateSchedule(word: String, state: Int, stage: Int, nextReview: Long, time: Long)
 
     @Query("delete from studyWords where word = :word")
     suspend fun delete(word: String)

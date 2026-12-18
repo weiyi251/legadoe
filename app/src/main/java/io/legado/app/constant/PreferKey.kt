@@ -19,6 +19,7 @@ object PreferKey {
     const val studyTodayWords = "studyTodayWords"
     const val studyTodayDate = "studyTodayDate"
     const val studyTodayMinutes = "studyTodayMinutes"
+    const val studyTodayMillis = "studyTodayMillis"
 
     const val paragraphReadMode = "paragraphReadMode"
     const val paragraphReadControls = "paragraphReadControls"

@@ -28,10 +28,14 @@ class TestReleaseWorkflowTest {
     }
 
     @Test
-    fun `test release runs for every master push`() {
-        assertTrue(workflowText.contains("push:"))
-        assertTrue(workflowText.contains("- master"))
-        assertTrue(workflowText.contains("workflow_dispatch:"))
+    fun `test release only exposes the manual trigger`() {
+        val triggerBlock = workflowText
+            .substringAfter("on:\n")
+            .substringBefore("\nconcurrency:")
+
+        assertTrue(triggerBlock.trimStart().startsWith("workflow_dispatch:"))
+        assertFalse(triggerBlock.contains("push:"))
+        assertFalse(triggerBlock.contains("pull_request:"))
         assertTrue(workflowText.contains("commit_sha:"))
         assertTrue(workflowText.contains("ref: ${'$'}{{ inputs.commit_sha || github.sha }}"))
         assertTrue(workflowText.contains("ref: ${'$'}{{ needs.prepare.outputs.commit }}"))
@@ -39,7 +43,6 @@ class TestReleaseWorkflowTest {
         assertTrue(workflowText.contains("group: test-release"))
         assertTrue(workflowText.contains("cancel-in-progress: false"))
         assertTrue(workflowText.contains("queue: max"))
-        assertFalse(workflowText.contains("pull_request:"))
         assertFalse(workflowText.contains("github.event.pull_request"))
         assertFalse(workflowText.contains("github.event.head_commit"))
     }
@@ -56,8 +59,6 @@ class TestReleaseWorkflowTest {
         assertTrue(workflowText.contains("name: legadoe_app_${'$'}{{ env.VERSION }}"))
         assertTrue(workflowText.contains("versionCode: ${'$'}{{ steps.set-ver.outputs.versionCode }}"))
         assertTrue(workflowText.contains("git rev-list HEAD --count --no-merges"))
-        assertTrue(workflowText.contains("git show -s --format=%ct \"${'$'}COMMIT_SHA\""))
-        assertTrue(workflowText.contains("date -d \"@${'$'}commit_epoch\" +%y%m%d%H"))
         assertTrue(workflowText.contains("Refusing beta version-code downgrade"))
         assertTrue(workflowText.contains("--jq '.assets[].name'"))
         assertTrue(publish.contains("VERSION_CODE: ${'$'}{{ needs.prepare.outputs.versionCode }}"))

@@ -130,7 +130,6 @@ import io.legado.app.ui.book.toc.rule.TxtTocRuleDialog
 import io.legado.app.ui.browser.WebViewActivity
 import io.legado.app.ui.dict.DictDialog
 import io.legado.app.study.help.StudyDict
-import io.legado.app.study.help.StudyContextStore
 import io.legado.app.study.help.StudyEngine
 import io.legado.app.study.help.StudyInsets
 import io.legado.app.study.help.StudyScheduler
@@ -1562,13 +1561,15 @@ class ReadBookActivity : BaseReadBookActivity(),
             lifecycleScope.launch {
                 val key = word.lowercase()
                 if (appDb.studyWordDao.getWord(key) == null) {
-                    StudyDict.toStudyWord(key, book?.name.orEmpty(), book?.author.orEmpty())
-                        ?.let {
-                            StudyScheduler.addWord(it)
-                            StudyStats.addWord()
-                            // 新加入生词本的词以后要优先出现在正文里
-                            StudyEngine.refreshWordBook()
-                        }
+                    val entity = withContext(IO) {
+                        StudyDict.toStudyWord(key, book?.name.orEmpty(), book?.author.orEmpty())
+                    }
+                    if (entity != null) {
+                        StudyScheduler.addWord(entity)
+                        StudyStats.addWord()
+                        // 新加入生词本的词以后要优先出现在正文里
+                        StudyEngine.refreshWordBook()
+                    }
                 } else {
                     appDb.studyWordDao.increaseHit(key, System.currentTimeMillis())
                 }
@@ -1577,15 +1578,6 @@ class ReadBookActivity : BaseReadBookActivity(),
             lifecycleScope.launch {
                 appDb.studyWordDao.increaseHit(word.lowercase(), System.currentTimeMillis())
             }
-        }
-        // 记下命中的整句，单词详情页用它做情景例句
-        if (sentence.isNotEmpty()) {
-            StudyContextStore.record(
-                word,
-                sentence,
-                book?.name.orEmpty(),
-                book?.durChapterTitle.orEmpty()
-            )
         }
         // 词卡开关关掉时在这里收尾：
         // 替换、生词本、朗读、阅读统计都已经在上面的分支里做完，

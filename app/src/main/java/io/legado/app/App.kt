@@ -42,7 +42,6 @@ import io.legado.app.help.book.BookHelp
 import io.legado.app.help.book.ResourceThemeGeneration
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.ReadBookConfig
-import io.legado.app.study.help.StudyDict
 import io.legado.app.study.help.StudyEngine
 import io.legado.app.study.help.StudyScheduler
 import io.legado.app.help.config.ThemeConfig.applyDayNight
@@ -105,14 +104,13 @@ class App : Application() {
                 .enableLogger(BuildConfig.DEBUG || AppConfig.recordLog)
                 .setLogger(EventLogger())
             DefaultData.upVersion()
-            // 情景阅读：预热词典并同步已掌握单词
-            runCatching {
-                StudyDict.ensureLoaded()
-                if (AppConfig.studyEnabled) {
+            // 情景阅读：只在开启时预热词典并同步已掌握单词，关闭时不占启动资源
+            if (AppConfig.studyEnabled) {
+                runCatching {
                     StudyScheduler.syncMasteredToEngine()
                     StudyEngine.warmUp()
-                }
-            }.onFailure { AppLog.put("预热英语学习词典失败\n${it.localizedMessage}", it) }
+                }.onFailure { AppLog.put("预热英语学习词典失败\n${it.localizedMessage}", it) }
+            }
             AppFreezeMonitor.init(this@App)
             DispatchersMonitor.init()
             URL.setURLStreamHandlerFactory(ObsoleteUrlFactory(okHttpClient))

@@ -65,45 +65,12 @@ class UpdateDialogLifecycleTest {
 
         assertTrue(source.contains("binding.toolBar.menu.findItem(R.id.menu_download).isVisible = false"))
         assertTrue(source.contains("R.id.menu_download_backup).isVisible"))
-        assertTrue(source.contains("R.id.menu_download_mirror).isVisible"))
-        assertTrue(source.contains("R.id.menu_download_alternate_mirror).isVisible"))
-    }
-
-    @Test
-    fun `formal update dialog exposes the backup cdn separately from github`() {
-        val source = projectFile(
-            "src/main/java/io/legado/app/ui/about/UpdateDialog.kt"
-        ).readText()
-
-        assertTrue(source.contains("putString(\"mirrorUrl\", updateInfo.mirrorDownloadUrl)"))
-        assertTrue(
-            source.contains(
-                "putString(\"alternateMirrorUrl\", updateInfo.alternateMirrorDownloadUrl)"
-            )
-        )
-        assertTrue(source.contains("R.id.menu_download_mirror).isVisible"))
-        assertTrue(
-            source.contains(
-                "R.id.menu_download_mirror -> startDownload(arguments?.getString(\"mirrorUrl\"))"
-            )
-        )
-        assertTrue(source.contains("R.id.menu_download_alternate_mirror).isVisible"))
-        assertTrue(
-            source.contains(
-                "R.id.menu_download_alternate_mirror ->"
-            ) && source.contains("startDownload(arguments?.getString(\"alternateMirrorUrl\"))")
-        )
         assertTrue(source.contains("R.id.menu_download_backup -> startDownload"))
-        assertTrue(
-            projectFile("src/main/res/menu/app_update.xml")
-                .readText()
-                .contains("android:id=\"@+id/menu_download_mirror\"")
-        )
-        assertTrue(
-            projectFile("src/main/res/menu/app_update.xml")
-                .readText()
-                .contains("android:id=\"@+id/menu_download_alternate_mirror\"")
-        )
+        assertFalse(source.contains("menu_download_mirror"))
+        assertFalse(source.contains("menu_download_alternate_mirror"))
+        val menuText = projectFile("src/main/res/menu/app_update.xml").readText()
+        assertFalse(menuText.contains("menu_download_mirror"))
+        assertFalse(menuText.contains("menu_download_alternate_mirror"))
     }
 
     @Test

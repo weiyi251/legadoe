@@ -69,7 +69,6 @@ class StudyConfigFragment : PreferenceFragment() {
         findPreference<Preference>("studyRepeatGap")?.setOnPreferenceChangeListener { _, value ->
             AppConfig.studyRepeatGap =
                 (value as? Int) ?: value.toString().toIntOrNull() ?: 2
-            StudyEngine.resetRecentWindow()
             refreshContent()
             true
         }
@@ -97,6 +96,7 @@ class StudyConfigFragment : PreferenceFragment() {
                 )
             }
         }
+        // 之前误写在 collect 之后，flow 永不结束导致词典摘要从不刷新
         updateDictSummary()
     }
 

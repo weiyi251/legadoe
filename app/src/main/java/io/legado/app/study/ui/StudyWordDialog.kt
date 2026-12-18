@@ -1,11 +1,6 @@
 package io.legado.app.study.ui
 
-import android.graphics.Typeface
 import android.os.Bundle
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
-import android.text.style.StyleSpan
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -24,12 +19,13 @@ import io.legado.app.study.data.StudyWord
 import io.legado.app.study.help.StudyDict
 import io.legado.app.study.help.StudyEngine
 import io.legado.app.study.help.StudyScheduler
-import io.legado.app.study.help.StudyStats
 import io.legado.app.utils.dpToPx
 import io.legado.app.utils.setLayout
 import io.legado.app.utils.toastOnUi
 import io.legado.app.utils.viewbindingdelegate.viewBinding
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * 英文词条卡：音标、完整词性释义、词典来源、朗读、其它译法、加入生词本 / 标记掌握。
@@ -196,91 +192,68 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
     /** 渲染词卡内容，显示全部词性释义、词典来源与其它译法 */
     private fun bindWord(word: String) {
         currentWord = word
-        val entry = StudyDict.entry(word)
         binding.tvWord.text = word
-        binding.tvPhonetic.text = entry?.phonetic?.takeIf { it.isNotEmpty() }?.let { "/$it/" }.orEmpty()
-        binding.tvSource.text = getString(R.string.study_dict_source, StudyDict.dictionaryLabel())
-        binding.tvTranslation.text = buildSenses(entry?.senses.orEmpty())
-        renderFrequency()
-        renderAlternatives()
-        refreshState()
-    }
-
-    /** 每一条释义单独一行：斜体灰色词性 + 完整中文释义 */
-    private fun buildSenses(senses: List<StudyDict.Sense>): CharSequence {
-        if (senses.isEmpty()) return getString(R.string.study_empty)
-        val secondary = ContextCompat.getColor(requireContext(), R.color.secondaryText)
-        val primary = ContextCompat.getColor(requireContext(), R.color.primaryText)
-        val sb = SpannableStringBuilder()
-        senses.forEachIndexed { index, sense ->
-            if (index > 0) sb.append('\n')
-            val pos = sense.pos.ifEmpty { "释义" }
-            val posStart = sb.length
-            sb.append(pos).append("  ")
-            sb.setSpan(
-                StyleSpan(Typeface.ITALIC),
-                posStart, posStart + pos.length,
-                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        val zh = currentZh
+        val origZh = originalZh
+        lifecycleScope.launch {
+            // 词典解析、映射表重建与反查都放到 IO 线程，避免点词时卡主线程
+            val data = withContext(Dispatchers.IO) {
+                val entry = StudyDict.entry(word)
+                val info = zh?.let { StudyEngine.infoForZh(it, word) }
+                    ?: origZh.takeIf { it.isNotEmpty() }?.let { StudyEngine.infoForZh(it, word) }
+                    ?: StudyEngine.infoFor(word)
+                entry to info
+            }
+            if (!isAdded || view == null || currentWord != word) return@launch
+            val ctx = context ?: return@launch
+            val entry = data.first
+            val info = data.second
+            currentInfo = info
+            info?.zh?.let { currentZh = it }
+            binding.tvPhonetic.text =
+                entry?.phonetic?.takeIf { it.isNotEmpty() }?.let { "/$it/" }.orEmpty()
+            binding.tvSource.text =
+                getString(R.string.study_dict_source, StudyDict.dictionaryLabel())
+            binding.tvTranslation.text = StudyFormat.senses(
+                ctx,
+                entry?.senses.orEmpty(),
+                ContextCompat.getColor(ctx, R.color.secondaryText),
+                ContextCompat.getColor(ctx, R.color.primaryText)
             )
-            sb.setSpan(
-                ForegroundColorSpan(secondary),
-                posStart, posStart + pos.length,
-                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            )
-            val textStart = sb.length
-            sb.append(sense.text.ifEmpty { sense.zh.joinToString("，") })
-            sb.setSpan(
-                ForegroundColorSpan(primary),
-                textStart, sb.length,
-                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            )
+            renderFrequency(entry?.frq ?: 0)
+            renderAlternatives(info, word)
+            refreshState()
         }
-        return sb
     }
 
     /** 词频标签：ECDICT 的排名，数字越小越常用；同时标出是否属于所选词典的高频词 */
-    private fun renderFrequency() {
-        val frq = StudyDict.frequency(currentWord)
+    private fun renderFrequency(frq: Int) {
+        val ctx = context ?: return
         if (frq <= 0) {
             binding.tvFreq.text = getString(R.string.study_freq, "—")
             binding.tvFreq.setBackgroundResource(R.drawable.bg_study_chip)
-            binding.tvFreq.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.secondaryText)
-            )
+            binding.tvFreq.setTextColor(ContextCompat.getColor(ctx, R.color.secondaryText))
             binding.tvFreq.visibility = View.VISIBLE
             return
         }
         val high = StudyDict.isHighFreq(frq)
         binding.tvFreq.text = getString(
             if (high) R.string.study_freq_high else R.string.study_freq,
-            formatFrq(frq)
+            StudyFormat.freq(ctx, frq)
         )
         binding.tvFreq.setBackgroundResource(
             if (high) R.drawable.bg_study_chip_high else R.drawable.bg_study_chip
         )
         binding.tvFreq.setTextColor(
             ContextCompat.getColor(
-                requireContext(),
+                ctx,
                 if (high) R.color.highlight else R.color.secondaryText
             )
         )
         binding.tvFreq.visibility = View.VISIBLE
     }
 
-    /** 排名压缩显示，避免过长的数字挤占词头 */
-    private fun formatFrq(frq: Int): String = when {
-        frq < 10_000 -> frq.toString()
-        frq < 100_000 -> String.format("%.1f万", frq / 10_000f)
-        else -> (frq / 10_000).toString() + "万+"
-    }
-    private fun renderAlternatives() {
-        // 优先用正文里真正被替换的中文词：按英文反查可能命中另一个词条，
-        // 切换结果就记不到原位置，正文看起来没换
-        val info = currentZh?.let { StudyEngine.infoForZh(it, currentWord) }
-            ?: originalZh.takeIf { it.isNotEmpty() }?.let { StudyEngine.infoForZh(it, currentWord) }
-            ?: StudyEngine.infoFor(currentWord)
-        currentInfo = info
-        info?.zh?.let { currentZh = it }
+    private fun renderAlternatives(info: StudyEngine.WordInfo?, word: String) {
         val others = info?.others.orEmpty()
         binding.flexAlts.removeAllViews()
         if (others.isEmpty()) {
@@ -293,15 +266,16 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
         // 按词频从高到低排列，最常用的译法排在最前
         val all = info?.candidates?.map { it.word }?.takeIf { it.isNotEmpty() }
             ?: (listOfNotNull(info?.current) + others)
+        val ctx = context ?: return
         all.forEach { candidate ->
-            val tv = TextView(requireContext()).apply {
+            val tv = TextView(ctx).apply {
                 text = candidate
                 textSize = 13f
                 setPadding(11.dpToPx(), 4.dpToPx(), 11.dpToPx(), 4.dpToPx())
                 val selected = candidate == info?.current
                 setTextColor(
                     ContextCompat.getColor(
-                        requireContext(),
+                        ctx,
                         if (selected) R.color.primaryText else R.color.secondaryText
                     )
                 )
@@ -334,7 +308,10 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
 
     private fun refreshState() {
         lifecycleScope.launch {
-            val saved = appDb.studyWordDao.getWord(currentWord)
+            val word = currentWord
+            val saved = appDb.studyWordDao.getWord(word)
+            if (!isAdded || view == null) return@launch
+            val ctx = context ?: return@launch
             val mastered = saved?.state == StudyWord.STATE_MASTERED
             val stateText = when {
                 mastered -> "✓ " + getString(R.string.study_mastered)
@@ -349,7 +326,7 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             )
             binding.tvState.setTextColor(
                 ContextCompat.getColor(
-                    requireContext(),
+                    ctx,
                     if (mastered) R.color.state_mastered else R.color.text_secondary
                 )
             )
@@ -368,9 +345,9 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             binding.btnSecondary.isEnabled = true
             // 次按钮文字描述的是「点下去会变成什么」，不是当前状态，避免读成状态标签
             binding.btnSecondary.text = if (mastered) {
-                getString(R.string.study_mastered)
-            } else {
                 getString(R.string.study_unmastered)
+            } else {
+                getString(R.string.study_mark_mastered)
             }
             // 已掌握时次按钮变成实心的绿色，点一下撤销
             binding.btnSecondary.setBackgroundResource(
@@ -379,7 +356,7 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
             )
             binding.btnSecondary.setTextColor(
                 ContextCompat.getColor(
-                    requireContext(),
+                    ctx,
                     if (mastered) R.color.text_on_accent else R.color.text_primary
                 )
             )
@@ -422,76 +399,25 @@ class StudyWordDialog() : BaseDialogFragment(R.layout.dialog_study_word) {
     private fun toggleNotebook() {
         lifecycleScope.launch {
             val key = currentWord
-            val ctx = context ?: return@launch
-            val saved = appDb.studyWordDao.getWord(key)
-            when {
-                saved == null -> {
-                    val entity = StudyDict.toStudyWord(key, bookName, bookAuthor)
-                    if (entity == null) {
-                        ctx.toastOnUi(R.string.study_empty)
-                        return@launch
-                    }
-                    StudyScheduler.addWord(entity)
-                    StudyStats.addWord()
-                    ctx.toastOnUi(R.string.study_added)
-                }
-                saved.state == StudyWord.STATE_MASTERED -> {
-                    // 已掌握词加入生词本：取消已掌握并回到学习中
-                    StudyScheduler.markLearning(key)
-                    StudyEngine.updateMastered(appDb.studyWordDao.masteredWords())
-                    ctx.toastOnUi(R.string.study_added)
-                }
-                else -> {
-                    appDb.studyWordDao.delete(key)
-                }
-            }
-            // 生词本变化后重新同步，正文里生词优先出现
-            StudyEngine.refreshWordBook()
+            val ctx = context?.applicationContext ?: return@launch
+            val outcome = StudyWordActions.toggleNotebook(key, bookName, bookAuthor)
+            outcome.message?.let { ctx.toastOnUi(it) }
+            if (!outcome.changed) return@launch
+            // 生词本变化后正文里生词优先出现
             refreshState()
-            ReadBook.book?.let {
-                ReadBook.clearTextChapter()
-                ReadBook.loadContent(resetPageOffset = false)
-            }
+            readBookRefresh()
         }
     }
 
     private fun markMastered() {
         lifecycleScope.launch {
             val key = currentWord
-            val ctx = context ?: return@launch
-            val saved = appDb.studyWordDao.getWord(key)
-            when {
-                saved == null -> {
-                    // 直接标记掌握：只建已掌握记录，不进生词本
-                    val entity = StudyDict.toStudyWord(key, bookName, bookAuthor)
-                    if (entity == null) {
-                        ctx.toastOnUi(R.string.study_empty)
-                        return@launch
-                    }
-                    appDb.studyWordDao.upsert(
-                        entity.copy(
-                            state = StudyWord.STATE_MASTERED,
-                            nextReviewTime = 0L,
-                        )
-                    )
-                    ctx.toastOnUi(R.string.study_marked_mastered)
-                }
-                saved.state == StudyWord.STATE_MASTERED -> {
-                    // 再点一次取消已掌握
-                    appDb.studyWordDao.delete(key)
-                    ctx.toastOnUi(R.string.study_mastered_canceled)
-                }
-                else -> {
-                    StudyScheduler.markMastered(key)
-                    ctx.toastOnUi(R.string.study_marked_mastered)
-                }
-            }
-            StudyEngine.refreshWordBook()
+            val ctx = context?.applicationContext ?: return@launch
+            val outcome = StudyWordActions.toggleMastered(key, bookName, bookAuthor)
+            outcome.message?.let { ctx.toastOnUi(it) }
+            if (!outcome.changed) return@launch
             refreshState()
-            ReadBook.book?.let {
-                ReadBook.clearTextChapter()
-                ReadBook.loadContent(resetPageOffset = false)
-            }
+            readBookRefresh()
         }
     }
 
