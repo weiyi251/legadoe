@@ -43,7 +43,7 @@ export ANDROID_HOME=/path/to/android-sdk
 ./gradlew :app:assembleAppRelease
 ```
 
-产物：`app/build/outputs/apk/app/release/legadoe-0.2.1.apk`（`legadoe-<版本号>.apk`）
+产物：`app/build/outputs/apk/app/release/legadoe-0.2.2.apk`（`legadoe-<版本号>.apk`）
 
 ### 签名
 
