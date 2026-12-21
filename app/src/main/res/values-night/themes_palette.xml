@@ -70,4 +70,21 @@
         <item name="dsColorFloatingBarActiveColor">#26C4AEC6</item>
     </style>
 
+    <!-- 经典 · 暗色：纯黑底 + 深灰卡片 + iOS 红强调 -->
+    <style name="ThemeOverlay.Palette.Classic" parent="">
+        <item name="dsColorSurfacePage">#000000</item>
+        <item name="dsColorSurfaceGrouped">#1C1C1E</item>
+        <item name="dsColorTextPrimary">#FFFFFF</item>
+        <item name="dsColorTextSecondary">#AEAEB2</item>
+        <item name="dsColorTextTertiary">#8E8E93</item>
+        <item name="dsColorSurfaceFill">#3D3C3C43</item>
+        <item name="dsColorSeparator">#33FFFFFF</item>
+        <item name="dsColorAccent">#FF453A</item>
+        <item name="dsColorAccentSoft">#33FF453A</item>
+        <item name="dsColorControl">#FF453A</item>
+        <item name="dsColorFloatingBarBg">#CC1C1C1E</item>
+        <item name="dsColorFloatingBarStroke">#26FFFFFF</item>
+        <item name="dsColorFloatingBarActiveColor">#26FF453A</item>
+    </style>
+
 </resources>

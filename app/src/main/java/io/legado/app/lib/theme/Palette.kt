@@ -32,6 +32,7 @@ object Palette {
         Sea("sea", R.style.ThemeOverlay_Palette_Sea),
         Moss("moss", R.style.ThemeOverlay_Palette_Moss),
         Clay("clay", R.style.ThemeOverlay_Palette_Clay),
+        Classic("classic", R.style.ThemeOverlay_Palette_Classic),
     }
 
     private val schemes get() = Scheme.entries

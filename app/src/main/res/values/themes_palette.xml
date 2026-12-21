@@ -2,11 +2,11 @@
 <!--
   配色方案 · 浅色
   ============================================================
-  石墨 / 海蓝 / 苔绿 / 藕荷 四套，每套只改 12 个语义令牌，不改任何布局。
+  石墨 / 海蓝 / 苔绿 / 藕荷 / 经典 五套，每套只改 12 个语义令牌，不改任何布局。
   页面里所有颜色都引用 ?attr/dsColorXxx，切换方案 = 在 Activity 上
   applyStyle(对应 overlay)，不需要重建资源、不需要重启。
 
-  四套都满足：正文对比度 ≥ 7:1，次级文字 ≥ 4.5:1，
+  五套都满足：正文对比度 ≥ 7:1，次级文字 ≥ 4.5:1，
   强调色对页面底 ≥ 3:1（用作图标与进度填充时的下限）。
   ============================================================
 -->
@@ -78,6 +78,23 @@
         <item name="dsColorFloatingBarBg">#CCFDFAFD</item>
         <item name="dsColorFloatingBarStroke">#1F221A22</item>
         <item name="dsColorFloatingBarActiveColor">#1F221A22</item>
+    </style>
+
+    <!-- 经典：旧版默认配色回归。浅灰底 + 白卡 + iOS 红强调 -->
+    <style name="ThemeOverlay.Palette.Classic" parent="">
+        <item name="dsColorSurfacePage">#F2F2F7</item>
+        <item name="dsColorSurfaceGrouped">#FFFFFF</item>
+        <item name="dsColorTextPrimary">#000000</item>
+        <item name="dsColorTextSecondary">#6D6D72</item>
+        <item name="dsColorTextTertiary">#8E8E93</item>
+        <item name="dsColorSurfaceFill">#1A3C3C43</item>
+        <item name="dsColorSeparator">#333C3C43</item>
+        <item name="dsColorAccent">#FF3B30</item>
+        <item name="dsColorAccentSoft">#1FFF3B30</item>
+        <item name="dsColorControl">#FF3B30</item>
+        <item name="dsColorFloatingBarBg">#CCFFFFFF</item>
+        <item name="dsColorFloatingBarStroke">#1F000000</item>
+        <item name="dsColorFloatingBarActiveColor">#1FFF3B30</item>
     </style>
 
 </resources>

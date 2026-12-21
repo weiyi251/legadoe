@@ -1973,7 +1973,7 @@
     <string name="dark_mode">Dark mode</string>
     <string name="theme_mode_desc">Light, dark, or follow system</string>
     <string name="palette_scheme">Color scheme</string>
-    <string name="palette_scheme_desc">Four tuned palettes; each has its own light and dark version</string>
+    <string name="palette_scheme_desc">Five tuned palettes; each has its own light and dark version</string>
     <string name="floating_bar_style">Floating bar style</string>
     <string name="floating_bar_style_desc">How the bottom bar floats over content</string>
 </resources>
