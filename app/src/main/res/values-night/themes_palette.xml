@@ -70,21 +70,24 @@
         <item name="dsColorFloatingBarActiveColor">#26C4AEC6</item>
     </style>
 
-    <!-- 经典 · 暗色：纯黑底 + 深灰卡片 + iOS 红强调 -->
+    <!-- 经典 · 暗色：蓝灰顶栏 + 深灰底 + 深橙强调 -->
     <style name="ThemeOverlay.Palette.Classic" parent="">
-        <item name="dsColorSurfacePage">#000000</item>
-        <item name="dsColorSurfaceGrouped">#1C1C1E</item>
+        <item name="dsColorToolbar">#546E7A</item>
+        <item name="dsColorToolbarText">#FFFFFF</item>
+        <item name="dsColorToolbarTextSecondary">#B3FFFFFF</item>
+        <item name="dsColorSurfacePage">#212121</item>
+        <item name="dsColorSurfaceGrouped">#303030</item>
         <item name="dsColorTextPrimary">#FFFFFF</item>
-        <item name="dsColorTextSecondary">#AEAEB2</item>
-        <item name="dsColorTextTertiary">#8E8E93</item>
-        <item name="dsColorSurfaceFill">#3D3C3C43</item>
-        <item name="dsColorSeparator">#33FFFFFF</item>
-        <item name="dsColorAccent">#FF453A</item>
-        <item name="dsColorAccentSoft">#33FF453A</item>
-        <item name="dsColorControl">#FF453A</item>
-        <item name="dsColorFloatingBarBg">#CC1C1C1E</item>
+        <item name="dsColorTextSecondary">#B3B3B3</item>
+        <item name="dsColorTextTertiary">#8E8E8E</item>
+        <item name="dsColorSurfaceFill">#3DFFFFFF</item>
+        <item name="dsColorSeparator">#363636</item>
+        <item name="dsColorAccent">#E64A19</item>
+        <item name="dsColorAccentSoft">#33E64A19</item>
+        <item name="dsColorControl">#E64A19</item>
+        <item name="dsColorFloatingBarBg">#303030</item>
         <item name="dsColorFloatingBarStroke">#26FFFFFF</item>
-        <item name="dsColorFloatingBarActiveColor">#26FF453A</item>
+        <item name="dsColorFloatingBarActiveColor">#26E64A19</item>
     </style>
 
 </resources>

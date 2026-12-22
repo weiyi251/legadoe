@@ -34,7 +34,7 @@ object ThemeStore {
 
     @ColorInt
     fun primaryColor(context: Context = appCtx): Int =
-        color(context, R.attr.dsColorSurfacePage, context.getCompatColor(R.color.surface_page))
+        color(context, R.attr.dsColorToolbar, context.getCompatColor(R.color.surface_page))
 
     @ColorInt
     fun primaryColorDark(context: Context = appCtx): Int =
@@ -53,7 +53,7 @@ object ThemeStore {
         color(context, R.attr.dsColorSurfaceGrouped, context.getCompatColor(R.color.surface_grouped))
 
     @ColorInt
-    fun statusBarColor(context: Context, transparent: Boolean): Int = backgroundColor(context)
+    fun statusBarColor(context: Context, transparent: Boolean): Int = primaryColor(context)
 
     @ColorInt
     fun navigationBarColor(context: Context): Int = backgroundColor(context)

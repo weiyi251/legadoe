@@ -15,7 +15,7 @@ import splitties.init.appCtx
  * 配色方案。
  *
  * 之前颜色只能整套搬（浅色一套 / 暗色一套），想换个色调就得改代码重新打包。
- * 现在每一套方案都是一个 ThemeOverlay，只覆盖 12 个 dsColorXxx 主题属性；
+ * 现在每一套方案都是一个 ThemeOverlay，只覆盖 dsColorXxx 语义令牌；
  * 布局与 drawable 引用的是属性而不是具体色值，所以切换时不需要重建资源，
  * 也不需要重启进程 —— 重建一次窗口就够了。
  *

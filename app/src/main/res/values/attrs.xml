@@ -252,4 +252,8 @@
     <attr name="dsColorFloatingBarBg" format="color|reference" />
     <attr name="dsColorFloatingBarStroke" format="color|reference" />
     <attr name="dsColorFloatingBarActiveColor" format="color|reference" />
+    <!-- 顶栏 / 状态栏独立底色与文字色：默认跟随页面底，经典配色用它还原棕色/蓝灰顶栏 -->
+    <attr name="dsColorToolbar" format="color|reference" />
+    <attr name="dsColorToolbarText" format="color|reference" />
+    <attr name="dsColorToolbarTextSecondary" format="color|reference" />
 </resources>
